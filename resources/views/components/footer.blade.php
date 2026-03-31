@@ -57,7 +57,7 @@
                                 88 - 95014 - Giarre (CT)</span></li>
                     </a>
                     <li><i class="fas fa-phone-alt"></i> <span>095 969109 | +39 391 168 6078</span></li>
-                    <li><i class="fas fa-envelope"></i> <span>info@ilciliegiodelletna.it</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>info@ilciliegiodelletna.it 111</span></li>
                     <li><i class="fas fa-clock"></i> <span>{{ __('ui.orari') }}</span></li>
                 </ul>
             </div>
