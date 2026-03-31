@@ -69,7 +69,7 @@
                                 <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill">
                                     <i class="fas fa-sync-alt me-2"></i> PUBBLICA AGGIORNAMENTO
                                 </button>
-                                <a href="{{ route('menu_domenicale') }}" class="btn-modern-back">
+                                <a href="{{ localized_route('menu_domenicale') }}" class="btn-modern-back">
                                     <i class="fas fa-chevron-left me-1"></i> Annulla e torna indietro
                                 </a>
                             </div>

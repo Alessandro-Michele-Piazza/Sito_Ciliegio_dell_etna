@@ -4,7 +4,7 @@
     ogTitle="Wine Tour | Il Ciliegio dell'Etna"
     ogDescription="Degustazioni e wine tour con pacchetti dedicati nel territorio dell'Etna."
     ogImage="{{ asset('media/vino.webp') }}"
-    canonical="{{ route('winetour') }}"
+    canonical="{{ localized_route('winetour') }}"
 >
     <x-header title="{{ __('ui.Wine_Tour') }}" />
 
@@ -20,7 +20,7 @@
                     <p class="lead scritta_verde_scuro">
                         {{ __('ui.Degustazioni_Lead') }}
                     </p>
-                    <a class="btn btn-prenota" href="{{ route('contatti') }}">{{ __('ui.Contattaci') }}</a>
+                    <a class="btn btn-prenota" href="{{ localized_route('contatti') }}">{{ __('ui.Contattaci') }}</a>
                 </div>
                 <img class="hero-img" src="{{ asset('media/vino.webp') }}" alt="{{ __('ui.Degustazioni_Alt1') }}" />
             </div>

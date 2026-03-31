@@ -7,7 +7,7 @@
 
                 {{-- Link rapido per tornare indietro --}}
                 <div class="mb-4">
-                    <a href="{{ route('blog.index') }}" class="btn-modern-back">
+                    <a href="{{ localized_route('blog.index') }}" class="btn-modern-back">
                         <i class="fas fa-chevron-left me-1"></i> Annulla e torna indietro
                     </a>
                 </div>

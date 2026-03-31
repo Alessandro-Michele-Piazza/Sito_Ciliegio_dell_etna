@@ -21,7 +21,7 @@
     metaDescription="Camere confortevoli con servizi moderni presso Il Ciliegio dell'Etna a Giarre."
     ogTitle="Camere | Il Ciliegio dell'Etna"
     ogDescription="Camere matrimoniali e triple con comfort, Wi-Fi e servizi per un soggiorno rilassante."
-    ogImage="{{ $heroBalconeImage }}" canonical="{{ route('stanze') }}">
+    ogImage="{{ $heroBalconeImage }}" canonical="{{ localized_route('stanze') }}">
 
     <div class="stanze-page">
 

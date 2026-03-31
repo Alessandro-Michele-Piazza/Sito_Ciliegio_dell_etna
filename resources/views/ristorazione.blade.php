@@ -2,7 +2,7 @@
     metaDescription="Ristorante e Pizzeria Il Ciliegio dell'Etna: cucina siciliana autentica, pizze a lunga lievitazione e ingredienti a km 0."
     ogTitle="Ristorante & Pizzeria | Il Ciliegio dell'Etna"
     ogDescription="Sapori autentici della Sicilia: ristorante con piatti tipici e pizzeria con impasti tradizionali presso Il Ciliegio dell'Etna."
-    ogImage="{{ asset('media/tagliata_di_carne.webp') }}" canonical="{{ route('ristorazione') }}">
+    ogImage="{{ asset('media/tagliata_di_carne.webp') }}" canonical="{{ localized_route('ristorazione') }}">
 
     <x-header title="{{ __('ui.Ristorazione') }}" />
 
@@ -117,7 +117,7 @@
                 <a href="https://pro.pns.sm/3sshe7v" class="btn btn-prenota">
                     {{ __('ui.Prenota_il_tuo_tavolo') }}
                 </a>
-                <a href="{{ route('contatti') }}" class="riz-btn-outline py-0 d-flex align-items-center gap-2">
+                <a href="{{ localized_route('contatti') }}" class="riz-btn-outline py-0 d-flex align-items-center gap-2">
                     {{ __('ui.Contattaci') }}
                 </a>
             </div>

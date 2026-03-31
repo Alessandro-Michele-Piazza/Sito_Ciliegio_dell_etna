@@ -3,7 +3,7 @@
     metaDescription="Corso di cucina siciliana con ingredienti locali e tecniche tradizionali."
     ogTitle="Corso di Cucina | Il Ciliegio dell'Etna"
     ogDescription="Scopri il nostro corso di cucina con ricette e tradizioni siciliane."
-    canonical="{{ route('corso_cucina') }}"
+    canonical="{{ localized_route('corso_cucina') }}"
 >
     <x-header title="{{ __('ui.corso_cucina_title') }}" />
 
@@ -41,7 +41,7 @@
         </div>
 
         <div class="text-center">
-            <a href="{{ route('contatti') }}" class="btn btn-prenota">
+            <a href="{{ localized_route('contatti') }}" class="btn btn-prenota">
                 <i class="fa-solid fa-envelope me-2"></i> {{ __('ui.corso_cucina_prenota_email') }}
             </a>
         </div>
@@ -140,7 +140,7 @@
                             <strong>{{ __('ui.corso_cucina_prenota_title') }}</strong>
                         </div>
                         <p class="mb-2 text-muted small">{{ __('ui.corso_cucina_prenota_text') }}</p>
-                        <a href="{{ route('contatti') }}" class="btn btn-prenota w-100">
+                        <a href="{{ localized_route('contatti') }}" class="btn btn-prenota w-100">
                             {{ __('ui.corso_cucina_prenota_cta') }}
                         </a>
                     </div>

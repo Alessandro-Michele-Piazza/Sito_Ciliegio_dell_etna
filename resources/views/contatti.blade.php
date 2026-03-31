@@ -5,7 +5,7 @@
     ogDescription="Contatti, indirizzo e orari de Il Ciliegio dell'Etna a Giarre."
     {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ asset('images/logo_ciliegio.webp') }}"
-    canonical="{{ route('contatti') }}"
+    canonical="{{ localized_route('contatti') }}"
 >
 
     @php
@@ -197,7 +197,7 @@
                         </div>
 
                         <div class="mb-4">
-                            <div class="g-recaptcha" data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"></div>
+                            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                             @error('g-recaptcha-response')
                                 <div class="text-danger small">{{ $message }}</div>
                             @enderror

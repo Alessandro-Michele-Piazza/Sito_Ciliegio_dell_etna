@@ -5,7 +5,7 @@
     ogDescription="{{ Str::limit(strip_tags($article->body ?? ''), 160, '') }}"
     {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ $article->image ? route('uploads.serve', $article->image) : asset('images/logo_ciliegio.webp') }}"
-    canonical="{{ route('menu_domenicale') }}"
+    canonical="{{ localized_route('menu_domenicale') }}"
 >
     <x-header title=" {{ __('ui.Menu_domenicale') }}  " />
 

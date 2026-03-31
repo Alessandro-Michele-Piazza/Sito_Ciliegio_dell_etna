@@ -5,7 +5,7 @@
     ogDescription="Articoli, eventi e novita dal Ciliegio dell'Etna."
     {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ asset('images/logo_ciliegio.webp') }}"
-    canonical="{{ route('blog.index') }}"
+    canonical="{{ localized_route('blog.index') }}"
 >
     <x-header title="Blog" />
 
@@ -13,7 +13,7 @@
 
         {{-- ── BARRA RICERCA + FILTRI ── --}}
         <div class="blog-toolbar">
-            <form action="{{ route('blog.index') }}" method="GET" class="blog-search-wrapper">
+            <form action="{{ localized_route('blog.index') }}" method="GET" class="blog-search-wrapper">
                 <div class="blog-search-box">
                     <i class="fas fa-search blog-search-icon"></i>
                     <input type="text" name="q" value="{{ $search ?? '' }}" class="blog-search-field"
@@ -39,12 +39,12 @@
 
             @if (!empty($tags) && $tags->isNotEmpty())
                 <div class="blog-tag-bar">
-                    <a href="{{ route('blog.index', array_filter(['q' => $search, 'year' => $year])) }}"
+                    <a href="{{ localized_route('blog.index', array_filter(['q' => $search, 'year' => $year])) }}"
                         class="blog-pill{{ empty($tag) ? ' blog-pill--active' : '' }}">
                         Tutti
                     </a>
                     @foreach ($tags as $tagItem)
-                        <a href="{{ route('blog.index', array_filter(['tag' => $tagItem->slug, 'q' => $search, 'year' => $year])) }}"
+                        <a href="{{ localized_route('blog.index', array_filter(['tag' => $tagItem->slug, 'q' => $search, 'year' => $year])) }}"
                             class="blog-pill{{ ($tag ?? '') === $tagItem->slug ? ' blog-pill--active' : '' }}">
                             {{ $tagItem->name }}
                         </a>
@@ -58,7 +58,7 @@
             <h2>{{ __('ui.Ultimi_Articoli') }}</h2>
             <span class="blog-heading-line"></span>
             @if (!empty($search) || !empty($tag) || !empty($year))
-                <a href="{{ route('blog.index') }}" class="blog-reset-link">
+                <a href="{{ localized_route('blog.index') }}" class="blog-reset-link">
                     <i class="fas fa-times me-1"></i>Cancella filtri
                 </a>
             @endif
@@ -76,7 +76,7 @@
             @forelse($posts as $post)
                 <div class="col-md-6 col-lg-4">
                     <article class="blog-card">
-                        <a href="{{ route('blog.show', $post->slug) }}" class="blog-card__img-link">
+                        <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}" class="blog-card__img-link">
                             <div class="blog-card__img-wrap">
                                 @if ($post->image)
                                     <img src="{{ route('uploads.serve', $post->image) }}"
@@ -120,14 +120,14 @@
                             @if ($post->tags->isNotEmpty())
                                 <div class="blog-card__tags">
                                     @foreach ($post->tags as $postTag)
-                                        <a href="{{ route('blog.index', array_filter(['tag' => $postTag->slug, 'q' => $search ?? '', 'year' => $year ?? ''])) }}"
+                                        <a href="{{ localized_route('blog.index', array_filter(['tag' => $postTag->slug, 'q' => $search ?? '', 'year' => $year ?? ''])) }}"
                                             class="blog-chip">{{ $postTag->name }}</a>
                                     @endforeach
                                 </div>
                             @endif
 
                             <h3 class="blog-card__title">
-                                <a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a>
+                                <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}">{{ $post->title }}</a>
                             </h3>
                             <p class="blog-card__excerpt">
                                 {!! Str::limit(strip_tags($post->content), 120) !!}
@@ -135,7 +135,7 @@
                         </div>
 
                         <div class="blog-card__footer">
-                            <a href="{{ route('blog.show', $post->slug) }}" class="btn-peel-cherry">
+                            <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}" class="btn-peel-cherry">
                                 <span class="read_more_button_blog">{{ __('ui.Leggi_di_più') }}</span>
                             </a>
                         </div>
@@ -147,13 +147,20 @@
                         <i class="far fa-newspaper blog-empty__icon"></i>
                         <h3>Nessun articolo trovato</h3>
                         <p>Prova a modificare i filtri di ricerca o torna alla lista completa.</p>
-                        <a href="{{ route('blog.index') }}" class="btn-peel-cherry">
+                        <a href="{{ localized_route('blog.index') }}" class="btn-peel-cherry">
                             <span class="read_more_button_blog">Vedi tutti gli articoli</span>
                         </a>
                     </div>
                 </div>
             @endforelse
         </div>
+
+        {{-- Paginazione --}}
+        @if ($posts->hasPages())
+            <div class="d-flex justify-content-center mt-5">
+                {{ $posts->links() }}
+            </div>
+        @endif
     </div>
 
     @auth

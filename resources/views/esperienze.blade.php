@@ -4,7 +4,7 @@
     ogTitle="Esperienze | Il Ciliegio dell'Etna"
     ogDescription="Scopri esperienze, escursioni e attività sul territorio dell'Etna."
     ogImage="{{ asset('media/etna_1.webp') }}"
-    canonical="{{ route('esperienze') }}"
+    canonical="{{ localized_route('esperienze') }}"
 >
 
     <div class="esperienze-page">

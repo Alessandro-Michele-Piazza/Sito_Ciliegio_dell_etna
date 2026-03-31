@@ -11,5 +11,6 @@ class Article extends Model
         'body',
         'authors',
         'image',
+        'image_secondary',
     ];
 }

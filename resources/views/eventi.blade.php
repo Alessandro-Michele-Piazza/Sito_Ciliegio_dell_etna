@@ -2,7 +2,7 @@
     metaDescription="Organizza il tuo evento speciale al Ciliegio dell'Etna: lauree, compleanni, cerimonie e meeting aziendali con vista Etna."
     ogTitle="Eventi Privati | Il Ciliegio dell'Etna"
     ogDescription="Celebra i tuoi momenti più importanti in un agriturismo immerso nei vigneti dell'Etna. Spazi interni ed esterni per ogni tipo di evento."
-    ogImage="{{ asset('media/nozze_pc.webp') }}" canonical="{{ route('eventi') }}">
+    ogImage="{{ asset('media/nozze_pc.webp') }}" canonical="{{ localized_route('eventi') }}">
 
     {{-- HERO --}}
     <x-header title="{{ __('ui.Eventi') }}" />
@@ -148,7 +148,7 @@
         <div class="container" data-aos="fade-up" data-aos-duration="1000">
             <h2 id="ev-cta-title">{{ __('ui.ev_cta_title') }}</h2>
             <p id="ev-cta-subtitle">{{ __('ui.ev_cta_subtitle') }}</p>
-            <a id="ev-cta-btn" href="{{ route('contatti') }}">{{ __('ui.ev_cta_btn') }}</a>
+            <a id="ev-cta-btn" href="{{ localized_route('contatti') }}">{{ __('ui.ev_cta_btn') }}</a>
         </div>
     </section>
 

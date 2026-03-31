@@ -40,7 +40,7 @@ class PostController extends Controller
             $query->whereYear('created_at', $year);
         }
 
-        $posts = $query->get();
+        $posts = $query->paginate(12)->withQueryString();
         $tags = Tag::withCount('posts')
             ->having('posts_count', '>', 0)
             ->orderBy('name')
@@ -90,7 +90,7 @@ class PostController extends Controller
 
         $this->cleanOldPosts();
 
-        return redirect()->route('blog.index')->with('success', 'Post creato con successo!');
+        return redirect(localized_route('blog.index'))->with('success', 'Post creato con successo!');
     }
 
     /**
@@ -158,7 +158,7 @@ class PostController extends Controller
 
         $this->syncTags($blog, $request->input('tags'));
 
-        return redirect()->route('blog.index')->with('success', 'Post aggiornato con successo!');
+        return redirect(localized_route('blog.index'))->with('success', 'Post aggiornato con successo!');
     }
 
     /**
@@ -170,7 +170,7 @@ class PostController extends Controller
         // l'immagine verrà cancellata automaticamente quando chiami delete().
         $blog->delete();
 
-        return redirect()->route('blog.index')->with('success', 'Post eliminato definitivamente.');
+        return redirect(localized_route('blog.index'))->with('success', 'Post eliminato definitivamente.');
     }
 
     private function storeWebp($file): string

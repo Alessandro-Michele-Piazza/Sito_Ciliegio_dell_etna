@@ -17,7 +17,6 @@ class ArticleController extends Controller
     public function index()
     {
         $article = Article::find(1);
-        // dd($article); 
         return view('menu_domenicale', compact('article'));
     }
 
@@ -92,7 +91,7 @@ class ArticleController extends Controller
 
         $article->save();
 
-        return redirect()->route('menu_domenicale')->with('success', 'Menù aggiornato!');
+        return redirect(localized_route('menu_domenicale'))->with('success', 'Menù aggiornato!');
     }
 
     private function storeWebp($file, string $dir): string

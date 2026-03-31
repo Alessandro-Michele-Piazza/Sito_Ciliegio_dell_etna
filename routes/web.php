@@ -39,7 +39,8 @@ Route::get('/uploads/{path}', function (string $path) {
     return response()->file($fullPath);
 })->where('path', '.*')->name('uploads.serve');
 
-Route::get('/', [PublicController::class, 'home'])->name("home");
+// Redirect root al locale di default (italiano)
+Route::get('/', fn() => redirect('/it', 301))->name("home");
 Route::get('/sitemap.xml', function () {
     $today = now()->toDateString();
     $supportedLocales = ['it', 'en', 'es', 'fr'];
@@ -100,29 +101,33 @@ Route::get('/sitemap.xml', function () {
 
     return response($xml, 200)->header('Content-Type', 'application/xml');
 })->name('sitemap');
-Route::get('/contatti', [PublicController::class, 'contatti'])->name("contatti");
+
+// Redirect delle rotte senza prefisso lingua → versione localizzata (301 per SEO)
+Route::get('/contatti', fn() => redirect('/it/contatti', 301))->name("contatti");
 Route::post('/contatti/invio', [ContactController::class, 'send'])->name('contact.send');
-Route::get('/camere', [PublicController::class, 'stanze'])->name("stanze");
-Route::get('/ristorazione', [PublicController::class, 'ristorazione'])->name("ristorazione");
+Route::get('/camere', fn() => redirect('/it/camere', 301))->name("stanze");
+Route::get('/ristorazione', fn() => redirect('/it/ristorazione', 301))->name("ristorazione");
 
 // Redirect vecchi URL per SEO
-Route::get('/pizzeria', fn() => redirect()->route('ristorazione', [], 301))->name('pizzeria');
-Route::get('/ristorante', fn() => redirect()->route('ristorazione', [], 301))->name('ristorante');
-Route::post('/lingua/{lang}', [PublicController::class, 'setLanguage'])->name('setLocale');
-Route::get('/menu_domenicale', [ArticleController::class, 'index'])->name('menu_domenicale');
-Route::get('/esperienze', [PublicController::class, 'esperienze'])->name("esperienze");
-Route::get('/eventi', [PublicController::class, 'eventi'])->name("eventi");
-Route::get('/wine_tour', [PublicController::class, 'winetour'])->name("winetour");
-Route::get('/corso_pizzeria', [PublicController::class, 'corso_pizzeria'])->name("corso_pizzeria");
-Route::get('/corso_cucina', [PublicController::class, 'corso_cucina'])->name("corso_cucina");
+Route::get('/pizzeria', fn() => redirect('/it/ristorazione', 301))->name('pizzeria');
+Route::get('/ristorante', fn() => redirect('/it/ristorazione', 301))->name('ristorante');
+
+Route::get('/menu_domenicale', fn() => redirect('/it/menu_domenicale', 301))->name('menu_domenicale');
+Route::get('/esperienze', fn() => redirect('/it/esperienze', 301))->name("esperienze");
+Route::get('/eventi', fn() => redirect('/it/eventi', 301))->name("eventi");
+Route::get('/wine_tour', fn() => redirect('/it/wine_tour', 301))->name("winetour");
+Route::get('/corso_pizzeria', fn() => redirect('/it/corso_pizzeria', 301))->name("corso_pizzeria");
+Route::get('/corso_cucina', fn() => redirect('/it/corso_cucina', 301))->name("corso_cucina");
+Route::get('/blog', fn() => redirect('/it/blog', 301))->name('blog.index');
+Route::get('/blog/articolo/{blog:slug}', fn($blog) => redirect('/it/blog/articolo/' . (is_string($blog) ? $blog : $blog->slug), 301))->name('blog.show');
 
 
 
 // Rotta registrazione per uri segreta:
 Route::get('/area-segreta-registrazione-123', function () {
-    return view('auth.register'); // La tua vista della registrazione
-})->name('register');
-Route::post('/area-segreta-registrazione-123', [Laravel\Fortify\Http\Controllers\RegisteredUserController::class, 'store']);
+    return view('auth.register');
+})->name('register.secret');
+Route::post('/area-segreta-registrazione-123', [Laravel\Fortify\Http\Controllers\RegisteredUserController::class, 'store'])->name('register.secret.store');
 
 
 // Rotte protette (bisogna essere loggati)
@@ -133,10 +138,6 @@ Route::middleware(['auth'])->group(function () {
 
 
 //ROTTE PER IL BLOG
-
-// Rotte PUBBLICHE (Tutti possono vedere la lista e il dettaglio)
-Route::get('/blog', [PostController::class, 'index'])->name('blog.index');
-Route::get('/blog/articolo/{blog:slug}', [PostController::class, 'show'])->name('blog.show');
 
 // Rotte PROTETTE (Solo chi è loggato con Fortify può creare, modificare o eliminare)
 Route::middleware(['auth'])->group(function () {
@@ -170,11 +171,3 @@ Route::get('/admin/crea-storage-link', function () {
     Artisan::call('storage:link');
     return 'Storage link creato! ' . Artisan::output();
 })->middleware('auth')->name('admin.storage_link');
-
-Route::get('/debug-config', function () {
-    Artisan::call('config:clear'); // Pulizia profonda
-    return [
-        'ID_DA_ENV' => env('GOOGLE_ANALYTICS_ID'),
-        'ID_DA_CONFIG' => config('services.google.analytics_id')
-    ];
-});

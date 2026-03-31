@@ -1,7 +1,6 @@
 <nav class="navbar " id="navbar">
     <div class="navbar-left d-none d-md-block">
-        <a class="navbar-brand" href="{{ route('home') }}">
-            {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
+        <a class="navbar-brand" href="{{ localized_route('home') }}">
             <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo Il Ciliegio dell'Etna" class="icona_navbar">
         </a>
     </div>
@@ -23,8 +22,7 @@
     aria-labelledby="navbarOffcanvasLabel" data-bs-backdrop="true">
 
     <div class="offcanvas-header">
-        <a href="{{ route('home') }}">
-            {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
+        <a href="{{ localized_route('home') }}">
             <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo" class="offcanvas-logo">
         </a>
         <button type="button" class="btn-close-offcanvas" data-bs-dismiss="offcanvas" aria-label="Close">
@@ -36,29 +34,29 @@
         <div class="offcanvas-nav-wrapper">
             <ul class="offcanvas-nav">
                 <li class="d-sm-none">
-                    <a class="offcanvas-link" href="{{ route('home') }}">{{ __('ui.Homepage') }}</a>
+                    <a class="offcanvas-link" href="{{ localized_route('home') }}">{{ __('ui.Homepage') }}</a>
                 </li>
-                <li><a class="offcanvas-link" href="{{ route('stanze') }}">{{ __('ui.Camere') }}</a></li>
-                <li><a class="offcanvas-link" href="{{ route('ristorazione') }}">{{ __('ui.Ristorazione') }}</a></li>
-                <li><a class="offcanvas-link" href="https://www.tenutadeiciliegi.it">{{ __('ui.Matrimoni') }}</a></li>
-                <li><a class="offcanvas-link" href="{{ route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a>
+                <li><a class="offcanvas-link" href="{{ localized_route('stanze') }}">{{ __('ui.Camere') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('ristorazione') }}">{{ __('ui.Ristorazione') }}</a></li>
+                <li><a class="offcanvas-link" href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer" target="_blank">{{ __('ui.Matrimoni') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a>
                 </li>
-                <li><a class="offcanvas-link" href="{{ route('blog.index') }}">Blog</a></li>
-                <li><a class="offcanvas-link" href="{{ route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li>
-                <li><a class="offcanvas-link" href="{{ route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('blog.index') }}">Blog</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
 
                 <li class="offcanvas-divider"></li>
 
                 <li class="offcanvas-section-title">{{ __('ui.Servizi') }}</li>
                 <li><a class="offcanvas-link offcanvas-link-sub"
-                        href="{{ route('corso_cucina') }}">{{ __('ui.Corsi_di_cucina') }}</a></li>
+                        href="{{ localized_route('corso_cucina') }}">{{ __('ui.Corsi_di_cucina') }}</a></li>
                 <li><a class="offcanvas-link offcanvas-link-sub"
-                        href="{{ route('corso_pizzeria') }}">{{ __('ui.Corsi_di_pizzeria') }}</a></li>
-                {{-- <li><a class="offcanvas-link offcanvas-link-sub" href="{{ route('winetour') }}">{{ __('ui.Wine_Tour') }}</a></li> --}}
+                        href="{{ localized_route('corso_pizzeria') }}">{{ __('ui.Corsi_di_pizzeria') }}</a></li>
+                {{-- <li><a class="offcanvas-link offcanvas-link-sub" href="{{ localized_route('winetour') }}">{{ __('ui.Wine_Tour') }}</a></li> --}}
 
                 <li class="offcanvas-divider"></li>
 
-                <li><a class="offcanvas-link" href="{{ route('contatti') }}">{{ __('ui.Contatti') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('contatti') }}">{{ __('ui.Contatti') }}</a></li>
 
                 @auth
                     <li class="offcanvas-divider"></li>

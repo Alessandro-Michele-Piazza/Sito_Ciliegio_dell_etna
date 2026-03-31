@@ -1,3 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /area-segreta-registrazione-123
+Disallow: /login
+Disallow: /admin/
+Disallow: /blog/crea
+Disallow: /blog/modifica/
+Disallow: /blog/elimina/
+
 Sitemap: https://ilciliegiodelletna.it/sitemap.xml

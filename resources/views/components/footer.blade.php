@@ -4,8 +4,7 @@
         <div class="row g-4 mb-2">
             <!-- COLONNA BRAND -->
             <div class="col-lg-4 col-md-12">
-                {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
-                <a href="{{ route('home') }}"> <img src="{{ asset('images/logo_ciliegio.webp') }}"
+                <a href="{{ localized_route('home') }}"> <img src="{{ asset('images/logo_ciliegio.webp') }}"
                         alt="Logo Il Ciliegio dell'Etna" class="footer-logo mb-3"></a>
                 <p class="footer-description mb-3">
                     {{ __('ui.footer_scritta') }}
@@ -36,19 +35,19 @@
             <div class="col-lg-2 col-md-6 ms-lg-auto">
                 <h5 class="footer-title">{{ __('ui.esplora') }}</h5>
                 <ul class="list-unstyled footer-links">
-                    <li><a href="{{ route('ristorazione') }}">{{ __('ui.ristorazione_footer') }}</a></li>
-                    <li><a href="{{ route('stanze') }}">{{ __('ui.le_camere') }}</a></li>
-                    {{-- <li><a href="{{ route('blog.index') }}">Blog</a></li>
-                    <li><a href="{{ route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li> --}}
-                    <li><a href="{{ route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
-                    <li><a href="{{ route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a></li>
-                    <li><a href="https://www.tenutadeiciliegi.it">{{ __('ui.Matrimoni') }}</a></li>
+                    <li><a href="{{ localized_route('ristorazione') }}">{{ __('ui.ristorazione_footer') }}</a></li>
+                    <li><a href="{{ localized_route('stanze') }}">{{ __('ui.le_camere') }}</a></li>
+                    <li><a href="{{ localized_route('blog.index') }}">Blog</a></li>
+                    <li><a href="{{ localized_route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li>
+                    <li><a href="{{ localized_route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
+                    <li><a href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a></li>
+                    <li><a href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer" target="_blank">{{ __('ui.Matrimoni') }}</a></li>
                 </ul>
             </div>
 
             <!-- COLONNA CONTATTI -->
             <div class="col-lg-4 col-md-6">
-                <a href="{{ route('contatti') }}">
+                <a href="{{ localized_route('contatti') }}">
                     <h5 class="footer-title" id="contatti">{{ __('ui.contatti') }}</h5>
                 </a>
                 <ul class="list-unstyled footer-contact">
@@ -67,13 +66,13 @@
         <div class="row align-items-center">
             <div class="col-6">
                 <div class="footer-socials d-flex gap-3">
-                    <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook"><i
+                    <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook" rel="noopener noreferrer" target="_blank" aria-label="Seguici su Facebook"><i
                             class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/ilciliegiodelletna/" class="icona_instagram"><i
+                    <a href="https://www.instagram.com/ilciliegiodelletna/" class="icona_instagram" rel="noopener noreferrer" target="_blank" aria-label="Seguici su Instagram"><i
                             class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@il.ciliegio.delle" class="icona_tiktok"><i
+                    <a href="https://www.tiktok.com/@il.ciliegio.delle" class="icona_tiktok" rel="noopener noreferrer" target="_blank" aria-label="Seguici su TikTok"><i
                             class="fab fa-tiktok"></i></a>
-                    <a href="https://www.youtube.com/watch?v=D07m6Y-4lrc" class="icona_youtube"><i
+                    <a href="https://www.youtube.com/watch?v=D07m6Y-4lrc" class="icona_youtube" rel="noopener noreferrer" target="_blank" aria-label="Seguici su YouTube"><i
                             class="fab fa-youtube"></i></a>
                 </div>
             </div>

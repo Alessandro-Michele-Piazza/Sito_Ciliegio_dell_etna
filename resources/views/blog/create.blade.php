@@ -6,7 +6,7 @@
             <div class="col-md-8">
                 {{-- Pulsante per tornare indietro --}}
                 <div class="mb-4">
-                    <a href="{{ route('blog.index') }}" class="btn-modern-back">
+                    <a href="{{ localized_route('blog.index') }}" class="btn-modern-back">
                         <i class="fas fa-arrow-left me-1"></i> Torna alla lista
                     </a>
                 </div>

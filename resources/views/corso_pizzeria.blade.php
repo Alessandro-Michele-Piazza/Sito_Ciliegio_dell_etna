@@ -5,7 +5,7 @@
     ogTitle="Corso di Pizzeria | Il Ciliegio dell'Etna"
     ogDescription="Impara a fare la pizza con il nostro corso dedicato, ingredienti e tecnica inclusi."
     ogImage="{{ asset('media/pizza_5.webp') }}"
-    canonical="{{ route('corso_pizzeria') }}"
+    canonical="{{ localized_route('corso_pizzeria') }}"
 >
     <x-header :title="__('ui.corso_pizzeria_title')" />
 
@@ -37,7 +37,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="{{ route('contatti') }}" class="btn btn-prenota">
+                <a href="{{ localized_route('contatti') }}" class="btn btn-prenota">
                     <i class="fa-solid fa-envelope me-2"></i> {{ __('ui.corso_cucina_prenota_email') }}
                 </a>
             </div>
@@ -139,7 +139,7 @@
                             <strong>{{ __('ui.corso_cucina_prenota_title') }}</strong>
                         </div>
                         <p class="mb-2 text-muted small">{{ __('ui.corso_cucina_prenota_text') }}</p>
-                        <a href="{{ route('contatti') }}" class="btn btn-prenota w-100">
+                        <a href="{{ localized_route('contatti') }}" class="btn btn-prenota w-100">
                             {{ __('ui.corso_cucina_prenota_cta') }}
                         </a>
                     </div>

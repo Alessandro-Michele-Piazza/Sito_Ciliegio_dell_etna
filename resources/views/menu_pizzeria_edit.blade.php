@@ -59,7 +59,7 @@
                 </div>
 
                 <div class="text-center mt-4">
-                    <a href="{{ route('ristorazione') }}" class="btn-modern-back">
+                    <a href="{{ localized_route('ristorazione') }}" class="btn-modern-back">
                         <i class="fas fa-chevron-left me-1"></i> Annulla e torna indietro
                     </a>
                 </div>

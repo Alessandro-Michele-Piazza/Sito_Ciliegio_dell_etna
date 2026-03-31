@@ -6,7 +6,7 @@
     {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ $post->image ? route('uploads.serve', $post->image) : asset('images/logo_ciliegio.webp') }}"
     ogType="article"
-    canonical="{{ route('blog.show', $post->slug) }}"
+    canonical="{{ localized_route('blog.show', ['blog' => $post->slug]) }}"
 >
     @php
         $articleStructuredData = [
@@ -14,7 +14,7 @@
             '@type' => 'Article',
             'mainEntityOfPage' => [
                 '@type' => 'WebPage',
-                '@id' => route('blog.show', $post->slug),
+                '@id' => localized_route('blog.show', ['blog' => $post->slug]),
             ],
             'headline' => $post->title,
             // TODO: path corretto per immagine og:image (NON VITE)
@@ -44,13 +44,13 @@
                     '@type' => 'ListItem',
                     'position' => 1,
                     'name' => 'Blog',
-                    'item' => route('blog.index'),
+                    'item' => localized_route('blog.index'),
                 ],
                 [
                     '@type' => 'ListItem',
                     'position' => 2,
                     'name' => $post->title,
-                    'item' => route('blog.show', $post->slug),
+                    'item' => localized_route('blog.show', ['blog' => $post->slug]),
                 ],
             ],
         ];
@@ -70,7 +70,7 @@
 
                     {{-- ── BREADCRUMB / BACK ── --}}
                     <nav class="blog-show__nav">
-                        <a href="{{ route('blog.index') }}" class="blog-show__back">
+                        <a href="{{ localized_route('blog.index') }}" class="blog-show__back">
                             <i class="fas fa-arrow-left"></i>
                             <span>{{ __('ui.Torna_al_Blog') }}</span>
                         </a>
@@ -110,7 +110,7 @@
                             @if ($post->tags->isNotEmpty())
                                 <div class="blog-show__tags">
                                     @foreach ($post->tags as $postTag)
-                                        <a href="{{ route('blog.index', ['tag' => $postTag->slug]) }}"
+                                        <a href="{{ localized_route('blog.index', ['tag' => $postTag->slug]) }}"
                                             class="blog-show__tag">{{ $postTag->name }}</a>
                                     @endforeach
                                 </div>
@@ -153,7 +153,7 @@
                                     </div>
                                 </div>
 
-                                <a href="{{ route('blog.index') }}" class="blog-show__back blog-show__back--bottom">
+                                <a href="{{ localized_route('blog.index') }}" class="blog-show__back blog-show__back--bottom">
                                     <i class="fas fa-arrow-left"></i>
                                     <span>{{ __('ui.Torna_al_Blog') }}</span>
                                 </a>

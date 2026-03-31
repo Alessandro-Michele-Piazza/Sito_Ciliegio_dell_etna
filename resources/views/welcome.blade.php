@@ -1,6 +1,6 @@
 <x-layout title="{{ __('ui.homepage_title') }}" metaDescription="{{ __('ui.homepage_meta_description') }}"
     ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre" ogDescription="{{ __('ui.homepage_meta_description') }}"
-    ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ route('home') }}">
+    ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ localized_route('home') }}">
     @php
         $structuredData = [
             '@context' => 'https://schema.org',
@@ -79,7 +79,7 @@
                         {{ __('ui.km.0') }}
                         <strong class="scritta_verde_medio">{{ __('ui.banchetti') }}</strong>{{ __('ui.avvolti') }}
                     </p>
-                    <a href=" {{ route('contatti') }} " class="link-scopri mt-4 d-inline-block">
+                    <a href="{{ localized_route('contatti') }}" class="link-scopri mt-4 d-inline-block">
                         <span> {{ __('ui.contattaci') }}</span>
                         <i class="fa-solid fa-arrow-right-long ms-2"></i>
                     </a>
@@ -126,7 +126,7 @@
                         "{{ __('ui.descrizione_scacchiera_2') }}"
                     </p>
 
-                    <a href="{{ route('ristorazione') }}" class="link-scopri">
+                    <a href="{{ localized_route('ristorazione') }}" class="link-scopri">
                         <span> {{ __('ui.esplora_la_nostra_cucina') }}</span>
                         <i class="fas fa-arrow-right ms-2"></i>
                     </a>
@@ -158,7 +158,7 @@
                         "{{ __('ui.descrizione_scacchiera_4') }}"
                     </p>
 
-                    <a href="{{ route('stanze') }}" class="link-scopri">
+                    <a href="{{ localized_route('stanze') }}" class="link-scopri">
                         <span>{{ __('ui.Scopri_le_nostre_camere') }}</span>
                         <i class="fas fa-arrow-right ms-2"></i>
                     </a>

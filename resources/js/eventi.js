@@ -59,11 +59,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Esempio di cattura click su card tramite ID (se volessi aggiungere logica specifica)
+    // Cattura click su card tramite ID
     const cardLaurea = document.getElementById("ciliegio-ev-card-graduation");
     if (cardLaurea) {
         cardLaurea.addEventListener("click", function () {
-            console.log("Interessato a evento Laurea");
+            // Logica evento laurea
         });
     }
 });
@@ -113,6 +113,5 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         // Debug log per conferma caricamento in console
-        console.log("Galleria Eventi (8 foto) inizializzata con successo.");
     }
 });
