@@ -16,7 +16,19 @@
     $pageOgLocale = str_replace('_', '-', app()->getLocale());
     $currentPath = request()->path();
     $currentPath = $currentPath === '/' ? '' : $currentPath;
+
+    // Rimuove il prefisso lingua dal path se presente (es. /it/contatti → contatti)
     $supportedLocales = ['it', 'en', 'es', 'fr'];
+    foreach ($supportedLocales as $loc) {
+        if (str_starts_with($currentPath, $loc . '/')) {
+            $currentPath = substr($currentPath, strlen($loc) + 1);
+            break;
+        } elseif ($currentPath === $loc) {
+            $currentPath = '';
+            break;
+        }
+    }
+
     $alternateLinks = [];
     foreach ($supportedLocales as $locale) {
         $localizedPath = $currentPath ? $locale . '/' . $currentPath : $locale;
@@ -76,7 +88,7 @@
     @foreach ($alternateLinks as $locale => $alternateUrl)
         <link rel="alternate" hreflang="{{ $locale }}" href="{{ $alternateUrl }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ url($currentPath) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $alternateLinks['it'] }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- FONT GOOGLE --}}

@@ -15,12 +15,16 @@ class SetLocaleMiddleware
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
-{
-    // Se esiste la lingua in sessione, impostala nell'app
-    if (session()->has('locale')) {
-        App::setLocale(session()->get('locale'));
-    }
+    {
+        // Se il locale è nel prefisso URL, usalo e salvalo in sessione
+        $locale = $request->route('locale');
+        if ($locale && in_array($locale, ['it', 'en', 'es', 'fr'])) {
+            App::setLocale($locale);
+            session(['locale' => $locale]);
+        } elseif (session()->has('locale')) {
+            App::setLocale(session()->get('locale'));
+        }
 
-    return $next($request);
-}
+        return $next($request);
+    }
 }
