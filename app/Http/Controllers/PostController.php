@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Drivers\Gd\Driver;
@@ -40,7 +39,7 @@ class PostController extends Controller
             $query->whereYear('created_at', $year);
         }
 
-        $posts = $query->paginate(12)->withQueryString();
+        $posts = $query->paginate(9)->withQueryString();
         $tags = Tag::withCount('posts')
             ->having('posts_count', '>', 0)
             ->orderBy('name')
