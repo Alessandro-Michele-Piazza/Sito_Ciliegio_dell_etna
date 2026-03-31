@@ -181,7 +181,7 @@
     </div>
 
     {{-- FONT AWESOME --}}
-    <script src="https://kit.fontawesome.com/098ae14503.js" crossorigin="anonymous" defer></script>
+    <script src="https://kit.fontawesome.com/098ae14503.js" crossorigin="anonymous" defer class="_iub_cs_skip"></script>
 
     {{-- CAROSELLO --}}
 
