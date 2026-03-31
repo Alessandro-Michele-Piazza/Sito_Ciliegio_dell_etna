@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 // Route multilingua con prefisso lingua nell'URL (/it/contatti, /en/contatti, ecc.)
 // Ogni lingua ha il proprio URL permanente per SEO internazionale.
 Route::prefix('{locale}')
-    ->where(['locale' => 'it|en|es|fr'])
+    ->where(['locale' => 'it|en|es|fr|de'])
     ->group(function () {
         Route::get('/', [PublicController::class, 'home'])->name('localized.home');
         Route::get('/contatti', [PublicController::class, 'contatti'])->name('localized.contatti');
@@ -43,7 +43,7 @@ Route::get('/uploads/{path}', function (string $path) {
 Route::get('/', fn() => redirect('/it', 301))->name("home");
 Route::get('/sitemap.xml', function () {
     $today = now()->toDateString();
-    $supportedLocales = ['it', 'en', 'es', 'fr'];
+    $supportedLocales = ['it', 'en', 'es', 'fr', 'de'];
 
     // Pagine statiche con percorso relativo
     $baseUrls = [

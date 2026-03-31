@@ -18,7 +18,7 @@ class SetLocaleMiddleware
     {
         // Se il locale è nel prefisso URL, usalo e salvalo in sessione
         $locale = $request->route('locale');
-        if ($locale && in_array($locale, ['it', 'en', 'es', 'fr'])) {
+        if ($locale && in_array($locale, ['it', 'en', 'es', 'fr', 'de'])) {
             App::setLocale($locale);
             session(['locale' => $locale]);
             // Remove locale from route parameters so it doesn't interfere
