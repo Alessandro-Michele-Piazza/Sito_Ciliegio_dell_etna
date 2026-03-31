@@ -117,8 +117,8 @@
             {{-- <p class="mb-2">
                 © {{ date('Y') }} <strong>Il Ciliegio dell'Etna</strong>. Tutti i diritti riservati.
                 <span class="ms-md-3 d-block d-md-inline">
-                    <a href="#" id="privacy_scritta">Privacy Policy</a> | <a href="#"
-                        id="cookie_scritta">Cookie Policy</a>
+                    <a href="https://www.iubenda.com/privacy-policy/63024831" id="privacy_scritta">Privacy Policy</a> | 
+                    <a href="https://www.iubenda.com/cookie-policy/63024831" id="cookie_scritta">Cookie Policy</a>
                 </span>
             </p> --}}
             <p class="small opacity-75 mb-0 my-3 ">
