@@ -114,17 +114,20 @@
     <!-- COPYRIGHT -->
     <div class="footer-bottom text-center py-4 mt-4">
         <div class="container">
-            {{-- <p class="mb-2">
+            <p class="mb-2">
                 © {{ date('Y') }} <strong>Il Ciliegio dell'Etna</strong>. Tutti i diritti riservati.
                 <span class="ms-md-3 d-block d-md-inline">
-                    <a href="https://www.iubenda.com/privacy-policy/63024831" id="privacy_scritta">Privacy Policy</a> | 
-                    <a href="https://www.iubenda.com/cookie-policy/63024831" id="cookie_scritta">Cookie Policy</a>
+                    <a href="https://www.iubenda.com/privacy-policy/55795456" class="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy Policy</a> |
+                    <a href="https://www.iubenda.com/privacy-policy/55795456/cookie-policy" class="iubenda-white iubenda-noiframe iubenda-embed" title="Cookie Policy">Cookie Policy</a>
                 </span>
-            </p> --}}
+            </p>
             <p class="small opacity-75 mb-0 my-3 ">
                 Powered by <a href="https://www.linkedin.com/in/alessandro-michele-piazza-13b751171/" target="_blank"
                     class="text-decoration-none" id="il_mio_nome">Alessandro Michele Piazza</a>
             </p>
         </div>
     </div>
+
+    {{-- Iubenda embed script (per apertura modale dei link Privacy/Cookie Policy) --}}
+    <script type="text/javascript">(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
 </footer>
