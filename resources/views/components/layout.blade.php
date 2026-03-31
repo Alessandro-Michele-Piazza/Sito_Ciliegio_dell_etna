@@ -28,8 +28,40 @@
 <html lang="{{ app()->getLocale() }}">
 
 <head>
-    {{-- IUBENDA - Cookie Solution (deve stare PRIMA di ogni altro script) --}}
-    <script type="text/javascript" src="https://embeds.iubenda.com/widgets/e16d33e4-a896-4d45-8858-e80da3847d65.js"></script>
+    {{-- IUBENDA - Cookie Solution con auto-blocking (deve stare PRIMA di ogni altro script) --}}
+    <script type="text/javascript">
+        var _iub = _iub || [];
+        _iub.csConfiguration = {
+            "siteId": 55795456,
+            "cookiePolicyId": 55795456,
+            "lang": "{{ app()->getLocale() }}",
+            "storage": {
+                "useSiteId": true
+            },
+            "purposes": "1,4,5",
+            "banner": {
+                "acceptButtonDisplay": true,
+                "customizeButtonDisplay": true,
+                "rejectButtonDisplay": true,
+                "position": "float-bottom-center",
+                "backgroundOverlay": true,
+                "textColor": "#fff",
+                "backgroundColor": "#001a23"
+            },
+            "callback": {
+                "onConsentGiven": function() {
+                    loadGA4();
+                    loadFBPixel();
+                },
+                "onConsentRejected": function() {
+                    // Non caricare nulla
+                }
+            },
+            "perPurposeConsent": true
+        };
+    </script>
+    <script type="text/javascript" src="https://cs.iubenda.com/autoblocking/55795456.js"></script>
+    <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -121,41 +153,57 @@
     <meta name="twitter:description" content="{{ $pageOgDescription }}">
     <meta name="twitter:image" content="{{ $pageOgImage }}">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZFDYL98V"></script>
+    <!-- Google tag (gtag.js) - Bloccato fino al consenso cookie -->
     <script>
-        window.dataLayer = window.dataLayer || [];
+        var ga4Loaded = false;
 
-        function gtag() {
-            dataLayer.push(arguments);
+        function loadGA4() {
+            if (ga4Loaded) return;
+            ga4Loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src =
+                'https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id', 'G-VNZFDYL98V') }}';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', '{{ config('services.google.analytics_id', 'G-VNZFDYL98V') }}');
         }
-        gtag('js', new Date());
-
-        gtag('config', 'G-VNZFDYL98V');
     </script>
 
-    <!-- Facebook Pixel Code -->
+    <!-- Facebook Pixel Code - Bloccato fino al consenso cookie -->
     <script>
-        ! function(f, b, e, v, n, t, s) {
-            if (f.fbq) return;
-            n = f.fbq = function() {
-                n.callMethod ?
-                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n;
-            n.push = n;
-            n.loaded = !0;
-            n.version = '2.0';
-            n.queue = [];
-            t = b.createElement(e);
-            t.async = !0;
-            t.src = v;
-            s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '2142646939454249');
-        fbq('track', 'PageView');
+        var fbPixelLoaded = false;
+
+        function loadFBPixel() {
+            if (fbPixelLoaded) return;
+            fbPixelLoaded = true;
+            ! function(f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function() {
+                    n.callMethod ?
+                        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }
+            (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '2142646939454249');
+            fbq('track', 'PageView');
+        }
     </script>
     <noscript><img height="1" width="1" style="display:none"
             src="https://www.facebook.com/tr?id=2142646939454249&ev=PageView&noscript=1" /></noscript>
@@ -182,8 +230,8 @@
 
     {{-- FONT AWESOME (CDN CSS – non viene bloccato dall'auto-blocking Iubenda) --}}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-          crossorigin="anonymous" referrerpolicy="no-referrer" />
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     {{-- CAROSELLO --}}
 

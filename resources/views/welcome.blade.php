@@ -1,7 +1,5 @@
-<x-layout title="{{ __('ui.homepage_title') }}"
-    metaDescription="{{ __('ui.homepage_meta_description') }}"
-    ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre"
-    ogDescription="{{ __('ui.homepage_meta_description') }}"
+<x-layout title="{{ __('ui.homepage_title') }}" metaDescription="{{ __('ui.homepage_meta_description') }}"
+    ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre" ogDescription="{{ __('ui.homepage_meta_description') }}"
     ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ route('home') }}">
     @php
         $structuredData = [
@@ -41,9 +39,9 @@
     </script>
 
     <div class="h-video">
-        <video class="video_home px-0" autoplay loop muted playsinline preload="metadata"
+        <video class="video_home px-0" autoplay loop muted playsinline preload="none"
             poster="{{ asset('images/ciliegio_esterno.webp') }}">
-            <source src="{{ asset('media/video_ciliegio_home.mp4') }}" type="video/mp4">
+            <source src="{{ asset('media/video_ciliegio_home.webm') }}" type="video/webm">
         </video>
     </div>
 
