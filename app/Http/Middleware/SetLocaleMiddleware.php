@@ -21,6 +21,9 @@ class SetLocaleMiddleware
         if ($locale && in_array($locale, ['it', 'en', 'es', 'fr'])) {
             App::setLocale($locale);
             session(['locale' => $locale]);
+            // Remove locale from route parameters so it doesn't interfere
+            // with controller method parameter resolution (implicit model binding).
+            $request->route()->forgetParameter('locale');
         } elseif (session()->has('locale')) {
             App::setLocale(session()->get('locale'));
         }

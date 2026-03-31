@@ -788,7 +788,6 @@ body::-webkit-scrollbar-thumb {
 .footer-socials {
     display: flex;
     gap: 15px;
-    margin-top: 20px;
 }
 
 .footer-socials a {
@@ -866,6 +865,45 @@ body::-webkit-scrollbar-thumb {
 #indicazione_mappa_footer:hover {
     padding-left: 8px;
     color: var(--rosso_ciliegia);
+}
+
+/* --- Footer divider & language switcher --- */
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.08);
+    margin: 1.5rem 0 0;
+    opacity: 1;
+}
+
+.footer-lang-switcher {
+    display: flex;
+    gap: 6px;
+}
+
+.footer-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 3px;
+    border: 2px solid transparent;
+    opacity: 0.55;
+    transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.footer-flag:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.footer-flag--active {
+    opacity: 1;
+    border-color: var(--verde_chiaro);
+}
+
+.footer-flag img {
+    display: block;
+    border-radius: 2px;
+    height: auto;
 }
 
 #privacy_scritta:hover {

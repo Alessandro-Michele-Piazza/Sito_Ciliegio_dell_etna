@@ -63,8 +63,9 @@
         </div>
 
         <!-- RIGA INFERIORE: SOCIAL A SINISTRA, LINGUA A DESTRA -->
-        <div class="row align-items-center">
-            <div class="col-6">
+        <hr class="footer-divider">
+        <div class="row align-items-center py-3">
+            <div class="col-auto">
                 <div class="footer-socials d-flex gap-3">
                     <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook" rel="noopener noreferrer" target="_blank" aria-label="Seguici su Facebook"><i
                             class="fab fa-facebook-f"></i></a>
@@ -77,38 +78,35 @@
                 </div>
             </div>
 
-            <div class="col-6 d-flex justify-content-end">
-                <div class="dropup">
-                    <button id="langBtn"
-                        class="btn dropdown-toggle d-flex align-items-center border-0 shadow-none p-0" type="button"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <x-_locale lang="{{ App::getLocale() }}" />
-                    </button>
-
-                    <ul id="langMenu" class="dropdown-menu dropdown-menu-end bg-dark border-secondary shadow-lg">
-                        <div class="d-flex flex-column align-items-center gap-2 py-2">
-                            @if (App::getLocale() !== 'it')
-                                <li><x-_locale lang="it" /></li>
-                            @endif
-                            @if (App::getLocale() !== 'en')
-                                <li><x-_locale lang="en" /></li>
-                            @endif
-                            @if (App::getLocale() !== 'es')
-                                <li><x-_locale lang="es" /></li>
-                            @endif
-                            @if (App::getLocale() !== 'fr')
-                                <li><x-_locale lang="fr" /></li>
-                            @endif
-                            @if (App::getLocale() !== 'de')
-                                <li><x-_locale lang="de" /></li>
-                            @endif
-
-                        </div>
-                    </ul>
+            <div class="col-auto ms-auto">
+                <div class="footer-lang-switcher d-flex align-items-center gap-2">
+                    @foreach (['it', 'en', 'es', 'fr', 'de'] as $loc)
+                        @php
+                            $countryCode = ['it' => 'it', 'en' => 'gb', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'][$loc];
+                            $path = request()->path();
+                            $pathWithoutLocale = $path;
+                            foreach (['it', 'en', 'es', 'fr', 'de'] as $l) {
+                                if (str_starts_with($path, $l . '/')) {
+                                    $pathWithoutLocale = substr($path, strlen($l) + 1);
+                                    break;
+                                } elseif ($path === $l) {
+                                    $pathWithoutLocale = '';
+                                    break;
+                                }
+                            }
+                            $localizedUrl = url($loc . ($pathWithoutLocale ? '/' . $pathWithoutLocale : ''));
+                        @endphp
+                        <a href="{{ $localizedUrl }}"
+                           class="footer-flag{{ App::getLocale() === $loc ? ' footer-flag--active' : '' }}"
+                           title="{{ strtoupper($loc) }}">
+                            <img src="https://flagcdn.com/w40/{{ $countryCode }}.png"
+                                 alt="{{ strtoupper($loc) }}" width="24" loading="lazy">
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </div>
-    </div>
+    </hr>
 
     <!-- COPYRIGHT -->
     <div class="footer-bottom text-center py-4 mt-4">
