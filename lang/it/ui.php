@@ -2,6 +2,8 @@
 
 return [
     'Homepage' => 'Homepage',
+    'homepage_title' => 'Agriturismo Il Ciliegio dell\'Etna | Ristorante, Camere e Pizzeria a Giarre (CT)',
+    'homepage_meta_description' => 'Agriturismo ai piedi dell\'Etna a Giarre (Catania): ristorante con cucina siciliana, pizzeria, camere con vista e esperienze sul vulcano. Prenota ora il tuo soggiorno.',
     'footer_scritta' => "Un'oasi di gusto e relax ai piedi del vulcano. Tradizione siciliana, materie prime d'eccellenza e un'accoglienza che profuma di casa.",
     'esplora' => 'Esplora',
     'il_ristorante' => 'Il Ristorante',

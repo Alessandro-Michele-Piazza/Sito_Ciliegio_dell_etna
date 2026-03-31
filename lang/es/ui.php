@@ -12,6 +12,8 @@ return [
     |
     */
     'Homepage' => 'Inicio',
+    'homepage_title' => 'Agroturismo Il Ciliegio dell\'Etna | Restaurante, Habitaciones y Pizzería en Giarre (CT)',
+    'homepage_meta_description' => 'Agroturismo a los pies del Etna en Giarre (Catania): restaurante con cocina siciliana, pizzería, habitaciones con vistas y experiencias en el volcán. Reserva ahora.',
     'footer_scritta' => 'Un oasis de sabor y relajación al pie del volcán. Tradición siciliana, excelentes materias primas y una acogida que huele a hogar.',
     'esplora' => 'Explorar',
     'il_ristorante' => 'El Restaurante',

@@ -2,6 +2,8 @@
 
 return [
     'Homepage' => 'Startseite',
+    'homepage_title' => 'Agriturismo Il Ciliegio dell\'Etna | Restaurant, Zimmer & Pizzeria in Giarre (CT)',
+    'homepage_meta_description' => 'Bauernhof am Fuße des Ätna in Giarre (Catania): Restaurant mit sizilianischer Küche, Pizzeria, Zimmer mit Aussicht und Vulkan-Erlebnisse. Jetzt buchen.',
     'footer_scritta' => "Eine Oase des Geschmacks und der Entspannung am Fuße des Vulkans. Sizilianische Tradition, exzellente Rohstoffe und eine herzliche Gastfreundschaft, die nach Zuhause duftet.",
     'esplora' => 'Entdecken',
     'il_ristorante' => 'Das Restaurant',

@@ -1,8 +1,7 @@
-<x-layout title="Homepage"
-    metaDescription="Agriturismo Il Ciliegio dell'Etna a Giarre: camere, ristorante, pizzeria ed esperienze sull'Etna."
+<x-layout title="{{ __('ui.homepage_title') }}"
+    metaDescription="{{ __('ui.homepage_meta_description') }}"
     ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre"
-    ogDescription="Agriturismo, ristorante e pizzeria a Giarre con camere e esperienze sul territorio dell'Etna."
-    {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
+    ogDescription="{{ __('ui.homepage_meta_description') }}"
     ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ route('home') }}">
     @php
         $structuredData = [
@@ -42,8 +41,8 @@
     </script>
 
     <div class="h-video">
-        <video class="video_home px-0" autoplay loop muted playsinline>
-
+        <video class="video_home px-0" autoplay loop muted playsinline preload="metadata"
+            poster="{{ asset('images/ciliegio_esterno.webp') }}">
             <source src="{{ asset('media/video_ciliegio_home.mp4') }}" type="video/mp4">
         </video>
     </div>

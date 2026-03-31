@@ -12,6 +12,8 @@ return [
     |
     */
     'Homepage' => 'Homepage',
+    'homepage_title' => 'Agriturismo Il Ciliegio dell\'Etna | Restaurant, Rooms & Pizzeria in Giarre (CT)',
+    'homepage_meta_description' => 'Farmhouse at the foot of Mount Etna in Giarre (Catania): Sicilian restaurant, pizzeria, rooms with a view and volcano experiences. Book your stay now.',
     'footer_scritta' => 'An oasis of taste and relaxation at the foot of the volcano. Sicilian tradition, excellent raw materials and a welcome that smells like home.',
     'esplora' => 'Explore',
     'il_ristorante' => 'The Restaurant',
