@@ -158,7 +158,7 @@
 
         {{-- Paginazione --}}
         @if ($posts->hasPages())
-            <div class="d-flex justify-content-center mt-5">
+            <div class="mt-5">
                 {{ $posts->links('vendor.pagination.blog') }}
             </div>
         @endif

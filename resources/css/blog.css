@@ -500,67 +500,86 @@
    PAGINAZIONE BLOG
    ═══════════════════════════════════════════ */
 
-.blog-pagination ul {
+#blog-container-main .blog-pagination {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    justify-content: center;
 }
 
-.blog-pagination li a,
-.blog-pagination li span {
+#blog-container-main .blog-pagination ul {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    list-style: none !important;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+#blog-container-main .blog-pagination li {
+    list-style: none !important;
+    display: inline-flex;
+}
+
+#blog-container-main .blog-pagination li a,
+#blog-container-main .blog-pagination li span {
     display: grid;
     place-items: center;
-    min-width: 40px;
-    height: 40px;
-    padding: 0 10px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
     border-radius: 12px;
     border: 1.5px solid #e4e7eb;
     background: #fff;
     color: #555;
     font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.blog-pagination li a:hover {
+#blog-container-main .blog-pagination li a:hover {
     border-color: var(--rosso_ciliegia);
     color: var(--rosso_ciliegia);
     background: rgba(222, 7, 34, 0.04);
-    box-shadow: 0 2px 8px rgba(222, 7, 34, 0.1);
+    box-shadow: 0 3px 12px rgba(222, 7, 34, 0.12);
+    transform: translateY(-1px);
 }
 
-.blog-pagination li.active span {
+#blog-container-main .blog-pagination li.active span {
     background: var(--rosso_ciliegia);
     border-color: var(--rosso_ciliegia);
     color: #fff;
-    box-shadow: 0 2px 10px rgba(222, 7, 34, 0.25);
+    box-shadow: 0 3px 12px rgba(222, 7, 34, 0.3);
 }
 
-.blog-pagination li.disabled span {
+#blog-container-main .blog-pagination li.disabled span {
     color: #ccc;
-    border-color: #eee;
+    border-color: #f0f0f0;
     background: #fafafa;
     cursor: default;
+    box-shadow: none;
 }
 
-.blog-pagination li a i,
-.blog-pagination li span i {
-    font-size: 0.7rem;
+#blog-container-main .blog-pagination li a i,
+#blog-container-main .blog-pagination li span i {
+    font-size: 0.72rem;
 }
 
 @media (max-width: 767.98px) {
-    .blog-pagination li a,
-    .blog-pagination li span {
-        min-width: 36px;
-        height: 36px;
-        font-size: 0.8rem;
+    #blog-container-main .blog-pagination ul {
+        gap: 6px;
+    }
+
+    #blog-container-main .blog-pagination li a,
+    #blog-container-main .blog-pagination li span {
+        min-width: 38px;
+        height: 38px;
+        font-size: 0.82rem;
         border-radius: 10px;
-        padding: 0 8px;
+        padding: 0 10px;
     }
 }
 
