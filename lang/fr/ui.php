@@ -4,6 +4,12 @@ return [
     'Homepage' => 'Accueil',
     'homepage_title' => 'Agritourisme Il Ciliegio dell\'Etna | Restaurant, Chambres et Pizzeria à Giarre (CT)',
     'homepage_meta_description' => 'Agritourisme au pied de l\'Etna à Giarre (Catane) : restaurant de cuisine sicilienne, pizzeria, chambres avec vue et expériences sur le volcan. Réservez maintenant.',
+    'ristorazione_page_title' => 'Restaurant et Pizzeria à Giarre | Cuisine Sicilienne sur l\'Etna - Il Ciliegio dell\'Etna',
+    'camere_page_title' => 'Chambres Agritourisme Etna | B&B à Giarre avec Vue - Il Ciliegio dell\'Etna',
+    'eventi_page_title' => 'Salle de Réception à Giarre | Agritourisme sur l\'Etna - Il Ciliegio dell\'Etna',
+    'esperienze_page_title' => 'Que Faire sur l\'Etna | Excursions et Activités - Il Ciliegio dell\'Etna',
+    'contatti_page_title' => 'Contacts et Comment Arriver | Agritourisme Il Ciliegio dell\'Etna - Giarre (CT)',
+    'wine_tour_page_title' => 'Wine Tour et Dégustation de Vins de l\'Etna | Giarre - Il Ciliegio dell\'Etna',
     'footer_scritta' => "Un havre de saveur et de détente au pied du volcan. Tradition sicilienne, matières premières d'excellence et un accueil qui fleure bon la maison.",
     'esplora' => 'Explorer',
     'il_ristorante' => 'Le Restaurant',
@@ -236,7 +242,7 @@ return [
 
 
     // CORSO PIZZERIA
-    'corso_pizzeria_title' => 'Cours de Pizza Italienne Classique',
+    'corso_pizzeria_title' => 'Cours de Pizza Italienne | Apprenez à Faire la Pizza en Sicile - Il Ciliegio dell\'Etna',
     'corso_pizzeria_badge' => 'Expérience sicilienne authentique',
     'corso_pizzeria_h1' => 'Apprenez la vraie pizza italienne classique',
     'corso_pizzeria_lead' => 'Pâte à levée naturelle, farines locales sélectionnées et techniques traditionnelles. Un cours pratique, clair et engageant.',
@@ -278,7 +284,7 @@ return [
 
 
     // CORSO CUCINA
-    'corso_cucina_title' => 'Cours de Cuisine Sicilienne',
+    'corso_cucina_title' => 'Cours de Cuisine Sicilienne sur l\'Etna | Cooking Class à Giarre - Il Ciliegio dell\'Etna',
     'corso_cucina_badge' => 'Ciliegio Cooking School',
     'corso_cucina_h1' => 'Programmation des cours de cuisine sicilienne',
     'corso_cucina_lead' => 'Une expérience authentique dans notre lieu : techniques simples et innovantes, de l\'entrée au dessert, avec attention à l\'hygiène et au comportement en cuisine.',

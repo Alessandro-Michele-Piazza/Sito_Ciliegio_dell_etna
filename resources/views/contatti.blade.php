@@ -1,9 +1,8 @@
 <x-layout
-    title="{{ __('ui.Contatti') }}"
+    title="{{ __('ui.contatti_page_title') }}"
     metaDescription="Contatta Il Ciliegio dell'Etna: telefono, email, indirizzo e form per informazioni e prenotazioni."
     ogTitle="Contatti | Il Ciliegio dell'Etna"
     ogDescription="Contatti, indirizzo e orari de Il Ciliegio dell'Etna a Giarre."
-    {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ asset('images/logo_ciliegio.webp') }}"
     canonical="{{ localized_route('contatti') }}"
 >

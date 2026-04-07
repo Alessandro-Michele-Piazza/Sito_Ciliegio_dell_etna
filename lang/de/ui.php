@@ -4,6 +4,12 @@ return [
     'Homepage' => 'Startseite',
     'homepage_title' => 'Agriturismo Il Ciliegio dell\'Etna | Restaurant, Zimmer & Pizzeria in Giarre (CT)',
     'homepage_meta_description' => 'Bauernhof am Fuße des Ätna in Giarre (Catania): Restaurant mit sizilianischer Küche, Pizzeria, Zimmer mit Aussicht und Vulkan-Erlebnisse. Jetzt buchen.',
+    'ristorazione_page_title' => 'Restaurant & Pizzeria in Giarre | Sizilianische Küche am Ätna - Il Ciliegio dell\'Etna',
+    'camere_page_title' => 'Zimmer Agriturismo Ätna | B&B in Giarre mit Aussicht - Il Ciliegio dell\'Etna',
+    'eventi_page_title' => 'Eventlocation in Giarre | Agriturismo am Ätna - Il Ciliegio dell\'Etna',
+    'esperienze_page_title' => 'Aktivitäten am Ätna | Ausflüge und Touren - Il Ciliegio dell\'Etna',
+    'contatti_page_title' => 'Kontakt und Anfahrt | Agriturismo Il Ciliegio dell\'Etna - Giarre (CT)',
+    'wine_tour_page_title' => 'Weintour und Weinverkostung Ätna | Giarre - Il Ciliegio dell\'Etna',
     'footer_scritta' => "Eine Oase des Geschmacks und der Entspannung am Fuße des Vulkans. Sizilianische Tradition, exzellente Rohstoffe und eine herzliche Gastfreundschaft, die nach Zuhause duftet.",
     'esplora' => 'Entdecken',
     'il_ristorante' => 'Das Restaurant',
@@ -223,7 +229,7 @@ return [
     'header_subtitle' => 'Tradition, Qualität und sizilianische Gastfreundschaft',
 
     // CORSO PIZZERIA
-    'corso_pizzeria_title' => 'Kurs für klassische italienische Pizza',
+    'corso_pizzeria_title' => 'Italienischer Pizzakurs | Pizza Backen lernen in Sizilien - Il Ciliegio dell\'Etna',
     'corso_pizzeria_badge' => 'Authentische sizilianische Erfahrung',
     'corso_pizzeria_h1' => 'Lernen Sie die echte klassische italienische Pizza',
     'corso_pizzeria_lead' => 'Natursauerteig, ausgewählte Mehle aus der Region und traditionelle Techniken. Ein praktischer, klarer und fesselnder Kurs.',
@@ -262,7 +268,7 @@ return [
     'corso_pizzeria_contattaci' => 'Kontaktieren Sie uns',
 
     // CORSO CUCINA
-    'corso_cucina_title' => 'Sizilianischer Kochkurs',
+    'corso_cucina_title' => 'Sizilianischer Kochkurs am Ätna | Cooking Class in Giarre - Il Ciliegio dell\'Etna',
     'corso_cucina_badge' => 'Ciliegio Cooking School',
     'corso_cucina_h1' => 'Programm der sizilianischen Kochkurse',
     'corso_cucina_lead' => 'Ein authentisches Erlebnis an unserem Standort: einfache und innovative Techniken, von der Vorspeise bis zum Dessert, mit Augenmerk auf Hygiene und Verhalten in der Küche.',

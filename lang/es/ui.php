@@ -13,6 +13,12 @@ return [
     */
     'Homepage' => 'Inicio',
     'homepage_title' => 'Agroturismo Il Ciliegio dell\'Etna | Restaurante, Habitaciones y Pizzería en Giarre (CT)',
+    'ristorazione_page_title' => 'Restaurante y Pizzería en Giarre | Cocina Siciliana en el Etna - Il Ciliegio dell\'Etna',
+    'camere_page_title' => 'Habitaciones Agroturismo Etna | B&B en Giarre con Vista - Il Ciliegio dell\'Etna',
+    'eventi_page_title' => 'Salón de Eventos en Giarre | Agroturismo en el Etna - Il Ciliegio dell\'Etna',
+    'esperienze_page_title' => 'Qué Hacer en el Etna | Excursiones y Actividades - Il Ciliegio dell\'Etna',
+    'contatti_page_title' => 'Contactos y Cómo Llegar | Agroturismo Il Ciliegio dell\'Etna - Giarre (CT)',
+    'wine_tour_page_title' => 'Wine Tour y Degustación de Vinos del Etna | Giarre - Il Ciliegio dell\'Etna',
     'homepage_meta_description' => 'Agroturismo a los pies del Etna en Giarre (Catania): restaurante con cocina siciliana, pizzería, habitaciones con vistas y experiencias en el volcán. Reserva ahora.',
     'footer_scritta' => 'Un oasis de sabor y relajación al pie del volcán. Tradición siciliana, excelentes materias primas y una acogida que huele a hogar.',
     'esplora' => 'Explorar',
@@ -226,7 +232,7 @@ return [
     'Degustazioni_Footer' => 'Ciliegio dell’Etna — Degustaciones para grupos. Para reservas e información, contáctanos a través del sitio.',
 
     // CORSO PIZZERIA
-    'corso_pizzeria_title' => 'Curso de Pizza Clásica Italiana',
+    'corso_pizzeria_title' => 'Curso de Pizza Italiana | Aprende a Hacer Pizza en Sicilia - Il Ciliegio dell\'Etna',
     'corso_pizzeria_badge' => 'Experiencia siciliana auténtica',
     'corso_pizzeria_h1' => 'Aprende la verdadera pizza clásica italiana',
     'corso_pizzeria_lead' => 'Masa de fermentación natural, harinas locales seleccionadas y técnicas tradicionales. Un curso práctico, claro y atractivo.',
@@ -267,7 +273,7 @@ return [
     // CORSO CUCINA
 
     // CORSO CUCINA
-    'corso_cucina_title' => 'Curso de Cocina Siciliana',
+    'corso_cucina_title' => 'Curso de Cocina Siciliana en el Etna | Cooking Class en Giarre - Il Ciliegio dell\'Etna',
     'corso_cucina_badge' => 'Ciliegio Cooking School',
     'corso_cucina_h1' => 'Programación de lecciones de cocina siciliana',
     'corso_cucina_lead' => 'Una experiencia auténtica en nuestra ubicación: técnicas simples e innovadoras, desde el aperitivo hasta el postre, con atención a la higiene y el comportamiento en la cocina.',

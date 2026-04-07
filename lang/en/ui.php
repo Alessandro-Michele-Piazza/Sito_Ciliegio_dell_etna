@@ -14,6 +14,12 @@ return [
     'Homepage' => 'Homepage',
     'homepage_title' => 'Agriturismo Il Ciliegio dell\'Etna | Restaurant, Rooms & Pizzeria in Giarre (CT)',
     'homepage_meta_description' => 'Farmhouse at the foot of Mount Etna in Giarre (Catania): Sicilian restaurant, pizzeria, rooms with a view and volcano experiences. Book your stay now.',
+    'ristorazione_page_title' => 'Restaurant & Pizzeria in Giarre | Sicilian Cuisine on Mount Etna - Il Ciliegio dell\'Etna',
+    'camere_page_title' => 'Rooms at Agriturismo Etna | B&B in Giarre with View - Il Ciliegio dell\'Etna',
+    'eventi_page_title' => 'Event Venue in Giarre | Agriturismo on Mount Etna - Il Ciliegio dell\'Etna',
+    'esperienze_page_title' => 'Things to Do on Mount Etna | Tours & Activities - Il Ciliegio dell\'Etna',
+    'contatti_page_title' => 'Contacts & Directions | Agriturismo Il Ciliegio dell\'Etna - Giarre (CT)',
+    'wine_tour_page_title' => 'Wine Tour & Etna Wine Tasting | Winery in Giarre - Il Ciliegio dell\'Etna',
     'footer_scritta' => 'An oasis of taste and relaxation at the foot of the volcano. Sicilian tradition, excellent raw materials and a welcome that smells like home.',
     'esplora' => 'Explore',
     'il_ristorante' => 'The Restaurant',
@@ -245,7 +251,7 @@ return [
 
 
     // CORSO PIZZERIA
-    'corso_pizzeria_title' => 'Classic Italian Pizza Course',
+    'corso_pizzeria_title' => 'Italian Pizza Course | Learn to Make Pizza in Sicily - Il Ciliegio dell\'Etna',
     'corso_pizzeria_badge' => 'Authentic Sicilian experience',
     'corso_pizzeria_h1' => 'Learn true classic Italian pizza',
     'corso_pizzeria_lead' => 'Naturally leavened dough, selected local flours and traditional techniques. A practical, clear and engaging course.',
@@ -287,7 +293,7 @@ return [
     // CORSO CUCINA
 
     // CORSO CUCINA
-    'corso_cucina_title' => 'Sicilian Cooking Course',
+    'corso_cucina_title' => 'Sicilian Cooking Class on Mount Etna | Cooking Course in Giarre - Il Ciliegio dell\'Etna',
     'corso_cucina_badge' => 'Ciliegio Cooking School',
     'corso_cucina_h1' => 'Sicilian Cooking Lessons Schedule',
     'corso_cucina_lead' => 'An authentic experience in our location: simple and innovative techniques, from appetizer to dessert, with attention to hygiene and kitchen behavior.',

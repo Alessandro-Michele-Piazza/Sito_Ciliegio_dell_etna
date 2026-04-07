@@ -17,7 +17,7 @@
     $quadruplaDesktopImage = $versionedMedia('media/quadrupla.webp');
 @endphp
 
-<x-layout title="{{ __('ui.Camere') }}"
+<x-layout title="{{ __('ui.camere_page_title') }}"
     metaDescription="Camere confortevoli con servizi moderni presso Il Ciliegio dell'Etna a Giarre."
     ogTitle="Camere | Il Ciliegio dell'Etna"
     ogDescription="Camere matrimoniali e triple con comfort, Wi-Fi e servizi per un soggiorno rilassante."
