@@ -1,5 +1,5 @@
 <footer class="footer-modern">
-    <div class="container pt-5 px-0">
+    <div class="container-fluid px-4 px-lg-5 pt-5">
         <!-- RIGA SUPERIORE: LOGO E INFO -->
         <div class="row g-4 mb-2">
             <!-- COLONNA BRAND -->
@@ -104,7 +104,7 @@
                 </div>
             </div>
         </div>
-    </hr>
+    </div>
 
     <!-- COPYRIGHT -->
     <div class="footer-bottom text-center py-4 mt-4">
