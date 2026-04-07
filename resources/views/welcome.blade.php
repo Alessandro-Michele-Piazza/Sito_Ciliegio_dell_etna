@@ -69,7 +69,7 @@
                 <span class="sub-label scritta_rossa"> {{ __('ui.dal_2005') }} </span>
                 <h1 class="titolo-mission scritta_verde_scuro mt-2 h2">
                     Agriturismo Il Ciliegio dell'Etna <br>
-                    <span class="testo-radici-sul-vulcano">{{ __('ui.radici_sul_vulcano') }}</span>
+                    <span class="testo-radici-sul-vulcano">{{ __('ui.homepage_h1_sub') }}</span>
                 </h1>
                 <div class="divider-short mx-auto mx-lg-0"></div>
             </div>
@@ -120,7 +120,7 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/foto_pc(5).webp') }}" class=" img-scacchiera-custom"
-                        alt="Scorcio dell'agriturismo Il Ciliegio dell'Etna">
+                        alt="{{ __('ui.alt_homepage_ristorante') }}">
                 </picture>
             </div>
 
@@ -188,7 +188,7 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/foto(12).webp') }}" class=" img-scacchiera-custom"
-                        alt="Camera e arredamento presso Il Ciliegio dell'Etna">
+                        alt="{{ __('ui.alt_homepage_camere') }}">
                 </picture>
             </div>
         </div>
@@ -208,7 +208,7 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/nozze_pc.webp') }}" class=" img-scacchiera-custom"
-                        alt="Scorcio dell'agriturismo Il Ciliegio dell'Etna">
+                        alt="{{ __('ui.alt_homepage_eventi') }}">
                 </picture>
             </div>
 

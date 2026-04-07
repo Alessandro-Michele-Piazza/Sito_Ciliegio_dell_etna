@@ -43,7 +43,7 @@
             </div>
 
             <div class="col-lg-6">
-                <img src="{{ asset('media/pizza_5.webp') }}" alt="Corso di pizza"
+                <img src="{{ asset('media/pizza_5.webp') }}" alt="{{ __('ui.corso_pizzeria_alt_hero') }}"
                     class="img-fluid rounded-3 shadow-sm">
             </div>
         </div>

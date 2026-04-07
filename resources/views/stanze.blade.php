@@ -32,14 +32,14 @@
                     <div class="swiper-slide">
 
                         <img src="{{ $heroBaldacchinoImage }}" class="img_carosello_stanza"
-                            alt="Foto Camera Romantica con letto a Baldacchino" loading="lazy">
+                            alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna" loading="lazy">
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza" alt="Foto Terrazza "
+                        <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza" alt="Terrazza panoramica con vista Etna e costa ionica"
                             loading="lazy">
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza" alt="Foto vista dal balcone"
+                        <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza" alt="Vista panoramica dal balcone dell'agriturismo sull'Etna a Giarre"
                             loading="eager">
                     </div>
                 </div>
@@ -59,7 +59,7 @@
                         <source media="(max-width: 767px)" srcset="{{ $matrimonialiMobileImage }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom"
-                            alt="Camere Matrimoniali" loading="lazy">
+                            alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy">
                     </picture>
                 </div>
 
@@ -112,7 +112,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom" alt="Camere Triple Superior"
+                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom" alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre"
                             loading="lazy">
                     </picture>
                 </div>
@@ -172,7 +172,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom" alt="Camere Quadruple"
+                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom" alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre"
                             loading="lazy">
                     </picture>
                 </div>
