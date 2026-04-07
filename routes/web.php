@@ -8,24 +8,44 @@ use App\Http\Controllers\PublicController;
 use App\Models\Post;
 use Illuminate\Support\Facades\Route;
 
-// Route multilingua con prefisso lingua nell'URL (/it/contatti, /en/contatti, ecc.)
-// Ogni lingua ha il proprio URL permanente per SEO internazionale.
-Route::prefix('{locale}')
-    ->where(['locale' => 'it|en|es|fr|de'])
-    ->group(function () {
-        Route::get('/', [PublicController::class, 'home'])->name('localized.home');
-        Route::get('/contatti', [PublicController::class, 'contatti'])->name('localized.contatti');
-        Route::get('/camere', [PublicController::class, 'stanze'])->name('localized.stanze');
-        Route::get('/ristorazione', [PublicController::class, 'ristorazione'])->name('localized.ristorazione');
-        Route::get('/menu_domenicale', [ArticleController::class, 'index'])->name('localized.menu_domenicale');
-        Route::get('/esperienze', [PublicController::class, 'esperienze'])->name('localized.esperienze');
-        Route::get('/eventi', [PublicController::class, 'eventi'])->name('localized.eventi');
-        Route::get('/wine_tour', [PublicController::class, 'winetour'])->name('localized.winetour');
-        Route::get('/corso_pizzeria', [PublicController::class, 'corso_pizzeria'])->name('localized.corso_pizzeria');
-        Route::get('/corso_cucina', [PublicController::class, 'corso_cucina'])->name('localized.corso_cucina');
-        Route::get('/blog', [PostController::class, 'index'])->name('localized.blog.index');
-        Route::get('/blog/articolo/{blog:slug}', [PostController::class, 'show'])->name('localized.blog.show');
+// Route multilingua con URL tradotti per ogni lingua.
+// Es: /it/contatti, /en/contact, /es/contactos, /fr/contact, /de/kontakt
+$supportedLocales = ['it', 'en', 'es', 'fr', 'de'];
+$routeSlugs = config('route_slugs');
+
+// Mappa delle route: nome interno => [controller, metodo]
+$routeMap = [
+    'home'            => [[PublicController::class, 'home'], null],
+    'contatti'        => [[PublicController::class, 'contatti'], null],
+    'stanze'          => [[PublicController::class, 'stanze'], null],
+    'ristorazione'    => [[PublicController::class, 'ristorazione'], null],
+    'menu_domenicale' => [[ArticleController::class, 'index'], null],
+    'esperienze'      => [[PublicController::class, 'esperienze'], null],
+    'eventi'          => [[PublicController::class, 'eventi'], null],
+    'winetour'        => [[PublicController::class, 'winetour'], null],
+    'corso_pizzeria'  => [[PublicController::class, 'corso_pizzeria'], null],
+    'corso_cucina'    => [[PublicController::class, 'corso_cucina'], null],
+    'blog.index'      => [[PostController::class, 'index'], null],
+    'blog.show'       => [[PostController::class, 'show'], 'blog:slug'],
+];
+
+foreach ($supportedLocales as $locale) {
+    Route::prefix($locale)->group(function () use ($locale, $routeSlugs, $routeMap) {
+        // Homepage
+        Route::get('/', $routeMap['home'][0])->name("localized.{$locale}.home");
+
+        // Pagine statiche con slug tradotti
+        foreach ($routeSlugs[$locale] as $routeName => $slug) {
+            if ($routeName === 'blog.show') {
+                // Rotta con parametro dinamico
+                $path = '/' . str_replace('{blog}', '{blog:slug}', $slug);
+                Route::get($path, $routeMap[$routeName][0])->name("localized.{$locale}.{$routeName}");
+            } else {
+                Route::get('/' . $slug, $routeMap[$routeName][0])->name("localized.{$locale}.{$routeName}");
+            }
+        }
     });
+}
 
 // Serve uploaded files from storage without requiring a symlink
 Route::get('/uploads/{path}', function (string $path) {
@@ -44,55 +64,65 @@ Route::get('/', fn() => redirect('/it', 301))->name("home");
 Route::get('/sitemap.xml', function () {
     $today = now()->toDateString();
     $supportedLocales = ['it', 'en', 'es', 'fr', 'de'];
+    $routeSlugs = config('route_slugs');
 
-    // Pagine statiche con percorso relativo
-    $baseUrls = [
-        ['path' => '', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '1.0'],
-        ['path' => 'contatti', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.6'],
-        ['path' => 'camere', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-        ['path' => 'ristorazione', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-        ['path' => 'menu_domenicale', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.7'],
-        ['path' => 'esperienze', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-        ['path' => 'eventi', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-        ['path' => 'wine_tour', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-        ['path' => 'corso_pizzeria', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
-        ['path' => 'corso_cucina', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
-        ['path' => 'blog', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.7'],
+    // Route names con metadata SEO
+    $routeEntries = [
+        ['name' => 'home',            'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '1.0'],
+        ['name' => 'contatti',        'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.6'],
+        ['name' => 'stanze',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'ristorazione',    'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'menu_domenicale', 'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.7'],
+        ['name' => 'esperienze',      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'eventi',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'winetour',        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'corso_pizzeria',  'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['name' => 'corso_cucina',    'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['name' => 'blog.index',      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.7'],
     ];
 
     // Articoli del blog
     $posts = Post::query()->select(['slug', 'updated_at'])->get();
     foreach ($posts as $post) {
-        $baseUrls[] = [
-            'path' => 'blog/articolo/' . $post->slug,
-            'lastmod' => optional($post->updated_at)->toDateString() ?? $today,
+        $routeEntries[] = [
+            'name'       => 'blog.show',
+            'params'     => ['blog' => $post->slug],
+            'lastmod'    => optional($post->updated_at)->toDateString() ?? $today,
             'changefreq' => 'monthly',
-            'priority' => '0.6',
+            'priority'   => '0.6',
         ];
     }
 
     $xml = '<?xml version="1.0" encoding="UTF-8"?>';
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
 
-    foreach ($baseUrls as $baseUrl) {
+    foreach ($routeEntries as $entry) {
+        $params = $entry['params'] ?? [];
         foreach ($supportedLocales as $locale) {
-            $loc = $baseUrl['path'] ? url($locale . '/' . $baseUrl['path']) : url($locale);
+            $routeName = "localized.{$locale}.{$entry['name']}";
+            if (!\Illuminate\Support\Facades\Route::has($routeName)) continue;
+            $loc = route($routeName, $params);
 
             $xml .= '<url>';
             $xml .= '<loc>' . htmlspecialchars($loc, ENT_XML1) . '</loc>';
 
-            // Tag hreflang per tutte le lingue (compresa la corrente)
+            // Tag hreflang per tutte le lingue
             foreach ($supportedLocales as $altLocale) {
-                $altHref = $baseUrl['path'] ? url($altLocale . '/' . $baseUrl['path']) : url($altLocale);
+                $altRouteName = "localized.{$altLocale}.{$entry['name']}";
+                if (!\Illuminate\Support\Facades\Route::has($altRouteName)) continue;
+                $altHref = route($altRouteName, $params);
                 $xml .= '<xhtml:link rel="alternate" hreflang="' . $altLocale . '" href="' . htmlspecialchars($altHref, ENT_XML1) . '"/>';
             }
             // x-default punta alla versione italiana
-            $defaultHref = $baseUrl['path'] ? url('it/' . $baseUrl['path']) : url('it');
-            $xml .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . htmlspecialchars($defaultHref, ENT_XML1) . '"/>';
+            $defaultRouteName = "localized.it.{$entry['name']}";
+            if (\Illuminate\Support\Facades\Route::has($defaultRouteName)) {
+                $defaultHref = route($defaultRouteName, $params);
+                $xml .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . htmlspecialchars($defaultHref, ENT_XML1) . '"/>';
+            }
 
-            $xml .= '<lastmod>' . htmlspecialchars($baseUrl['lastmod'], ENT_XML1) . '</lastmod>';
-            $xml .= '<changefreq>' . htmlspecialchars($baseUrl['changefreq'], ENT_XML1) . '</changefreq>';
-            $xml .= '<priority>' . htmlspecialchars($baseUrl['priority'], ENT_XML1) . '</priority>';
+            $xml .= '<lastmod>' . htmlspecialchars($entry['lastmod'], ENT_XML1) . '</lastmod>';
+            $xml .= '<changefreq>' . htmlspecialchars($entry['changefreq'], ENT_XML1) . '</changefreq>';
+            $xml .= '<priority>' . htmlspecialchars($entry['priority'], ENT_XML1) . '</priority>';
             $xml .= '</url>';
         }
     }
@@ -102,7 +132,7 @@ Route::get('/sitemap.xml', function () {
     return response($xml, 200)->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
-// Redirect delle rotte senza prefisso lingua → versione localizzata (301 per SEO)
+// Redirect delle rotte senza prefisso lingua → versione italiana (301 per SEO)
 Route::get('/contatti', fn() => redirect('/it/contatti', 301))->name("contatti");
 Route::post('/contatti/invio', [ContactController::class, 'send'])->name('contact.send');
 Route::get('/camere', fn() => redirect('/it/camere', 301))->name("stanze");

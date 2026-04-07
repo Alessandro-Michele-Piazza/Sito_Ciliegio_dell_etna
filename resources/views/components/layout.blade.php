@@ -14,25 +14,21 @@
         $ogImage ?? (isset($post->image) ? route('uploads.serve', $post->image) : asset('images/logo_ciliegio.webp'));
     $pageOgType = $ogType ?? (isset($post) ? 'article' : 'website');
     $pageOgLocale = str_replace('_', '-', app()->getLocale());
-    $currentPath = request()->path();
-    $currentPath = $currentPath === '/' ? '' : $currentPath;
 
-    // Rimuove il prefisso lingua dal path se presente (es. /it/contatti → contatti)
-    $supportedLocales = ['it', 'en', 'es', 'fr'];
-    foreach ($supportedLocales as $loc) {
-        if (str_starts_with($currentPath, $loc . '/')) {
-            $currentPath = substr($currentPath, strlen($loc) + 1);
-            break;
-        } elseif ($currentPath === $loc) {
-            $currentPath = '';
-            break;
-        }
-    }
+    // Build alternate links using route names for proper localized URLs
+    $supportedLocales = ['it', 'en', 'es', 'fr', 'de'];
+    $currentBaseName = current_route_base_name();
+    $currentRouteParams = request()->route() ? request()->route()->parameters() : [];
+    // Remove 'locale' param if present
+    unset($currentRouteParams['locale']);
 
     $alternateLinks = [];
     foreach ($supportedLocales as $locale) {
-        $localizedPath = $currentPath ? $locale . '/' . $currentPath : $locale;
-        $alternateLinks[$locale] = url($localizedPath);
+        if ($currentBaseName) {
+            $alternateLinks[$locale] = localized_route_for($locale, $currentBaseName, $currentRouteParams);
+        } else {
+            $alternateLinks[$locale] = url($locale);
+        }
     }
 @endphp
 

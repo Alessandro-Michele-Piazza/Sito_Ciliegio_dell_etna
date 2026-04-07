@@ -82,21 +82,17 @@
 
             <div class="col-auto ms-auto">
                 <div class="footer-lang-switcher d-flex align-items-center gap-2">
+                    @php
+                        $baseName = current_route_base_name();
+                        $routeParams = request()->route() ? request()->route()->parameters() : [];
+                        unset($routeParams['locale']);
+                    @endphp
                     @foreach (['it', 'en', 'es', 'fr', 'de'] as $loc)
                         @php
                             $countryCode = ['it' => 'it', 'en' => 'gb', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'][$loc];
-                            $path = request()->path();
-                            $pathWithoutLocale = $path;
-                            foreach (['it', 'en', 'es', 'fr', 'de'] as $l) {
-                                if (str_starts_with($path, $l . '/')) {
-                                    $pathWithoutLocale = substr($path, strlen($l) + 1);
-                                    break;
-                                } elseif ($path === $l) {
-                                    $pathWithoutLocale = '';
-                                    break;
-                                }
-                            }
-                            $localizedUrl = url($loc . ($pathWithoutLocale ? '/' . $pathWithoutLocale : ''));
+                            $localizedUrl = $baseName
+                                ? localized_route_for($loc, $baseName, $routeParams)
+                                : url($loc);
                         @endphp
                         <a href="{{ $localizedUrl }}"
                            class="footer-flag{{ App::getLocale() === $loc ? ' footer-flag--active' : '' }}"

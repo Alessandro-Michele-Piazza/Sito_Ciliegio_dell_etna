@@ -16,14 +16,13 @@ class SetLocaleMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Se il locale è nel prefisso URL, usalo e salvalo in sessione
-        $locale = $request->route('locale');
-        if ($locale && in_array($locale, ['it', 'en', 'es', 'fr', 'de'])) {
-            App::setLocale($locale);
-            session(['locale' => $locale]);
-            // Remove locale from route parameters so it doesn't interfere
-            // with controller method parameter resolution (implicit model binding).
-            $request->route()->forgetParameter('locale');
+        // Detect locale from URL prefix (first segment)
+        $firstSegment = $request->segment(1);
+        $supportedLocales = ['it', 'en', 'es', 'fr', 'de'];
+
+        if ($firstSegment && in_array($firstSegment, $supportedLocales)) {
+            App::setLocale($firstSegment);
+            session(['locale' => $firstSegment]);
         } elseif (session()->has('locale')) {
             App::setLocale(session()->get('locale'));
         }
