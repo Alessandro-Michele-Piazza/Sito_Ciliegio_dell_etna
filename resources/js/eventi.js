@@ -112,6 +112,5 @@ document.addEventListener("DOMContentLoaded", function () {
             },
         );
 
-        // Debug log per conferma caricamento in console
     }
 });

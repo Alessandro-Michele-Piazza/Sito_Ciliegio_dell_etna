@@ -245,7 +245,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/taormina_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/taormina.webp') }}" class="img-scacchiera-custom"
-                            alt="Taormina" loading="lazy">
+                            alt="Vista panoramica di Taormina dalla costa ionica" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -301,7 +301,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_quad_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_quad.webp') }}" class="img-scacchiera-custom"
-                            alt="Etna Quad" loading="lazy">
+                            alt="Escursione in quad sulle pendici dell'Etna" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -413,7 +413,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/asini_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/asini.webp') }}" class="img-scacchiera-custom"
-                            alt="Asini Etna" loading="lazy">
+                            alt="Passeggiata a dorso d'asino tra i vigneti dell'Etna" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
