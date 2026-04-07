@@ -49,8 +49,8 @@
                     {{-- <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Registrati</button>
                     </div> --}}
-                </form>
+                {{-- </form>
             </div>
         </div>
     </div>
-</x-layout> --}}
+</x-layout> --}} 
