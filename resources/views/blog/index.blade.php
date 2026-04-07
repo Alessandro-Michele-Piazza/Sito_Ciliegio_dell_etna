@@ -58,6 +58,7 @@
             <h2>{{ __('ui.Ultimi_Articoli') }}</h2>
             <span class="blog-heading-line"></span>
             @if (!empty($search) || !empty($tag) || !empty($year))
+                <span class="blog-results-count">{{ $posts->total() }} {{ $posts->total() === 1 ? 'risultato' : 'risultati' }}</span>
                 <a href="{{ localized_route('blog.index') }}" class="blog-reset-link">
                     <i class="fas fa-times me-1"></i>Cancella filtri
                 </a>
@@ -83,7 +84,7 @@
                                         alt="{{ $post->title }}" loading="lazy">
                                 @else
                                     <img src="{{ asset('media/placeholder.webp') }}"
-                                        alt="Placeholder" loading="lazy">
+                                        alt="Immagine articolo" loading="lazy">
                                 @endif
                                 <div class="blog-card__img-overlay"></div>
                             </div>
@@ -158,7 +159,7 @@
         {{-- Paginazione --}}
         @if ($posts->hasPages())
             <div class="d-flex justify-content-center mt-5">
-                {{ $posts->links() }}
+                {{ $posts->links('vendor.pagination.blog') }}
             </div>
         @endif
     </div>

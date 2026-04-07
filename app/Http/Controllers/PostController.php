@@ -39,7 +39,7 @@ class PostController extends Controller
             $query->whereYear('created_at', $year);
         }
 
-        $posts = $query->paginate(9)->withQueryString();
+        $posts = $query->paginate(6)->withQueryString();
         $tags = Tag::withCount('posts')
             ->having('posts_count', '>', 0)
             ->orderBy('name')
