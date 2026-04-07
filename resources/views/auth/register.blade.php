@@ -29,7 +29,7 @@
                     </div>
 
                     <!-- CONFERMA PASSWORD -->
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label for="password_confirmation" class="form-label scritta_verde_scuro">Conferma Password</label>
                         <div class="input-group">
                             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
@@ -44,7 +44,7 @@
                         @error('g-recaptcha-response')
                             <div class="text-danger small">{{ $message }}</div>
                         @enderror
-                    </div>
+                    </div> --}}
 
                     {{-- <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Registrati</button>
