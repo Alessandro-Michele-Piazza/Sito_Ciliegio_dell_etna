@@ -91,9 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="{{ $alternateLinks['it'] }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    {{-- FONT GOOGLE --}}
+    {{-- PRECONNECT --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">

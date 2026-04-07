@@ -41,6 +41,8 @@
                     <li><a href="{{ localized_route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li>
                     <li><a href="{{ localized_route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
                     <li><a href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a></li>
+                    <li><a href="{{ localized_route('corso_cucina') }}">{{ __('ui.Corsi_di_cucina') }}</a></li>
+                    <li><a href="{{ localized_route('corso_pizzeria') }}">{{ __('ui.Corsi_di_pizzeria') }}</a></li>
                     <li><a href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer" target="_blank">{{ __('ui.Matrimoni') }}</a></li>
                 </ul>
             </div>
@@ -122,7 +124,7 @@
             </p>
             <p class="small opacity-75 mb-0 my-3 ">
                 Powered by <a href="https://www.linkedin.com/in/alessandro-michele-piazza-13b751171/" target="_blank"
-                    class="text-decoration-none" id="il_mio_nome">Alessandro Michele Piazza</a>
+                    rel="noopener noreferrer" class="text-decoration-none" id="il_mio_nome">Alessandro Michele Piazza</a>
             </p>
         </div>
     </div>
