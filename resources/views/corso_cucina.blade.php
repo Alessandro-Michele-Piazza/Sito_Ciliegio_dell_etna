@@ -1,8 +1,8 @@
 <x-layout
     title="{{ __('ui.corso_cucina_title') }}"
-    metaDescription="Corso di cucina siciliana con ingredienti locali e tecniche tradizionali."
-    ogTitle="Corso di Cucina | Il Ciliegio dell'Etna"
-    ogDescription="Scopri il nostro corso di cucina con ricette e tradizioni siciliane."
+    metaDescription="{{ __('ui.corso_cucina_meta_description') }}"
+    ogTitle="{{ __('ui.corso_cucina_og_title') }}"
+    ogDescription="{{ __('ui.corso_cucina_og_description') }}"
     canonical="{{ localized_route('corso_cucina') }}"
 >
     <x-header title="{{ __('ui.corso_cucina_title') }}" />

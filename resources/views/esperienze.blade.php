@@ -1,8 +1,8 @@
 <x-layout
     title="{{ __('ui.esperienze_page_title') }}"
-    metaDescription="Esperienze e tour sull'Etna: escursioni, parchi avventura e attrazioni vicine a Giarre."
-    ogTitle="Esperienze | Il Ciliegio dell'Etna"
-    ogDescription="Scopri esperienze, escursioni e attività sul territorio dell'Etna."
+    metaDescription="{{ __('ui.esperienze_meta_description') }}"
+    ogTitle="{{ __('ui.esperienze_og_title') }}"
+    ogDescription="{{ __('ui.esperienze_og_description') }}"
     ogImage="{{ asset('media/etna_1.webp') }}"
     canonical="{{ localized_route('esperienze') }}"
 >

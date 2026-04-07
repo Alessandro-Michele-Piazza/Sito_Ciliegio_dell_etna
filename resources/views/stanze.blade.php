@@ -18,9 +18,9 @@
 @endphp
 
 <x-layout title="{{ __('ui.camere_page_title') }}"
-    metaDescription="Camere confortevoli con servizi moderni presso Il Ciliegio dell'Etna a Giarre."
-    ogTitle="Camere | Il Ciliegio dell'Etna"
-    ogDescription="Camere matrimoniali e triple con comfort, Wi-Fi e servizi per un soggiorno rilassante."
+    metaDescription="{{ __('ui.camere_meta_description') }}"
+    ogTitle="{{ __('ui.camere_og_title') }}"
+    ogDescription="{{ __('ui.camere_og_description') }}"
     ogImage="{{ $heroBalconeImage }}" canonical="{{ localized_route('stanze') }}">
 
     <div class="stanze-page">

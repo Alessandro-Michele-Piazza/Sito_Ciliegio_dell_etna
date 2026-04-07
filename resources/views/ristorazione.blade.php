@@ -1,7 +1,7 @@
 <x-layout title="{{ __('ui.ristorazione_page_title') }}"
-    metaDescription="Ristorante e Pizzeria Il Ciliegio dell'Etna: cucina siciliana autentica, pizze a lunga lievitazione e ingredienti a km 0."
-    ogTitle="Ristorante & Pizzeria | Il Ciliegio dell'Etna"
-    ogDescription="Sapori autentici della Sicilia: ristorante con piatti tipici e pizzeria con impasti tradizionali presso Il Ciliegio dell'Etna."
+    metaDescription="{{ __('ui.ristorazione_meta_description') }}"
+    ogTitle="{{ __('ui.ristorazione_og_title') }}"
+    ogDescription="{{ __('ui.ristorazione_og_description') }}"
     ogImage="{{ asset('media/tagliata_di_carne.webp') }}" canonical="{{ localized_route('ristorazione') }}">
 
     <x-header title="{{ __('ui.Ristorazione') }}" />

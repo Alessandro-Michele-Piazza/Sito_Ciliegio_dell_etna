@@ -1,7 +1,7 @@
 <x-layout title="{{ __('ui.eventi_page_title') }}"
-    metaDescription="Organizza il tuo evento speciale al Ciliegio dell'Etna: lauree, compleanni, cerimonie e meeting aziendali con vista Etna."
-    ogTitle="Eventi Privati | Il Ciliegio dell'Etna"
-    ogDescription="Celebra i tuoi momenti più importanti in un agriturismo immerso nei vigneti dell'Etna. Spazi interni ed esterni per ogni tipo di evento."
+    metaDescription="{{ __('ui.eventi_meta_description') }}"
+    ogTitle="{{ __('ui.eventi_og_title') }}"
+    ogDescription="{{ __('ui.eventi_og_description') }}"
     ogImage="{{ asset('media/nozze_pc.webp') }}" canonical="{{ localized_route('eventi') }}">
 
     {{-- HERO --}}

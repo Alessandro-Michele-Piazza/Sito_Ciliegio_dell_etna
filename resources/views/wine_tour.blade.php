@@ -1,8 +1,8 @@
 <x-layout
     title="{{ __('ui.wine_tour_page_title') }}"
-    metaDescription="Wine tour e degustazioni: scopri i pacchetti e prenota la tua esperienza enogastronomica."
-    ogTitle="Wine Tour | Il Ciliegio dell'Etna"
-    ogDescription="Degustazioni e wine tour con pacchetti dedicati nel territorio dell'Etna."
+    metaDescription="{{ __('ui.wine_tour_meta_description') }}"
+    ogTitle="{{ __('ui.wine_tour_og_title') }}"
+    ogDescription="{{ __('ui.wine_tour_og_description') }}"
     ogImage="{{ asset('media/vino.webp') }}"
     canonical="{{ localized_route('winetour') }}"
 >

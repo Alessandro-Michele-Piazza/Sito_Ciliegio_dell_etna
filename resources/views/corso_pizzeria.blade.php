@@ -1,9 +1,9 @@
 {{-- filepath: c:\Users\alexp\Sito_ciliegio_dell_etna_2026\resources\views\corso_pizzeria.blade.php --}}
 <x-layout
     :title="__('ui.corso_pizzeria_title')"
-    metaDescription="Corso di pizzeria: impasti, tecniche e ingredienti con i maestri de Il Ciliegio dell'Etna."
-    ogTitle="Corso di Pizzeria | Il Ciliegio dell'Etna"
-    ogDescription="Impara a fare la pizza con il nostro corso dedicato, ingredienti e tecnica inclusi."
+    metaDescription="{{ __('ui.corso_pizzeria_meta_description') }}"
+    ogTitle="{{ __('ui.corso_pizzeria_og_title') }}"
+    ogDescription="{{ __('ui.corso_pizzeria_og_description') }}"
     ogImage="{{ asset('media/pizza_5.webp') }}"
     canonical="{{ localized_route('corso_pizzeria') }}"
 >
