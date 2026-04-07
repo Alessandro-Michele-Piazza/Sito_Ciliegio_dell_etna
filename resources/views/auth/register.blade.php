@@ -1,4 +1,4 @@
-<x-layout title="Registrazione">
+{{-- <x-layout title="Registrazione">
     <x-header title="Registrazione" />
 
     <div class="container mt-5">
@@ -53,4 +53,4 @@
             </div>
         </div>
     </div>
-</x-layout>
+</x-layout> --}}
