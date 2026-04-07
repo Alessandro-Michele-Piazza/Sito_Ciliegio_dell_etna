@@ -14,11 +14,18 @@ const navbar = document.getElementById("navbar");
 const navbarOffcanvas = document.getElementById("navbarOffcanvas");
 const navbarRight = document.querySelector('.navbar-right');
 
+let _scrollTicking = false;
 window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add("navbar-scrolled");
-    } else {
-        navbar.classList.remove("navbar-scrolled");
+    if (!_scrollTicking) {
+        window.requestAnimationFrame(() => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("navbar-scrolled");
+            } else {
+                navbar.classList.remove("navbar-scrolled");
+            }
+            _scrollTicking = false;
+        });
+        _scrollTicking = true;
     }
 });
 
