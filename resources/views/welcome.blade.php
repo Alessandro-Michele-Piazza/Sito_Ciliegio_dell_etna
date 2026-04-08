@@ -55,13 +55,22 @@
     </script>
 
     <div class="h-video">
-        <video class="video_home px-0" autoplay loop muted playsinline preload="none"
+        <video id="hero-video" class="video_home px-0" autoplay loop muted playsinline preload="none"
             poster="{{ asset('images/ciliegio_esterno.webp') }}">
             <source src="{{ asset('media/video_ciliegio_home.webm') }}" type="video/webm">
         </video>
-    </div>
 
-    <a href="#home-main-content" class="skip-link skip-link-inline">{{ __('ui.skip_to_content') }}</a>
+        {{-- Video controls overlay --}}
+        <div class="hero-video-controls">
+            <button type="button" id="hero-video-pause" class="hero-video-btn"
+                aria-label="{{ __('ui.pause_video') }}" data-play-label="{{ __('ui.play_video') }}">
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+            <a href="#home-main-content" class="hero-scroll-arrow" aria-label="{{ __('ui.skip_to_content') }}">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
 
     <section id="home-main-content" tabindex="-1" class="container section-mission py-5" data-aos="fade-up"
         data-aos-duration="1500"
@@ -123,7 +132,7 @@
                     <source media="(max-width: 767px)" srcset="{{ asset('media/foto(5).webp') }}"
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
-                    <img src="{{ asset('media/foto_pc(5).webp') }}" class=" img-scacchiera-custom"
+                    <img src="{{ asset('media/tagliata_di_carne.webp') }}" class=" img-scacchiera-custom"
                         alt="{{ __('ui.alt_homepage_ristorante') }}">
                 </picture>
             </div>

@@ -400,5 +400,7 @@ return [
 
     // Accesibilidad
     'skip_to_content' => 'Saltar al contenido principal',
+    'pause_video' => 'Pausar el vídeo',
+    'play_video' => 'Reproducir el vídeo',
 
 ];

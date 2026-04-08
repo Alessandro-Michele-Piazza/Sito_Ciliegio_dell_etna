@@ -399,5 +399,7 @@ return [
 
     // Accessibilità
     'skip_to_content' => 'Salta al contenuto principale',
+    'pause_video' => 'Metti in pausa il video',
+    'play_video' => 'Riproduci il video',
 
 ];

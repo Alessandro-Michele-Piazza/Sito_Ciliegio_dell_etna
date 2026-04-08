@@ -408,5 +408,7 @@ return [
 
     // Accessibilité
     'skip_to_content' => 'Aller au contenu principal',
+    'pause_video' => 'Mettre la vidéo en pause',
+    'play_video' => 'Lire la vidéo',
 
 ];

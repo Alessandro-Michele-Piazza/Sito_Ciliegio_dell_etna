@@ -392,5 +392,7 @@ return [
 
     // Barrierefreiheit
     'skip_to_content' => 'Zum Hauptinhalt springen',
+    'pause_video' => 'Video pausieren',
+    'play_video' => 'Video abspielen',
 
 ];

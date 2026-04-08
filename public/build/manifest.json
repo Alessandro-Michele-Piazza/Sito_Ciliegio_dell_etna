@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-BQw0qvIj.css",
+    "file": "assets/app-l3-kBRpD.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,7 +13,7 @@
     "src": "resources/images/ciliegio_esterno.webp"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Bb40MPVa.js",
+    "file": "assets/app-BP9uKkbh.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

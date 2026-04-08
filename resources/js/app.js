@@ -205,4 +205,25 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("form-logout").submit();
         });
     }
+
+    // --- HERO VIDEO PAUSE / PLAY ---
+    const heroVideo = document.getElementById("hero-video");
+    const pauseBtn = document.getElementById("hero-video-pause");
+    if (heroVideo && pauseBtn) {
+        const iconEl = pauseBtn.querySelector("i");
+        const pauseLabel = pauseBtn.getAttribute("aria-label");
+        const playLabel = pauseBtn.dataset.playLabel || "Play video";
+
+        pauseBtn.addEventListener("click", () => {
+            if (heroVideo.paused) {
+                heroVideo.play();
+                iconEl.className = "fa-solid fa-pause";
+                pauseBtn.setAttribute("aria-label", pauseLabel);
+            } else {
+                heroVideo.pause();
+                iconEl.className = "fa-solid fa-play";
+                pauseBtn.setAttribute("aria-label", playLabel);
+            }
+        });
+    }
 });

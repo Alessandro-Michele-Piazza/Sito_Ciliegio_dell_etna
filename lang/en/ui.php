@@ -418,5 +418,7 @@ return [
 
     // Accessibility
     'skip_to_content' => 'Skip to main content',
+    'pause_video' => 'Pause video',
+    'play_video' => 'Play video',
 
 ];
