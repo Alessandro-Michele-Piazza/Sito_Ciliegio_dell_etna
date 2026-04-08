@@ -17,10 +17,12 @@ class ContactController extends Controller
             'subject' => 'required',
             'message' => 'required|min:10|max:2000',
             'cv' => 'nullable|file|mimes:pdf|max:5120',
+            'privacy_consent' => 'accepted',
             'g-recaptcha-response' => 'required',
         ];
 
         $messages = [
+            'privacy_consent.accepted' => __('ui.privacy_consent_required'),
             'g-recaptcha-response.required' => 'Conferma il reCAPTCHA.',
             'cv.mimes' => 'Il curriculum deve essere un PDF.',
             'cv.max' => 'Il curriculum non puo superare i 5MB.',

@@ -110,6 +110,8 @@ return [
     'Lavora_con_noi' => 'Travaillez avec nous',
     'Allega_CV' => 'Joindre CV',
     'Solo_PDF' => 'PDF uniquement (max 5MB)',
+    'privacy_consent_label' => 'J\'ai lu la <a href=":url" target="_blank" rel="noopener noreferrer">politique de confidentialité</a> et j\'accepte le traitement de mes données personnelles.',
+    'privacy_consent_required' => 'Vous devez accepter la politique de confidentialité pour envoyer le message.',
     'Visita' => 'Visitez',
     'Nome_Completo' => 'Nom Complet',
     'Indirizzo_Email' => 'Adresse E-mail',

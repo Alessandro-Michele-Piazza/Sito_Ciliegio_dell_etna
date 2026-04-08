@@ -127,6 +127,8 @@ return [
     'Lavora_con_noi' => 'Arbeiten Sie mit uns',
     'Allega_CV' => 'Lebenslauf beifügen',
     'Solo_PDF' => 'Nur PDF (max. 5MB)',
+    'privacy_consent_label' => 'Ich habe die <a href=":url" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner personenbezogenen Daten zu.',
+    'privacy_consent_required' => 'Sie müssen die Datenschutzerklärung akzeptieren, um die Nachricht zu senden.',
     'Inviato_con_successo' => 'Erfolgreich gesendet',
     'Errore_invio' => 'Fehler beim Senden, bitte versuchen Sie es später erneut',
     'whatsapp_text' => 'Hallo! Ich hätte gerne weitere Informationen',

@@ -127,6 +127,8 @@ return [
     'Lavora_con_noi' => 'Lavora con noi',
     'Allega_CV' => 'Allega curriculum',
     'Solo_PDF' => 'Solo PDF (max 5MB)',
+    'privacy_consent_label' => 'Ho letto l\'<a href=":url" target="_blank" rel="noopener noreferrer">informativa privacy</a> e acconsento al trattamento dei miei dati personali.',
+    'privacy_consent_required' => 'Devi accettare l\'informativa privacy per inviare il messaggio.',
     'Inviato_con_successo' => 'Inviato con successo',
     'Errore_invio' => 'Errore nell\'invio, riprova più tardi',
     'whatsapp_text' => 'Ciao! Vorrei avere maggiori informazioni',

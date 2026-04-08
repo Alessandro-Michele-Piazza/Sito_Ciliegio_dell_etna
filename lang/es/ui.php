@@ -133,6 +133,8 @@ return [
     'Lavora_con_noi' => 'Trabaja con nosotros',
     'Allega_CV' => 'Adjunta CV',
     'Solo_PDF' => 'Solo PDF (max 5MB)',
+    'privacy_consent_label' => 'He leído la <a href=":url" target="_blank" rel="noopener noreferrer">política de privacidad</a> y acepto el tratamiento de mis datos personales.',
+    'privacy_consent_required' => 'Debes aceptar la política de privacidad para enviar el mensaje.',
     'Inviato_con_successo' => 'Enviado con éxito',
     'Errore_invio' => 'Error al enviar, por favor inténtalo de nuevo más tarde',
     'Chiamaci' => 'Llámanos',

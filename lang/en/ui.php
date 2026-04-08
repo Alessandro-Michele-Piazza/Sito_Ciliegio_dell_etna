@@ -131,6 +131,8 @@ return [
     'Lavora_con_noi' => 'Work with us',
     'Allega_CV' => 'Attach CV',
     'Solo_PDF' => 'PDF only (max 5MB)',
+    'privacy_consent_label' => 'I have read the <a href=":url" target="_blank" rel="noopener noreferrer">privacy policy</a> and consent to the processing of my personal data.',
+    'privacy_consent_required' => 'You must accept the privacy policy to send the message.',
     'Scrivi_qui' => 'Write here',
     'Inviato_con_successo' => 'Sent successfully',
     'Errore_invio' => 'Sending error, please try again later',

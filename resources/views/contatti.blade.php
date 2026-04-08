@@ -196,6 +196,19 @@
                         </div>
 
                         <div class="mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" name="privacy_consent" id="privacy_consent" value="1"
+                                    class="form-check-input @error('privacy_consent') is-invalid @enderror" required>
+                                <label class="form-check-label small" for="privacy_consent">
+                                    {!! __('ui.privacy_consent_label', ['url' => 'https://www.iubenda.com/privacy-policy/55795456']) !!}
+                                </label>
+                            </div>
+                            @error('privacy_consent')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
                             <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                             @error('g-recaptcha-response')
                                 <div class="text-danger small">{{ $message }}</div>
