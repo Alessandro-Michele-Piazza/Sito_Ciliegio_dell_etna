@@ -398,4 +398,7 @@ return [
     // Corso pizzeria alt
     'corso_pizzeria_alt_hero' => 'Curso de pizza italiana con fermentación natural en el agroturismo Il Ciliegio dell\'Etna en Giarre',
 
+    // Accesibilidad
+    'skip_to_content' => 'Saltar al contenido principal',
+
 ];

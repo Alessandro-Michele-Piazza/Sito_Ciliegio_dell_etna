@@ -225,12 +225,12 @@
 </head>
 
 <body class="w-100">
-    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+    <a href="#main-content" class="skip-link">{{ __('ui.skip_to_content') }}</a>
     <x-navbar />
-    <div id="main-content">
+    <main id="main-content" tabindex="-1">
 
         {{ $slot }}
-    </div>
+    </main>
 
     <x-footer />
 

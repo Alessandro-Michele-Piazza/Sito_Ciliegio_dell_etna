@@ -405,4 +405,8 @@ return [
     'alt_homepage_camere' => 'Chambre avec vue sur l\'Etna – B&B à Giarre, agritourisme Il Ciliegio',
     'alt_homepage_eventi' => 'Événement en plein air à l\'agritourisme Il Ciliegio dell\'Etna à Giarre',
     'corso_pizzeria_alt_hero' => 'Cours de pizza à l\'agritourisme Il Ciliegio dell\'Etna – pâte à longue levée',
+
+    // Accessibilité
+    'skip_to_content' => 'Aller au contenu principal',
+
 ];

@@ -416,4 +416,7 @@ return [
     // Corso pizzeria alt
     'corso_pizzeria_alt_hero' => 'Italian pizza making course with natural leavening at the agriturismo Il Ciliegio dell\'Etna in Giarre',
 
+    // Accessibility
+    'skip_to_content' => 'Skip to main content',
+
 ];

@@ -397,4 +397,7 @@ return [
     // Corso pizzeria alt
     'corso_pizzeria_alt_hero' => 'Corso di pizza italiana con lievitazione naturale nell\'agriturismo Il Ciliegio dell\'Etna a Giarre',
 
+    // Accessibilità
+    'skip_to_content' => 'Salta al contenuto principale',
+
 ];

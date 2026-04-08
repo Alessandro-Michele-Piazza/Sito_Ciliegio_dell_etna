@@ -389,4 +389,8 @@ return [
     'alt_homepage_camere' => 'Zimmer mit Blick auf den Ätna – B&B in Giarre, Agriturismo Il Ciliegio',
     'alt_homepage_eventi' => 'Veranstaltung im Freien im Agriturismo Il Ciliegio dell\'Etna in Giarre',
     'corso_pizzeria_alt_hero' => 'Pizzakurs im Agriturismo Il Ciliegio dell\'Etna – Langzeitteig',
+
+    // Barrierefreiheit
+    'skip_to_content' => 'Zum Hauptinhalt springen',
+
 ];

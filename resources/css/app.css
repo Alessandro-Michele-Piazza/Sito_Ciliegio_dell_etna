@@ -1191,20 +1191,30 @@ body::-webkit-scrollbar-thumb {
 
 /* --- ACCESSIBILITY: Skip link --- */
 .skip-link {
-    position: absolute;
-    top: -100%;
-    left: 0;
-    z-index: 9999;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    z-index: 10000;
     padding: 0.75rem 1.5rem;
     background-color: var(--verde_scurissimo);
     color: #fff;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
+    font-size: 0.9rem;
     text-decoration: none;
-    border-radius: 0 0 4px 0;
+    border-radius: 0 0 8px 8px;
+    transition: transform 0.2s ease-in-out;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .skip-link:focus {
-    top: 0;
+    transform: translateX(-50%) translateY(0);
+    outline: 2px solid var(--rosso_ciliegia);
+    outline-offset: 2px;
+}
+
+#main-content:focus {
+    outline: none;
 }
 }

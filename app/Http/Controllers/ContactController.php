@@ -28,7 +28,7 @@ class ContactController extends Controller
 
         $request->validate($rules, $messages);
 
-        $recaptchaSecret = env('RECAPTCHA_SECRET_KEY');
+        $recaptchaSecret = config('services.recaptcha.secret');
         if (!$recaptchaSecret) {
             return back()->withErrors([
                 'g-recaptcha-response' => 'Configurazione reCAPTCHA non valida.',
