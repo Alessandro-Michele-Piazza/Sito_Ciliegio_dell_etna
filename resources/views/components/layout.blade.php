@@ -2,7 +2,7 @@
     $pageTitle = html_entity_decode($title ?? '');
     $pageDescription =
         $metaDescription ??
-        'Il Ciliegio dell\'Etna - Agriturismo, ristorante e pizzeria a Giarre. Scopri il nostro menu, camere e esperienze.';
+        __('ui.homepage_meta_description');
     $pageDescription = Str::limit(strip_tags($pageDescription), 160, '');
 
     $pageCanonical = $canonical ?? url()->current();
@@ -74,7 +74,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="icon" href="{{ asset('images/logo_ciliegio.webp') }}" type="image/webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="192x192" href="{{ asset('favicon-192x192.png') }}">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
     <link rel="canonical" href="{{ $pageCanonical }}" />

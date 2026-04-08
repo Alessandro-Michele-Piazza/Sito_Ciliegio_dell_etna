@@ -3,7 +3,6 @@
     metaDescription="{{ Str::limit(strip_tags($post->content ?? ''), 160, '') }}"
     ogTitle="{{ $post->title }}"
     ogDescription="{{ Str::limit(strip_tags($post->content ?? ''), 160, '') }}"
-    {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ $post->image ? route('uploads.serve', $post->image) : asset('images/logo_ciliegio.webp') }}"
     ogType="article"
     canonical="{{ localized_route('blog.show', ['blog' => $post->slug]) }}"
@@ -17,7 +16,6 @@
                 '@id' => localized_route('blog.show', ['blog' => $post->slug]),
             ],
             'headline' => $post->title,
-            // TODO: path corretto per immagine og:image (NON VITE)
             'image' => [$post->image ? route('uploads.serve', $post->image) : asset('images/logo_ciliegio.webp')],
             'datePublished' => optional($post->created_at)->toIso8601String(),
             'dateModified' => optional($post->updated_at)->toIso8601String(),
@@ -30,7 +28,6 @@
                 'name' => "Il Ciliegio dell'Etna",
                 'logo' => [
                     '@type' => 'ImageObject',
-                    // TODO: path corretto per immagine og:image (NON VITE)
                     'url' => asset('images/logo_ciliegio.webp'),
                 ],
             ],

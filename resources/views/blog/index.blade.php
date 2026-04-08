@@ -3,7 +3,6 @@
     metaDescription="Novita, eventi e storie dal Ciliegio dell'Etna. Leggi gli ultimi articoli del nostro blog."
     ogTitle="Blog | Il Ciliegio dell'Etna"
     ogDescription="Articoli, eventi e novita dal Ciliegio dell'Etna."
-    {{-- TODO: path corretto per immagine og:image (NON VITE) --}}
     ogImage="{{ asset('images/logo_ciliegio.webp') }}"
     canonical="{{ localized_route('blog.index') }}"
 >
