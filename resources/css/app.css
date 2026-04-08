@@ -1,16 +1,16 @@
-@import 'bootstrap';
-@import './contatti.css';
-@import './stanze.css';
-@import './ristorante.css';
-@import './pizzeria.css';
-@import './ristorazione.css';
-@import './bandiere.css';
-@import './menu_domenicale.css';
-@import './blog.css';
-@import './wine_tour.css';
-@import './corso_pizzeria.css';
-@import './eventi.css';
-@import './esperienze.css';
+@import "bootstrap";
+@import "./contatti.css";
+@import "./stanze.css";
+@import "./ristorante.css";
+@import "./pizzeria.css";
+@import "./ristorazione.css";
+@import "./bandiere.css";
+@import "./menu_domenicale.css";
+@import "./blog.css";
+@import "./wine_tour.css";
+@import "./corso_pizzeria.css";
+@import "./eventi.css";
+@import "./esperienze.css";
 
 /* --- VARIABILI E ROOT --- */
 :root {
@@ -19,7 +19,7 @@
     --verde_medio: #7a9e7e;
     --verde_chiaro: #b3efb2;
     --bianco_sfondo: #e8f1f2;
-    --rosso_ciliegia: #DE0722;
+    --rosso_ciliegia: #de0722;
     --verde_acceso: #00ff00;
 }
 
@@ -31,7 +31,7 @@ body {
     overflow-x: hidden;
     width: 100%;
     --sb-track-color: #232e33;
-    --sb-thumb-color: #6BAF8D;
+    --sb-thumb-color: #6baf8d;
     --sb-size: 10px;
 }
 
@@ -109,18 +109,19 @@ body::-webkit-scrollbar-thumb {
 /* --- HEADER & VIDEO --- */
 .header {
     height: 45vh;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/images/ciliegio_esterno.webp');
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("/images/ciliegio_esterno.webp");
     background-size: cover;
     background-position: center;
 }
-
 
 .header-modern {
     position: relative;
     min-height: 45vh;
     background-image:
         linear-gradient(120deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2)),
-        url('/images/ciliegio_esterno.webp');
+        url("/images/ciliegio_esterno.webp");
     background-size: cover;
     background-position: center;
 }
@@ -128,7 +129,11 @@ body::-webkit-scrollbar-thumb {
 .header-modern .header-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(222, 7, 34, 0.12), transparent 60%);
+    background: radial-gradient(
+        circle at 20% 20%,
+        rgba(222, 7, 34, 0.12),
+        transparent 60%
+    );
     pointer-events: none;
 }
 
@@ -199,7 +204,10 @@ body::-webkit-scrollbar-thumb {
 }
 
 .navbar-right {
-    transition: opacity 220ms cubic-bezier(.2,.9,.3,1), transform 220ms cubic-bezier(.2,.9,.3,1), visibility 220ms;
+    transition:
+        opacity 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+        transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+        visibility 220ms;
 }
 
 .navbar-offcanvas-open .navbar-right {
@@ -211,7 +219,9 @@ body::-webkit-scrollbar-thumb {
 
 .navbar-right > .btn-prenota,
 .navbar-right .navbar-toggler {
-    transition: transform 220ms cubic-bezier(.2,.9,.3,1), opacity 220ms;
+    transition:
+        transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+        opacity 220ms;
 }
 
 .icona_navbar {
@@ -318,13 +328,15 @@ body::-webkit-scrollbar-thumb {
 
 .offcanvas-link {
     display: block;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
     font-weight: 600;
     font-size: 1.1rem;
     color: var(--verde_scuro);
     padding: 0.6rem 0;
     text-decoration: none;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
     border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
@@ -345,7 +357,7 @@ body::-webkit-scrollbar-thumb {
 
 .offcanvas-link-logout {
     color: var(--rosso_ciliegia);
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 600;
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -361,7 +373,7 @@ body::-webkit-scrollbar-thumb {
 
 .offcanvas-section-title {
     list-style: none;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 700;
     font-size: 0.7rem;
     text-transform: uppercase;
@@ -380,7 +392,7 @@ body::-webkit-scrollbar-thumb {
 .btn-prenota {
     background-color: var(--rosso_ciliegia);
     color: white;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 600;
     font-size: 0.8rem;
     letter-spacing: 1px;
@@ -409,7 +421,7 @@ body::-webkit-scrollbar-thumb {
 
 .sub-label {
     letter-spacing: 1px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 700;
     display: block;
     margin-bottom: 15px;
@@ -418,7 +430,7 @@ body::-webkit-scrollbar-thumb {
 .titolo-mission {
     font-size: 3.8rem;
     line-height: 1.1;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
 }
 
 .testo-radici-sul-vulcano {
@@ -436,8 +448,11 @@ body::-webkit-scrollbar-thumb {
     font-size: 1rem;
     line-height: 1.8;
     color: #444;
-    font-family: 'Montserrat', sans-serif;
-    margin-top: 45vh;
+    font-family: "Montserrat", sans-serif;
+}
+
+#mission_homepage {
+    margin-top: 30px;
 }
 
 /* --- SCACCHIERA (RISTORANTE & CAMERE) --- */
@@ -449,7 +464,6 @@ body::-webkit-scrollbar-thumb {
 .h-scacchiera {
     min-height: 79vh;
     max-height: 80vh;
-
 }
 
 .img-scacchiera-custom {
@@ -458,10 +472,7 @@ body::-webkit-scrollbar-thumb {
     object-fit: cover;
     padding: 0px;
     margin: 0px;
-
 }
-
-
 
 .div-scacchiera h2 {
     font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -473,14 +484,14 @@ body::-webkit-scrollbar-thumb {
     font-size: 1.05rem;
     line-height: 1.8;
     color: #444;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 
 .link-scopri {
     display: inline-flex;
     align-items: center;
     color: var(--verde_scurissimo);
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     font-size: 0.85rem;
@@ -495,7 +506,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .link-scopri span::after {
-    content: '';
+    content: "";
     position: absolute;
     width: 0;
     height: 2px;
@@ -523,7 +534,7 @@ body::-webkit-scrollbar-thumb {
 
 /* --- PARALLASSE --- */
 .parallax-section {
-    background-image: url('../images/ciliegio_esterno.webp');
+    background-image: url("../images/ciliegio_esterno.webp");
     min-height: 70vh;
     background-attachment: fixed;
     background-position: center;
@@ -543,7 +554,7 @@ body::-webkit-scrollbar-thumb {
     height: 90vh;
     background-color: var(--bianco_sfondo);
     position: relative;
-    z-index: 10; 
+    z-index: 10;
     overflow: visible;
 }
 
@@ -611,7 +622,7 @@ body::-webkit-scrollbar-thumb {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #4285F4;
+    color: #4285f4;
     border: 2px solid var(--verde_scurissimo);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
@@ -649,11 +660,12 @@ body::-webkit-scrollbar-thumb {
     left: -40px;
 }
 
-#button-next, #button-prev {
+#button-next,
+#button-prev {
     z-index: 100;
     cursor: pointer;
     pointer-events: auto; /* Forza la ricezione del click */
-    user-select: none;    /* Impedisce la selezione blu del testo al doppio click */
+    user-select: none; /* Impedisce la selezione blu del testo al doppio click */
 }
 
 #button-next::after,
@@ -667,19 +679,19 @@ body::-webkit-scrollbar-thumb {
 }
 
 .profilo-1 {
-    background-color: #E67E22;
+    background-color: #e67e22;
 }
 
 .profilo-2 {
-    background-color: #9B59B6;
+    background-color: #9b59b6;
 }
 
 .profilo-3 {
-    background-color: #1ABC9C;
+    background-color: #1abc9c;
 }
 
 .profilo-4 {
-    background-color: #3498DB;
+    background-color: #3498db;
 }
 
 .profilo-5 {
@@ -687,11 +699,11 @@ body::-webkit-scrollbar-thumb {
 }
 
 .profilo-6 {
-    background-color: #27AE60;
+    background-color: #27ae60;
 }
 
 .profilo-7 {
-    background-color: #F1C40F;
+    background-color: #f1c40f;
 }
 
 /* --- FOOTER --- */
@@ -705,13 +717,18 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer-modern::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--verde_medio), var(--verde_chiaro), var(--rosso_ciliegia));
+    background: linear-gradient(
+        90deg,
+        var(--verde_medio),
+        var(--verde_chiaro),
+        var(--rosso_ciliegia)
+    );
 }
 
 .footer-modern .row {
@@ -766,7 +783,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
     color: var(--verde_chiaro);
     font-weight: 700;
     font-size: 1.4rem;
@@ -777,7 +794,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer-title::after {
-    content: '';
+    content: "";
     display: block;
     width: 35px;
     height: 2px;
@@ -799,7 +816,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer-links a::before {
-    content: '›';
+    content: "›";
     margin-right: 6px;
     color: var(--verde_medio);
     opacity: 0;
@@ -888,13 +905,19 @@ body::-webkit-scrollbar-thumb {
 }
 
 .icona_instagram:hover {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    background: radial-gradient(
+        circle at 30% 107%,
+        #fdf497 0%,
+        #fdf497 5%,
+        #fd5949 45%,
+        #d6249f 60%,
+        #285aeb 90%
+    );
 }
 
 .icona_tiktok:hover {
     background: black;
 }
-
 
 #il_mio_nome {
     color: white;
@@ -944,7 +967,10 @@ body::-webkit-scrollbar-thumb {
     padding: 3px;
     border: 2px solid transparent;
     opacity: 0.55;
-    transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    transition:
+        opacity 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease;
 }
 
 .footer-flag:hover {
@@ -981,7 +1007,6 @@ body::-webkit-scrollbar-thumb {
 #cookie_scritta:hover {
     color: var(--verde_acceso);
 }
-
 
 /* FINE FOOTER */
 
@@ -1022,7 +1047,7 @@ body::-webkit-scrollbar-thumb {
     color: #333;
     padding: 8px 15px;
     border-radius: 20px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-size: 14px;
     font-weight: 600;
     margin-left: 15px;
@@ -1040,7 +1065,6 @@ body::-webkit-scrollbar-thumb {
     visibility: visible;
     transform: translateX(0);
 }
-
 
 /* ============================================================
    MEDIA QUERIES (FINE PAGINA)
@@ -1144,7 +1168,7 @@ body::-webkit-scrollbar-thumb {
     }
 
     .review-text {
-        font-size: 0.70rem;
+        font-size: 0.7rem;
         line-height: 1.6;
     }
 }
@@ -1157,7 +1181,6 @@ body::-webkit-scrollbar-thumb {
 }
 
 @media (min-width: 768px) and (max-width: 787px) {
-
     .div-scacchiera .col-md-7,
     .div-scacchiera .col-md-5 {
         flex: 0 0 100%;
@@ -1206,7 +1229,10 @@ body::-webkit-scrollbar-thumb {
     text-decoration: none;
     border: 1px solid rgba(34, 64, 37, 0.35);
     border-radius: 999px;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, border-color 0.2s ease-in-out,
+    transition:
+        transform 0.2s ease-in-out,
+        opacity 0.2s ease-in-out,
+        border-color 0.2s ease-in-out,
         color 0.2s ease-in-out;
 }
 
@@ -1265,7 +1291,10 @@ body::-webkit-scrollbar-thumb {
     text-decoration: none;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    transition: transform 0.3s ease, border-color 0.25s ease, background 0.25s ease;
+    transition:
+        transform 0.3s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
     animation: bounce-arrow 2.2s ease-in-out infinite;
 }
 
@@ -1284,8 +1313,13 @@ body::-webkit-scrollbar-thumb {
 }
 
 @keyframes bounce-arrow {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
 }
 
 .hero-video-btn {
@@ -1302,7 +1336,10 @@ body::-webkit-scrollbar-thumb {
     cursor: pointer;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
 }
 
 .hero-video-btn:hover,
