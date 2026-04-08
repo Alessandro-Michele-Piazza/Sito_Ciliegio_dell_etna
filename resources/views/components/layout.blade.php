@@ -30,6 +30,9 @@
             $alternateLinks[$locale] = url($locale);
         }
     }
+
+    $showGlobalSkipLink = $showGlobalSkipLink ?? true;
+    $skipTargetId = $skipTargetId ?? 'main-content';
 @endphp
 
 <!DOCTYPE html>
@@ -225,7 +228,9 @@
 </head>
 
 <body class="w-100">
-    <a href="#main-content" class="skip-link">{{ __('ui.skip_to_content') }}</a>
+    @if ($showGlobalSkipLink)
+        <a href="#{{ $skipTargetId }}" class="skip-link skip-link-floating">{{ __('ui.skip_to_content') }}</a>
+    @endif
     <x-navbar />
     <main id="main-content" tabindex="-1">
 

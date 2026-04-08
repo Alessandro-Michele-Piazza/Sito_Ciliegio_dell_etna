@@ -1,6 +1,7 @@
 <x-layout title="{{ __('ui.homepage_title') }}" metaDescription="{{ __('ui.homepage_meta_description') }}"
     ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre" ogDescription="{{ __('ui.homepage_meta_description') }}"
-    ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ localized_route('home') }}">
+    ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ localized_route('home') }}"
+    skipTargetId="home-main-content" :showGlobalSkipLink="false">
     @php
         $structuredData = [
             '@context' => 'https://schema.org',
@@ -60,7 +61,10 @@
         </video>
     </div>
 
-    <section class="container section-mission py-5" data-aos="fade-up" data-aos-duration="1500"
+    <a href="#home-main-content" class="skip-link skip-link-inline">{{ __('ui.skip_to_content') }}</a>
+
+    <section id="home-main-content" tabindex="-1" class="container section-mission py-5" data-aos="fade-up"
+        data-aos-duration="1500"
         data-aos-easing="ease-in-out" data-aos-once="true">
 
         <div class="row align-items-start">
