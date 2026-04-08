@@ -1,6 +1,6 @@
 <x-layout title="{{ __('ui.homepage_title') }}" metaDescription="{{ __('ui.homepage_meta_description') }}"
     ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre" ogDescription="{{ __('ui.homepage_meta_description') }}"
-    ogImage="{{ asset('images/ciliegio_esterno.webp') }}" canonical="{{ localized_route('home') }}"
+    ogImage="{{ asset('images/ciliegio_esterno_og.jpg') }}" canonical="{{ localized_route('home') }}"
     skipTargetId="home-main-content" :showGlobalSkipLink="false">
     @php
         $structuredData = [

@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Paginazione" class="blog-pagination">
+    <nav role="navigation" aria-label="{{ __('ui.pagination_aria') }}" class="blog-pagination">
         <ul>
             {{-- Freccia precedente --}}
             @if ($paginator->onFirstPage())
@@ -8,7 +8,7 @@
                 </li>
             @else
                 <li>
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Pagina precedente">
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ __('ui.pagination_prev') }}">
                         <i class="fas fa-chevron-left"></i>
                     </a>
                 </li>
@@ -34,7 +34,7 @@
             {{-- Freccia successiva --}}
             @if ($paginator->hasMorePages())
                 <li>
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Pagina successiva">
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ __('ui.pagination_next') }}">
                         <i class="fas fa-chevron-right"></i>
                     </a>
                 </li>

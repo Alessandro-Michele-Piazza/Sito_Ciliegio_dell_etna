@@ -71,15 +71,15 @@
             <div class="col-auto">
                 <div class="footer-socials d-flex gap-3">
                     <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook"
-                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su Facebook"><i
+                        rel="noopener noreferrer" target="_blank" aria-label="{{ __('ui.footer_facebook_aria') }}"><i
                             class="fab fa-facebook-f"></i></a>
                     <a href="https://www.instagram.com/ilciliegiodelletna/" class="icona_instagram"
-                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su Instagram"><i
+                        rel="noopener noreferrer" target="_blank" aria-label="{{ __('ui.footer_instagram_aria') }}"><i
                             class="fab fa-instagram"></i></a>
                     <a href="https://www.tiktok.com/@il.ciliegio.delle" class="icona_tiktok" rel="noopener noreferrer"
-                        target="_blank" aria-label="Seguici su TikTok"><i class="fab fa-tiktok"></i></a>
+                        target="_blank" aria-label="{{ __('ui.footer_tiktok_aria') }}"><i class="fab fa-tiktok"></i></a>
                     <a href="https://www.youtube.com/watch?v=D07m6Y-4lrc" class="icona_youtube"
-                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su YouTube"><i
+                        rel="noopener noreferrer" target="_blank" aria-label="{{ __('ui.footer_youtube_aria') }}"><i
                             class="fab fa-youtube"></i></a>
                 </div>
             </div>
@@ -112,7 +112,7 @@
     <div class="footer-bottom text-center py-4 mt-4">
         <div class="container">
             <p class="mb-2">
-                © {{ date('Y') }} <strong>Il Ciliegio dell'Etna</strong>. Tutti i diritti riservati.
+                © {{ date('Y') }} <strong>Il Ciliegio dell'Etna</strong>. {{ __('ui.footer_copyright') }}
                 <span class="ms-md-3 d-block d-md-inline">
                     <a href="https://www.iubenda.com/privacy-policy/55795456"
                         class="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy Policy</a> |

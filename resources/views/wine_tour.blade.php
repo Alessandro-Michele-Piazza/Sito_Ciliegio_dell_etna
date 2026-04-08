@@ -1,6 +1,44 @@
 <x-layout title="{{ __('ui.wine_tour_page_title') }}" metaDescription="{{ __('ui.wine_tour_meta_description') }}"
     ogTitle="{{ __('ui.wine_tour_og_title') }}" ogDescription="{{ __('ui.wine_tour_og_description') }}"
-    ogImage="{{ asset('media/vino.webp') }}" canonical="{{ localized_route('winetour') }}">
+    ogImage="{{ asset('media/vino_og.jpg') }}" canonical="{{ localized_route('winetour') }}">
+
+    @php
+        $wineTourStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FoodEvent',
+            'name' => __('ui.wine_tour_og_title'),
+            'description' => __('ui.wine_tour_meta_description'),
+            'url' => localized_route('winetour'),
+            'image' => [asset('media/vino.webp')],
+            'location' => [
+                '@type' => 'Place',
+                'name' => "Il Ciliegio dell'Etna",
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => 'Via Filippo Meda, 88',
+                    'addressLocality' => 'Giarre',
+                    'addressRegion' => 'CT',
+                    'postalCode' => '95014',
+                    'addressCountry' => 'IT',
+                ],
+            ],
+            'organizer' => [
+                '@type' => 'Organization',
+                'name' => "Il Ciliegio dell'Etna",
+                'url' => url('/'),
+            ],
+            'offers' => [
+                '@type' => 'AggregateOffer',
+                'lowPrice' => '10',
+                'highPrice' => '30',
+                'priceCurrency' => 'EUR',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($wineTourStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+
     <x-header title="{{ __('ui.Wine_Tour') }}" />
 
     <main class="wine-page">

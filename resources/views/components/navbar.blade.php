@@ -67,7 +67,7 @@
                     <li class="offcanvas-divider"></li>
                     <li>
                         <a class="offcanvas-link" href="{{ route('blog.create') }}">
-                            <i class="fas fa-plus-circle me-1"></i> Nuovo Articolo
+                            <i class="fas fa-plus-circle me-1"></i> {{ __('ui.blog_new_article') }}
                         </a>
                     </li>
                     <li>
@@ -75,7 +75,7 @@
                             @csrf
                         </form>
                         <a class="offcanvas-link offcanvas-link-logout" href="#" id="logout-link">
-                            Logout
+                            {{ __('ui.logout') }}
                         </a>
                     </li>
                 @endauth

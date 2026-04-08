@@ -1,6 +1,45 @@
 <x-layout title="{{ __('ui.ristorazione_page_title') }}" metaDescription="{{ __('ui.ristorazione_meta_description') }}"
     ogTitle="{{ __('ui.ristorazione_og_title') }}" ogDescription="{{ __('ui.ristorazione_og_description') }}"
-    ogImage="{{ asset('media/tagliata_di_carne.webp') }}" canonical="{{ localized_route('ristorazione') }}">
+    ogImage="{{ asset('media/tagliata_di_carne_og.jpg') }}" canonical="{{ localized_route('ristorazione') }}">
+
+    @php
+        $ristorazioneStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Restaurant',
+            'name' => "Il Ciliegio dell'Etna",
+            'description' => __('ui.ristorazione_meta_description'),
+            'url' => localized_route('ristorazione'),
+            'image' => [asset('media/tagliata_di_carne.webp')],
+            'telephone' => '+39095969109',
+            'email' => 'info@ilciliegiodelletna.it',
+            'servesCuisine' => ['Italian', 'Sicilian', 'Pizza'],
+            'priceRange' => '€€',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Via Filippo Meda, 88',
+                'addressLocality' => 'Giarre',
+                'addressRegion' => 'CT',
+                'postalCode' => '95014',
+                'addressCountry' => 'IT',
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 37.7451354,
+                'longitude' => 15.1634449,
+            ],
+            'openingHoursSpecification' => [
+                [
+                    '@type' => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                    'opens' => '12:00',
+                    'closes' => '23:00',
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($ristorazioneStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     <x-header title="{{ __('ui.Ristorazione') }}" />
 

@@ -1,6 +1,36 @@
 <x-layout title="{{ __('ui.eventi_page_title') }}" metaDescription="{{ __('ui.eventi_meta_description') }}"
     ogTitle="{{ __('ui.eventi_og_title') }}" ogDescription="{{ __('ui.eventi_og_description') }}"
-    ogImage="{{ asset('media/nozze_pc.webp') }}" canonical="{{ localized_route('eventi') }}">
+    ogImage="{{ asset('media/nozze_pc_og.jpg') }}" canonical="{{ localized_route('eventi') }}">
+
+    @php
+        $eventiStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'EventVenue',
+            'name' => "Il Ciliegio dell'Etna",
+            'description' => __('ui.eventi_meta_description'),
+            'url' => localized_route('eventi'),
+            'image' => [asset('media/nozze_pc.webp')],
+            'telephone' => '+39095969109',
+            'email' => 'info@ilciliegiodelletna.it',
+            'maximumAttendeeCapacity' => 120,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Via Filippo Meda, 88',
+                'addressLocality' => 'Giarre',
+                'addressRegion' => 'CT',
+                'postalCode' => '95014',
+                'addressCountry' => 'IT',
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 37.7451354,
+                'longitude' => 15.1634449,
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($eventiStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     {{-- HERO --}}
     <x-header title="{{ __('ui.Eventi') }}" />

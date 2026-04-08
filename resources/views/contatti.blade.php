@@ -3,7 +3,7 @@
     metaDescription="{{ __('ui.contatti_meta_description') }}"
     ogTitle="{{ __('ui.contatti_og_title') }}"
     ogDescription="{{ __('ui.contatti_og_description') }}"
-    ogImage="{{ asset('images/logo_ciliegio.webp') }}"
+    ogImage="{{ asset('images/logo_ciliegio_og.jpg') }}"
     canonical="{{ localized_route('contatti') }}"
 >
 

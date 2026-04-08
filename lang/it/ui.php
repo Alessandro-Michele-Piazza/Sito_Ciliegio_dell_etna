@@ -401,4 +401,53 @@ return [
     'pause_video' => 'Metti in pausa il video',
     'play_video' => 'Riproduci il video',
 
+    // Blog UI
+    'blog_meta_description' => 'Novità, eventi e storie dal Ciliegio dell\'Etna. Leggi gli ultimi articoli del nostro blog.',
+    'blog_search_placeholder' => 'Cerca articoli...',
+    'blog_search_aria' => 'Cerca nel blog',
+    'blog_filter_year' => 'Anno',
+    'blog_filter_year_aria' => 'Filtra per anno',
+    'blog_filter_all' => 'Tutti',
+    'blog_result_singular' => 'risultato',
+    'blog_result_plural' => 'risultati',
+    'blog_clear_filters' => 'Cancella filtri',
+    'blog_empty_title' => 'Nessun articolo trovato',
+    'blog_empty_text' => 'Prova a modificare i filtri di ricerca o torna alla lista completa.',
+    'blog_empty_cta' => 'Vedi tutti gli articoli',
+    'blog_edit' => 'Modifica',
+    'blog_delete_confirm' => 'Vuoi eliminare questo articolo?',
+    'blog_new_article' => 'Crea nuovo articolo',
+    'blog_new_article_btn' => 'NUOVO ARTICOLO',
+    'blog_placeholder_alt' => 'Immagine articolo',
+
+    // Navbar / Footer
+    'logout' => 'Logout',
+    'footer_copyright' => 'Tutti i diritti riservati.',
+    'footer_facebook_aria' => 'Seguici su Facebook',
+    'footer_instagram_aria' => 'Seguici su Instagram',
+    'footer_tiktok_aria' => 'Seguici su TikTok',
+    'footer_youtube_aria' => 'Seguici su YouTube',
+
+    // Paginazione
+    'pagination_aria' => 'Paginazione',
+    'pagination_prev' => 'Pagina precedente',
+    'pagination_next' => 'Pagina successiva',
+
+    // Alt text esperienze
+    'exp_alt_etna' => 'Escursione sull\'Etna tra crateri e paesaggi vulcanici',
+    'exp_alt_etnaland' => 'Etnaland - Parco divertimenti e acquatico in Sicilia',
+    'exp_alt_parco_avventura' => 'Parco Avventura Etna Milo - Percorsi sugli alberi',
+    'exp_alt_alcantara' => 'Body Rafting nelle Gole dell\'Alcantara',
+    'exp_alt_taormina' => 'Vista panoramica di Taormina dalla costa ionica',
+    'exp_alt_quad' => 'Escursione in quad sulle pendici dell\'Etna',
+    'exp_alt_ebike' => 'Tour in E-Bike tra i sentieri dell\'Etna',
+    'exp_alt_asini' => 'Passeggiata a dorso d\'asino tra i vigneti dell\'Etna',
+    'exp_alt_delfini' => 'Dolphin Watching a Giardini Naxos',
+    'exp_alt_sci' => 'Sciare sull\'Etna con vista mare',
+
+    // Badge esperienze
+    'exp_badge_mezzo' => 'Mezzo',
+    'exp_badge_requisiti' => 'Requisiti',
+    'exp_badge_patente_b' => 'Patente B',
+
 ];

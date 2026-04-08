@@ -1,6 +1,34 @@
 <x-layout title="{{ __('ui.esperienze_page_title') }}" metaDescription="{{ __('ui.esperienze_meta_description') }}"
     ogTitle="{{ __('ui.esperienze_og_title') }}" ogDescription="{{ __('ui.esperienze_og_description') }}"
-    ogImage="{{ asset('media/etna_1.webp') }}" canonical="{{ localized_route('esperienze') }}">
+    ogImage="{{ asset('media/etna_1_og.jpg') }}" canonical="{{ localized_route('esperienze') }}">
+
+    @php
+        $esperienzeStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'TouristAttraction',
+            'name' => __('ui.esperienze_page_title'),
+            'description' => __('ui.esperienze_meta_description'),
+            'url' => localized_route('esperienze'),
+            'image' => [asset('media/etna_1.webp')],
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Via Filippo Meda, 88',
+                'addressLocality' => 'Giarre',
+                'addressRegion' => 'CT',
+                'postalCode' => '95014',
+                'addressCountry' => 'IT',
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 37.7451354,
+                'longitude' => 15.1634449,
+            ],
+            'touristType' => ['Adventure', 'Nature', 'Outdoor activities'],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($esperienzeStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     <div class="esperienze-page">
 
@@ -16,7 +44,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_1_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_1.webp') }}" class="img-scacchiera-custom"
-                            alt="Escursione sull'Etna">
+                            alt="{{ __('ui.exp_alt_etna') }}">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -71,7 +99,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etnaland_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etnaland.webp') }}" class="img-scacchiera-custom"
-                            alt="Etnaland Theme Park" loading="lazy">
+                            alt="{{ __('ui.exp_alt_etnaland') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -126,7 +154,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/parco_avventura_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/parco_avventura.webp') }}" class="img-scacchiera-custom"
-                            alt="Parco Avventura Etna Milo - Percorsi sugli alberi" loading="lazy">
+                            alt="{{ __('ui.exp_alt_parco_avventura') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -182,7 +210,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/alcantara_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/alcantara.webp') }}" class="img-scacchiera-custom"
-                            alt="Body Rafting Gole Alcantara" loading="lazy">
+                            alt="{{ __('ui.exp_alt_alcantara') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -238,7 +266,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/taormina_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/taormina.webp') }}" class="img-scacchiera-custom"
-                            alt="Vista panoramica di Taormina dalla costa ionica" loading="lazy">
+                            alt="{{ __('ui.exp_alt_taormina') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -294,7 +322,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_quad_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_quad.webp') }}" class="img-scacchiera-custom"
-                            alt="Escursione in quad sulle pendici dell'Etna" loading="lazy">
+                            alt="{{ __('ui.exp_alt_quad') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -321,15 +349,15 @@
                             <div class="info-badge">
                                 <div class="badge-icon"><i class="fa-solid fa-motorcycle"></i></div>
                                 <div>
-                                    <span class="badge-label">Mezzo</span>
+                                    <span class="badge-label">{{ __('ui.exp_badge_mezzo') }}</span>
                                     <span class="badge-value">Quad 4x4</span>
                                 </div>
                             </div>
                             <div class="info-badge">
                                 <div class="badge-icon"><i class="fa-solid fa-id-card"></i></div>
                                 <div>
-                                    <span class="badge-label">Requisiti</span>
-                                    <span class="badge-value">Patente B</span>
+                                    <span class="badge-label">{{ __('ui.exp_badge_requisiti') }}</span>
+                                    <span class="badge-value">{{ __('ui.exp_badge_patente_b') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -350,7 +378,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_bici_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_bici.webp') }}" class="img-scacchiera-custom"
-                            alt="E-Bike Etna" loading="lazy">
+                            alt="{{ __('ui.exp_alt_ebike') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -406,7 +434,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/asini_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/asini.webp') }}" class="img-scacchiera-custom"
-                            alt="Passeggiata a dorso d'asino tra i vigneti dell'Etna" loading="lazy">
+                            alt="{{ __('ui.exp_alt_asini') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -462,7 +490,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/delfini_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/delfini.webp') }}" class="img-scacchiera-custom"
-                            alt="Dolphin Watching Giardini Naxos" loading="lazy">
+                            alt="{{ __('ui.exp_alt_delfini') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -525,7 +553,7 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_scii_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_scii.webp') }}" class="img-scacchiera-custom"
-                            alt="Sciare sull'Etna con vista mare" loading="lazy">
+                            alt="{{ __('ui.exp_alt_sci') }}" loading="lazy">
                     </picture>
                 </div>
                 <!-- Testo -->

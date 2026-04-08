@@ -397,4 +397,53 @@ return [
     'pause_video' => 'Video pausieren',
     'play_video' => 'Video abspielen',
 
+    // Blog UI
+    'blog_meta_description' => 'Neuigkeiten, Veranstaltungen und Geschichten aus dem Ciliegio dell\'Etna. Lesen Sie die neuesten Artikel in unserem Blog.',
+    'blog_search_placeholder' => 'Artikel suchen...',
+    'blog_search_aria' => 'Blog durchsuchen',
+    'blog_filter_year' => 'Jahr',
+    'blog_filter_year_aria' => 'Nach Jahr filtern',
+    'blog_filter_all' => 'Alle',
+    'blog_result_singular' => 'Ergebnis',
+    'blog_result_plural' => 'Ergebnisse',
+    'blog_clear_filters' => 'Filter löschen',
+    'blog_empty_title' => 'Keine Artikel gefunden',
+    'blog_empty_text' => 'Versuchen Sie, die Suchfilter anzupassen oder kehren Sie zur vollständigen Liste zurück.',
+    'blog_empty_cta' => 'Alle Artikel anzeigen',
+    'blog_edit' => 'Bearbeiten',
+    'blog_delete_confirm' => 'Möchten Sie diesen Artikel löschen?',
+    'blog_new_article' => 'Neuen Artikel erstellen',
+    'blog_new_article_btn' => 'NEUER ARTIKEL',
+    'blog_placeholder_alt' => 'Artikelbild',
+
+    // Navbar / Footer
+    'logout' => 'Abmelden',
+    'footer_copyright' => 'Alle Rechte vorbehalten.',
+    'footer_facebook_aria' => 'Folgen Sie uns auf Facebook',
+    'footer_instagram_aria' => 'Folgen Sie uns auf Instagram',
+    'footer_tiktok_aria' => 'Folgen Sie uns auf TikTok',
+    'footer_youtube_aria' => 'Folgen Sie uns auf YouTube',
+
+    // Paginierung
+    'pagination_aria' => 'Seitennavigation',
+    'pagination_prev' => 'Vorherige Seite',
+    'pagination_next' => 'Nächste Seite',
+
+    // Alt-Text Erlebnisse
+    'exp_alt_etna' => 'Ausflug auf den Ätna zwischen Kratern und Vulkanlandschaften',
+    'exp_alt_etnaland' => 'Etnaland - Freizeit- und Wasserpark auf Sizilien',
+    'exp_alt_parco_avventura' => 'Abenteuerpark Ätna Milo - Baumkronenpfade',
+    'exp_alt_alcantara' => 'Body-Rafting in den Schluchten des Alcantara',
+    'exp_alt_taormina' => 'Panoramablick auf Taormina von der Ionischen Küste',
+    'exp_alt_quad' => 'Quad-Ausflug an den Hängen des Ätna',
+    'exp_alt_ebike' => 'E-Bike-Tour auf den Wanderwegen des Ätna',
+    'exp_alt_asini' => 'Eselritt durch die Weinberge des Ätna',
+    'exp_alt_delfini' => 'Delfinbeobachtung in Giardini Naxos',
+    'exp_alt_sci' => 'Skifahren auf dem Ätna mit Meerblick',
+
+    // Badge Erlebnisse
+    'exp_badge_mezzo' => 'Fahrzeug',
+    'exp_badge_requisiti' => 'Voraussetzungen',
+    'exp_badge_patente_b' => 'Führerschein',
+
 ];

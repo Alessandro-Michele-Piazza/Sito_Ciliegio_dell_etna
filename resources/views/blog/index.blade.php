@@ -1,7 +1,26 @@
-<x-layout title="Blog"
-    metaDescription="Novita, eventi e storie dal Ciliegio dell'Etna. Leggi gli ultimi articoli del nostro blog."
-    ogTitle="Blog | Il Ciliegio dell'Etna" ogDescription="Articoli, eventi e novita dal Ciliegio dell'Etna."
+<x-layout title="Blog | Il Ciliegio dell'Etna"
+    metaDescription="{{ __('ui.blog_meta_description') }}"
+    ogTitle="Blog | Il Ciliegio dell'Etna" ogDescription="{{ __('ui.blog_meta_description') }}"
     ogImage="{{ asset('images/logo_ciliegio.webp') }}" canonical="{{ localized_route('blog.index') }}">
+
+    @php
+        $blogIndexStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => 'Blog | Il Ciliegio dell\'Etna',
+            'description' => __('ui.blog_meta_description'),
+            'url' => localized_route('blog.index'),
+            'isPartOf' => [
+                '@type' => 'WebSite',
+                'name' => 'Il Ciliegio dell\'Etna',
+                'url' => url('/'),
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($blogIndexStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+
     <x-header title="Blog" />
 
     <div class="container py-5" id="blog-container-main">
@@ -12,13 +31,13 @@
                 <div class="blog-search-box">
                     <i class="fas fa-search blog-search-icon"></i>
                     <input type="text" name="q" value="{{ $search ?? '' }}" class="blog-search-field"
-                        placeholder="Cerca articoli..." aria-label="Cerca nel blog">
+                        placeholder="{{ __('ui.blog_search_placeholder') }}" aria-label="{{ __('ui.blog_search_aria') }}">
                     <button type="submit" class="blog-search-go">
                         <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
-                <select name="year" class="blog-year-select" aria-label="Filtra per anno">
-                    <option value="">Anno</option>
+                <select name="year" class="blog-year-select" aria-label="{{ __('ui.blog_filter_year_aria') }}">
+                    <option value="">{{ __('ui.blog_filter_year') }}</option>
                     @if (!empty($years) && $years->isNotEmpty())
                         @foreach ($years as $yearItem)
                             <option value="{{ $yearItem }}" {{ ($year ?? '') == $yearItem ? 'selected' : '' }}>
@@ -36,7 +55,7 @@
                 <div class="blog-tag-bar">
                     <a href="{{ localized_route('blog.index', array_filter(['q' => $search, 'year' => $year])) }}"
                         class="blog-pill{{ empty($tag) ? ' blog-pill--active' : '' }}">
-                        Tutti
+                        {{ __('ui.blog_filter_all') }}
                     </a>
                     @foreach ($tags as $tagItem)
                         <a href="{{ localized_route('blog.index', array_filter(['tag' => $tagItem->slug, 'q' => $search, 'year' => $year])) }}"
@@ -54,9 +73,9 @@
             <span class="blog-heading-line"></span>
             @if (!empty($search) || !empty($tag) || !empty($year))
                 <span class="blog-results-count">{{ $posts->total() }}
-                    {{ $posts->total() === 1 ? 'risultato' : 'risultati' }}</span>
+                    {{ $posts->total() === 1 ? __('ui.blog_result_singular') : __('ui.blog_result_plural') }}</span>
                 <a href="{{ localized_route('blog.index') }}" class="blog-reset-link">
-                    <i class="fas fa-times me-1"></i>Cancella filtri
+                    <i class="fas fa-times me-1"></i>{{ __('ui.blog_clear_filters') }}
                 </a>
             @endif
         </div>
@@ -80,7 +99,7 @@
                                     <img src="{{ route('uploads.serve', $post->image) }}" alt="{{ $post->title }}"
                                         loading="lazy">
                                 @else
-                                    <img src="{{ asset('media/placeholder.webp') }}" alt="Immagine articolo"
+                                    <img src="{{ asset('media/placeholder.webp') }}" alt="{{ __('ui.blog_placeholder_alt') }}"
                                         loading="lazy">
                                 @endif
                                 <div class="blog-card__img-overlay"></div>
@@ -97,7 +116,7 @@
                                     <div class="blog-card__actions">
                                         <a href="{{ route('blog.edit', $post->slug) }}"
                                             id="btn-edit-post-{{ $post->id }}"
-                                            class="blog-card__action blog-card__action--edit" title="Modifica">
+                                            class="blog-card__action blog-card__action--edit" title="{{ __('ui.blog_edit') }}">
                                             <i class="fas fa-pen"></i>
                                         </a>
                                         <form action="{{ route('blog.destroy', $post->slug) }}" method="POST"
@@ -106,7 +125,7 @@
                                             @method('DELETE')
                                             <button type="submit" id="btn-delete-post-{{ $post->id }}"
                                                 class="blog-card__action blog-card__action--delete"
-                                                data-confirm="Vuoi eliminare questo articolo?">
+                                                data-confirm="{{ __('ui.blog_delete_confirm') }}">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
@@ -144,10 +163,10 @@
                 <div class="col-12">
                     <div class="blog-empty">
                         <i class="far fa-newspaper blog-empty__icon"></i>
-                        <h3>Nessun articolo trovato</h3>
-                        <p>Prova a modificare i filtri di ricerca o torna alla lista completa.</p>
+                        <h3>{{ __('ui.blog_empty_title') }}</h3>
+                        <p>{{ __('ui.blog_empty_text') }}</p>
                         <a href="{{ localized_route('blog.index') }}" class="btn-peel-cherry">
-                            <span class="read_more_button_blog">Vedi tutti gli articoli</span>
+                            <span class="read_more_button_blog">{{ __('ui.blog_empty_cta') }}</span>
                         </a>
                     </div>
                 </div>
@@ -165,8 +184,8 @@
     @auth
         <div class="edit-fab-group">
             <a href="{{ route('blog.create') }}" id="btn-create-post" class="btn btn-success edit-fab shadow"
-                title="Crea nuovo articolo" aria-label="Crea nuovo articolo">
-                <i class="fas fa-plus me-2"></i>NUOVO ARTICOLO
+                title="{{ __('ui.blog_new_article') }}" aria-label="{{ __('ui.blog_new_article') }}">
+                <i class="fas fa-plus me-2"></i>{{ __('ui.blog_new_article_btn') }}
             </a>
         </div>
     @endauth

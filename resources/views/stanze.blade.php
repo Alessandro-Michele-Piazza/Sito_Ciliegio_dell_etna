@@ -19,7 +19,42 @@
 
 <x-layout title="{{ __('ui.camere_page_title') }}" metaDescription="{{ __('ui.camere_meta_description') }}"
     ogTitle="{{ __('ui.camere_og_title') }}" ogDescription="{{ __('ui.camere_og_description') }}"
-    ogImage="{{ $heroBalconeImage }}" canonical="{{ localized_route('stanze') }}">
+    ogImage="{{ asset('media/foto9_og.jpg') }}" canonical="{{ localized_route('stanze') }}">
+
+    @php
+        $stanzeStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'LodgingBusiness',
+            'name' => "Il Ciliegio dell'Etna",
+            'description' => __('ui.camere_meta_description'),
+            'url' => localized_route('stanze'),
+            'image' => [$heroBalconeImage],
+            'telephone' => '+39095969109',
+            'email' => 'info@ilciliegiodelletna.it',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Via Filippo Meda, 88',
+                'addressLocality' => 'Giarre',
+                'addressRegion' => 'CT',
+                'postalCode' => '95014',
+                'addressCountry' => 'IT',
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 37.7451354,
+                'longitude' => 15.1634449,
+            ],
+            'priceRange' => '€€',
+            'amenityFeature' => [
+                ['@type' => 'LocationFeatureSpecification', 'name' => 'Wi-Fi', 'value' => true],
+                ['@type' => 'LocationFeatureSpecification', 'name' => 'Air conditioning', 'value' => true],
+                ['@type' => 'LocationFeatureSpecification', 'name' => 'Private bathroom', 'value' => true],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($stanzeStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     <div class="stanze-page">
 

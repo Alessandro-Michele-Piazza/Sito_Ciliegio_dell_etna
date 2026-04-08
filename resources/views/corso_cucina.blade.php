@@ -1,6 +1,47 @@
 <x-layout title="{{ __('ui.corso_cucina_title') }}" metaDescription="{{ __('ui.corso_cucina_meta_description') }}"
     ogTitle="{{ __('ui.corso_cucina_og_title') }}" ogDescription="{{ __('ui.corso_cucina_og_description') }}"
     canonical="{{ localized_route('corso_cucina') }}">
+
+    @php
+        $corsoCucinaStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Course',
+            'name' => __('ui.corso_cucina_h1'),
+            'description' => __('ui.corso_cucina_meta_description'),
+            'url' => localized_route('corso_cucina'),
+            'provider' => [
+                '@type' => 'Organization',
+                'name' => "Il Ciliegio dell'Etna",
+                'url' => url('/'),
+            ],
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '70',
+                'priceCurrency' => 'EUR',
+            ],
+            'hasCourseInstance' => [
+                '@type' => 'CourseInstance',
+                'courseMode' => 'onsite',
+                'courseWorkload' => 'PT3H',
+                'location' => [
+                    '@type' => 'Place',
+                    'name' => "Il Ciliegio dell'Etna",
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Via Filippo Meda, 88',
+                        'addressLocality' => 'Giarre',
+                        'addressRegion' => 'CT',
+                        'postalCode' => '95014',
+                        'addressCountry' => 'IT',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($corsoCucinaStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+
     <x-header title="{{ __('ui.corso_cucina_title') }}" />
 
     {{-- Hero --}}

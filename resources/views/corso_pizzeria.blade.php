@@ -1,7 +1,48 @@
 {{-- filepath: c:\Users\alexp\Sito_ciliegio_dell_etna_2026\resources\views\corso_pizzeria.blade.php --}}
 <x-layout :title="__('ui.corso_pizzeria_title')" metaDescription="{{ __('ui.corso_pizzeria_meta_description') }}"
     ogTitle="{{ __('ui.corso_pizzeria_og_title') }}" ogDescription="{{ __('ui.corso_pizzeria_og_description') }}"
-    ogImage="{{ asset('media/pizza_5.webp') }}" canonical="{{ localized_route('corso_pizzeria') }}">
+    ogImage="{{ asset('media/pizza_5_og.jpg') }}" canonical="{{ localized_route('corso_pizzeria') }}">
+
+    @php
+        $corsoPizzeriaStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Course',
+            'name' => __('ui.corso_pizzeria_h1'),
+            'description' => __('ui.corso_pizzeria_meta_description'),
+            'url' => localized_route('corso_pizzeria'),
+            'image' => [asset('media/pizza_5.webp')],
+            'provider' => [
+                '@type' => 'Organization',
+                'name' => "Il Ciliegio dell'Etna",
+                'url' => url('/'),
+            ],
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '40',
+                'priceCurrency' => 'EUR',
+            ],
+            'hasCourseInstance' => [
+                '@type' => 'CourseInstance',
+                'courseMode' => 'onsite',
+                'location' => [
+                    '@type' => 'Place',
+                    'name' => "Il Ciliegio dell'Etna",
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Via Filippo Meda, 88',
+                        'addressLocality' => 'Giarre',
+                        'addressRegion' => 'CT',
+                        'postalCode' => '95014',
+                        'addressCountry' => 'IT',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($corsoPizzeriaStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+
     <x-header :title="__('ui.corso_pizzeria_title')" />
 
     {{-- Hero con Immagine --}}

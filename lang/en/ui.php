@@ -419,4 +419,53 @@ return [
     'pause_video' => 'Pause video',
     'play_video' => 'Play video',
 
+    // Blog UI
+    'blog_meta_description' => 'News, events and stories from Il Ciliegio dell\'Etna. Read the latest articles on our blog.',
+    'blog_search_placeholder' => 'Search articles...',
+    'blog_search_aria' => 'Search the blog',
+    'blog_filter_year' => 'Year',
+    'blog_filter_year_aria' => 'Filter by year',
+    'blog_filter_all' => 'All',
+    'blog_result_singular' => 'result',
+    'blog_result_plural' => 'results',
+    'blog_clear_filters' => 'Clear filters',
+    'blog_empty_title' => 'No articles found',
+    'blog_empty_text' => 'Try adjusting your search filters or go back to the full list.',
+    'blog_empty_cta' => 'View all articles',
+    'blog_edit' => 'Edit',
+    'blog_delete_confirm' => 'Do you want to delete this article?',
+    'blog_new_article' => 'Create new article',
+    'blog_new_article_btn' => 'NEW ARTICLE',
+    'blog_placeholder_alt' => 'Article image',
+
+    // Navbar / Footer
+    'logout' => 'Logout',
+    'footer_copyright' => 'All rights reserved.',
+    'footer_facebook_aria' => 'Follow us on Facebook',
+    'footer_instagram_aria' => 'Follow us on Instagram',
+    'footer_tiktok_aria' => 'Follow us on TikTok',
+    'footer_youtube_aria' => 'Follow us on YouTube',
+
+    // Pagination
+    'pagination_aria' => 'Pagination',
+    'pagination_prev' => 'Previous page',
+    'pagination_next' => 'Next page',
+
+    // Alt text experiences
+    'exp_alt_etna' => 'Excursion on Mount Etna among craters and volcanic landscapes',
+    'exp_alt_etnaland' => 'Etnaland - Theme park and water park in Sicily',
+    'exp_alt_parco_avventura' => 'Etna Milo Adventure Park - Treetop courses',
+    'exp_alt_alcantara' => 'Body rafting in the Alcantara Gorges',
+    'exp_alt_taormina' => 'Panoramic view of Taormina from the Ionian coast',
+    'exp_alt_quad' => 'Quad excursion on the slopes of Mount Etna',
+    'exp_alt_ebike' => 'E-Bike tour along the trails of Mount Etna',
+    'exp_alt_asini' => 'Donkey ride through the vineyards of Mount Etna',
+    'exp_alt_delfini' => 'Dolphin watching at Giardini Naxos',
+    'exp_alt_sci' => 'Skiing on Mount Etna with sea views',
+
+    // Badge experiences
+    'exp_badge_mezzo' => 'Vehicle',
+    'exp_badge_requisiti' => 'Requirements',
+    'exp_badge_patente_b' => 'Driving licence',
+
 ];
