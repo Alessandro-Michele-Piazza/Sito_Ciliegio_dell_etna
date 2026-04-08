@@ -176,7 +176,7 @@
             var s = document.createElement('script');
             s.async = true;
             s.src =
-                'https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id', 'G-VNZFDYL98V') }}';
+                'https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id') }}';
             document.head.appendChild(s);
             window.dataLayer = window.dataLayer || [];
 
@@ -185,7 +185,7 @@
             }
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', '{{ config('services.google.analytics_id', 'G-VNZFDYL98V') }}');
+            gtag('config', '{{ config('services.google.analytics_id') }}');
         }
     </script>
 
@@ -225,8 +225,9 @@
 </head>
 
 <body class="w-100">
+    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
     <x-navbar />
-    <div>
+    <div id="main-content">
 
         {{ $slot }}
     </div>

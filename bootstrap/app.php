@@ -1,8 +1,8 @@
 <?php
 
-use Ramsey\Collection\Set;
-use Illuminate\Foundation\Application;
+use App\Http\Middleware\ContentSecurityPolicy;
 use App\Http\Middleware\SetLocaleMiddleware;
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
@@ -14,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [
-            \App\Http\Middleware\SetLocaleMiddleware::class,
+            SetLocaleMiddleware::class,
+            ContentSecurityPolicy::class,
         ]);
     })
 

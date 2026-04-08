@@ -43,7 +43,8 @@
                     <li><a href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a></li>
                     <li><a href="{{ localized_route('corso_cucina') }}">{{ __('ui.Corsi_di_cucina') }}</a></li>
                     <li><a href="{{ localized_route('corso_pizzeria') }}">{{ __('ui.Corsi_di_pizzeria') }}</a></li>
-                    <li><a href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer" target="_blank">{{ __('ui.Matrimoni') }}</a></li>
+                    <li><a href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer"
+                            target="_blank">{{ __('ui.Matrimoni') }}</a></li>
                 </ul>
             </div>
 
@@ -69,13 +70,16 @@
         <div class="row align-items-center py-3">
             <div class="col-auto">
                 <div class="footer-socials d-flex gap-3">
-                    <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook" rel="noopener noreferrer" target="_blank" aria-label="Seguici su Facebook"><i
+                    <a href="https://www.facebook.com/ilciliegiodelletna/?locale=it_IT" class="icona_facebook"
+                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su Facebook"><i
                             class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/ilciliegiodelletna/" class="icona_instagram" rel="noopener noreferrer" target="_blank" aria-label="Seguici su Instagram"><i
+                    <a href="https://www.instagram.com/ilciliegiodelletna/" class="icona_instagram"
+                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su Instagram"><i
                             class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@il.ciliegio.delle" class="icona_tiktok" rel="noopener noreferrer" target="_blank" aria-label="Seguici su TikTok"><i
-                            class="fab fa-tiktok"></i></a>
-                    <a href="https://www.youtube.com/watch?v=D07m6Y-4lrc" class="icona_youtube" rel="noopener noreferrer" target="_blank" aria-label="Seguici su YouTube"><i
+                    <a href="https://www.tiktok.com/@il.ciliegio.delle" class="icona_tiktok" rel="noopener noreferrer"
+                        target="_blank" aria-label="Seguici su TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/watch?v=D07m6Y-4lrc" class="icona_youtube"
+                        rel="noopener noreferrer" target="_blank" aria-label="Seguici su YouTube"><i
                             class="fab fa-youtube"></i></a>
                 </div>
             </div>
@@ -90,15 +94,13 @@
                     @foreach (['it', 'en', 'es', 'fr', 'de'] as $loc)
                         @php
                             $countryCode = ['it' => 'it', 'en' => 'gb', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'][$loc];
-                            $localizedUrl = $baseName
-                                ? localized_route_for($loc, $baseName, $routeParams)
-                                : url($loc);
+                            $localizedUrl = $baseName ? localized_route_for($loc, $baseName, $routeParams) : url($loc);
                         @endphp
                         <a href="{{ $localizedUrl }}"
-                           class="footer-flag{{ App::getLocale() === $loc ? ' footer-flag--active' : '' }}"
-                           title="{{ strtoupper($loc) }}">
-                            <img src="https://flagcdn.com/w40/{{ $countryCode }}.png"
-                                 alt="{{ strtoupper($loc) }}" width="24" loading="lazy">
+                            class="footer-flag{{ App::getLocale() === $loc ? ' footer-flag--active' : '' }}"
+                            title="{{ strtoupper($loc) }}">
+                            <img src="https://flagcdn.com/w40/{{ $countryCode }}.png" alt="{{ strtoupper($loc) }}"
+                                width="24" loading="lazy">
                         </a>
                     @endforeach
                 </div>
@@ -120,7 +122,8 @@
             </p>
             <p class="small opacity-75 mb-0 my-3 ">
                 Powered by <a href="https://www.linkedin.com/in/alessandro-michele-piazza-13b751171/" target="_blank"
-                    rel="noopener noreferrer" class="text-decoration-none" id="il_mio_nome">Alessandro Michele Piazza</a>
+                    rel="noopener noreferrer" class="text-decoration-none" id="il_mio_nome">Alessandro Michele
+                    Piazza</a>
             </p>
         </div>
     </div>

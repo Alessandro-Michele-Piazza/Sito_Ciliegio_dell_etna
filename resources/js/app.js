@@ -187,4 +187,22 @@ document.addEventListener("DOMContentLoaded", function () {
             eyeIconConfirm.classList.toggle("fa-eye-slash");
         });
     }
+
+    // --- DELETE CONFIRM (replaces inline onclick) ---
+    document.querySelectorAll("[data-confirm]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            if (!confirm(btn.dataset.confirm)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    // --- LOGOUT LINK (replaces inline onclick) ---
+    const logoutLink = document.getElementById("logout-link");
+    if (logoutLink) {
+        logoutLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            document.getElementById("form-logout").submit();
+        });
+    }
 });

@@ -17,10 +17,8 @@
     $quadruplaDesktopImage = $versionedMedia('media/quadrupla.webp');
 @endphp
 
-<x-layout title="{{ __('ui.camere_page_title') }}"
-    metaDescription="{{ __('ui.camere_meta_description') }}"
-    ogTitle="{{ __('ui.camere_og_title') }}"
-    ogDescription="{{ __('ui.camere_og_description') }}"
+<x-layout title="{{ __('ui.camere_page_title') }}" metaDescription="{{ __('ui.camere_meta_description') }}"
+    ogTitle="{{ __('ui.camere_og_title') }}" ogDescription="{{ __('ui.camere_og_description') }}"
     ogImage="{{ $heroBalconeImage }}" canonical="{{ localized_route('stanze') }}">
 
     <div class="stanze-page">
@@ -35,12 +33,12 @@
                             alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna" loading="lazy">
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza" alt="Terrazza panoramica con vista Etna e costa ionica"
-                            loading="lazy">
+                        <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza"
+                            alt="Terrazza panoramica con vista Etna e costa ionica" loading="lazy">
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza" alt="Vista panoramica dal balcone dell'agriturismo sull'Etna a Giarre"
-                            loading="eager">
+                        <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza"
+                            alt="Vista panoramica dal balcone dell'agriturismo sull'Etna a Giarre" loading="eager">
                     </div>
                 </div>
                 <div class="swiper-pagination pag-verticale-1"></div>
@@ -112,8 +110,8 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom" alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre"
-                            loading="lazy">
+                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom"
+                            alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre" loading="lazy">
                     </picture>
                 </div>
 
@@ -172,8 +170,8 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom" alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre"
-                            loading="lazy">
+                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom"
+                            alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy">
                     </picture>
                 </div>
 

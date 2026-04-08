@@ -1,10 +1,6 @@
-<x-layout
-    title="{{ __('ui.corso_cucina_title') }}"
-    metaDescription="{{ __('ui.corso_cucina_meta_description') }}"
-    ogTitle="{{ __('ui.corso_cucina_og_title') }}"
-    ogDescription="{{ __('ui.corso_cucina_og_description') }}"
-    canonical="{{ localized_route('corso_cucina') }}"
->
+<x-layout title="{{ __('ui.corso_cucina_title') }}" metaDescription="{{ __('ui.corso_cucina_meta_description') }}"
+    ogTitle="{{ __('ui.corso_cucina_og_title') }}" ogDescription="{{ __('ui.corso_cucina_og_description') }}"
+    canonical="{{ localized_route('corso_cucina') }}">
     <x-header title="{{ __('ui.corso_cucina_title') }}" />
 
     {{-- Hero --}}
@@ -34,7 +30,8 @@
                     <i class="fa-solid fa-tag scritta_verde_medio"></i>
                     <div>
                         <h6 class="mb-1">{{ __('ui.corso_cucina_costo_label') }}</h6>
-                        <p class="mb-0"><strong>{{ __('ui.corso_cucina_costo_value') }}</strong> <small class="text-muted">{{ __('ui.corso_cucina_costo_suffix') }}</small></p>
+                        <p class="mb-0"><strong>{{ __('ui.corso_cucina_costo_value') }}</strong> <small
+                                class="text-muted">{{ __('ui.corso_cucina_costo_suffix') }}</small></p>
                     </div>
                 </div>
             </div>
@@ -53,7 +50,8 @@
             {{-- Card Programma --}}
             <div class="col-lg-5">
                 <div class="card-corso p-4 p-lg-5 shadow-sm h-100">
-                    <h3 class="h4 mb-3"><i class="fa-solid fa-list-check me-2"></i>{{ __('ui.corso_cucina_programma_title') }}</h3>
+                    <h3 class="h4 mb-3"><i
+                            class="fa-solid fa-list-check me-2"></i>{{ __('ui.corso_cucina_programma_title') }}</h3>
                     <ul class="corso-list ">
                         <li>{{ __('ui.corso_cucina_programma_1') }}</li>
                         <li>{{ __('ui.corso_cucina_programma_2') }}</li>
@@ -110,9 +108,10 @@
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="card-corso p-4 h-100 shadow-sm">
-                    <h3 class=" mb-3"><i class="fa-solid fa-location-dot me-2"></i>{{ __('ui.corso_cucina_contatti_title') }}</h3>
+                    <h3 class=" mb-3"><i
+                            class="fa-solid fa-location-dot me-2"></i>{{ __('ui.corso_cucina_contatti_title') }}</h3>
                     <p>{{ __('ui.corso_cucina_contatti_text') }}</p>
-                    
+
                     <ul class="corso-list mt-3">
                         <li>
                             <i class="fa-solid fa-location-dot me-2 text-danger"></i>
@@ -131,7 +130,8 @@
             </div>
             <div class="col-lg-4">
                 <div class="card-corso p-4 h-100 shadow-sm">
-                    <h4 class="mb-2"><i class="fa-solid fa-circle-question me-2"></i>{{ __('ui.corso_cucina_domande_title') }}</h4>
+                    <h4 class="mb-2"><i
+                            class="fa-solid fa-circle-question me-2"></i>{{ __('ui.corso_cucina_domande_title') }}</h4>
                     <p class="text-muted mb-0">{{ __('ui.corso_cucina_domande_text') }}</p>
 
                     <div id="prenota" class="mt-4 p-3 bg-light rounded">

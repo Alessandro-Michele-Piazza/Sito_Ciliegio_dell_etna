@@ -1182,3 +1182,29 @@ body::-webkit-scrollbar-thumb {
         font-size: 2.2rem;
     }
 }
+
+/* --- ACCESSIBILITY: Focus indicators --- */
+:focus-visible {
+    outline: 2px solid var(--rosso_ciliegia);
+    outline-offset: 2px;
+}
+
+/* --- ACCESSIBILITY: Skip link --- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    z-index: 9999;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--verde_scurissimo);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+}

@@ -178,7 +178,7 @@
                 <button type="submit"
                     id="btn-delete-post-{{ $post->id }}"
                     class="btn btn-delete edit-fab shadow"
-                    onclick="return confirm('Sei sicuro di voler eliminare questo articolo?')">
+                    data-confirm="Sei sicuro di voler eliminare questo articolo?">
                     <i class="fas fa-trash-alt me-1"></i> Elimina
                 </button>
             </form>

@@ -1,12 +1,7 @@
 {{-- filepath: c:\Users\alexp\Sito_ciliegio_dell_etna_2026\resources\views\corso_pizzeria.blade.php --}}
-<x-layout
-    :title="__('ui.corso_pizzeria_title')"
-    metaDescription="{{ __('ui.corso_pizzeria_meta_description') }}"
-    ogTitle="{{ __('ui.corso_pizzeria_og_title') }}"
-    ogDescription="{{ __('ui.corso_pizzeria_og_description') }}"
-    ogImage="{{ asset('media/pizza_5.webp') }}"
-    canonical="{{ localized_route('corso_pizzeria') }}"
->
+<x-layout :title="__('ui.corso_pizzeria_title')" metaDescription="{{ __('ui.corso_pizzeria_meta_description') }}"
+    ogTitle="{{ __('ui.corso_pizzeria_og_title') }}" ogDescription="{{ __('ui.corso_pizzeria_og_description') }}"
+    ogImage="{{ asset('media/pizza_5.webp') }}" canonical="{{ localized_route('corso_pizzeria') }}">
     <x-header :title="__('ui.corso_pizzeria_title')" />
 
     {{-- Hero con Immagine --}}

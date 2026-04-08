@@ -1,11 +1,6 @@
-<x-layout
-    title="{{ __('ui.esperienze_page_title') }}"
-    metaDescription="{{ __('ui.esperienze_meta_description') }}"
-    ogTitle="{{ __('ui.esperienze_og_title') }}"
-    ogDescription="{{ __('ui.esperienze_og_description') }}"
-    ogImage="{{ asset('media/etna_1.webp') }}"
-    canonical="{{ localized_route('esperienze') }}"
->
+<x-layout title="{{ __('ui.esperienze_page_title') }}" metaDescription="{{ __('ui.esperienze_meta_description') }}"
+    ogTitle="{{ __('ui.esperienze_og_title') }}" ogDescription="{{ __('ui.esperienze_og_description') }}"
+    ogImage="{{ asset('media/etna_1.webp') }}" canonical="{{ localized_route('esperienze') }}">
 
     <div class="esperienze-page">
 
@@ -28,14 +23,14 @@
                 <div class="col-12 col-md-5 d-flex align-items-center col-text-exp py-5 px-4 p-md-5">
                     <div class="position-relative w-100">
                         <span class="exp-section-number">01</span>
-                        <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
-                            data-aos-once="true">{{ __('ui.Etna_tour_escursioni') }}</h2>
+                        <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200" data-aos-once="true">
+                            {{ __('ui.Etna_tour_escursioni') }}</h2>
                         <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Escursioni_etna') }}</span>
-                        <p class="exp-description mb-4" data-aos="fade-up" data-aos-delay="400"
-                            data-aos-once="true">{{ __('ui.Escursioni_etna_descrizione') }}</p>
+                        <p class="exp-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                            {{ __('ui.Escursioni_etna_descrizione') }}</p>
                         <div class="info-badges-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="info-badge">
                                 <div class="badge-icon"><i class="fa-regular fa-clock"></i></div>
@@ -80,18 +75,17 @@
                     </picture>
                 </div>
                 <!-- Testo -->
-                <div
-                    class="col-12 col-md-5 d-flex align-items-center col-text-exp py-5 px-4 p-md-5 order-2 order-md-1">
+                <div class="col-12 col-md-5 d-flex align-items-center col-text-exp py-5 px-4 p-md-5 order-2 order-md-1">
                     <div class="position-relative w-100">
                         <span class="exp-section-number">02</span>
-                        <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
-                            data-aos-once="true">{{ __('ui.Etnaland_titolo') }}</h2>
+                        <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200" data-aos-once="true">
+                            {{ __('ui.Etnaland_titolo') }}</h2>
                         <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Etnaland') }}</span>
-                        <p class="exp-description mb-4" data-aos="fade-up" data-aos-delay="400"
-                            data-aos-once="true">{{ __('ui.Etnaland_descrizione') }}</p>
+                        <p class="exp-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                            {{ __('ui.Etnaland_descrizione') }}</p>
                         <div class="info-badges-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="info-badge">
                                 <div class="badge-icon"><i class="fa-solid fa-route"></i></div>
@@ -129,8 +123,7 @@
                 <!-- Immagine -->
                 <div class="col-12 col-md-7 h-scacchiera col-img-exp order-2 order-md-1">
                     <picture>
-                        <source media="(max-width: 767px)"
-                            srcset="{{ asset('media/parco_avventura_tel.webp') }}"
+                        <source media="(max-width: 767px)" srcset="{{ asset('media/parco_avventura_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/parco_avventura.webp') }}" class="img-scacchiera-custom"
                             alt="Parco Avventura Etna Milo - Percorsi sugli alberi" loading="lazy">

@@ -1,11 +1,9 @@
-<x-layout
-    title="{{ __('ui.Menu_domenicale') }}"
+<x-layout title="{{ __('ui.Menu_domenicale') }}"
     metaDescription="{{ Str::limit(strip_tags($article->body ?? ''), 160, '') }}"
     ogTitle="{{ __('ui.Menu_domenicale') }} | Il Ciliegio dell'Etna"
     ogDescription="{{ Str::limit(strip_tags($article->body ?? ''), 160, '') }}"
     ogImage="{{ $article->image ? route('uploads.serve', $article->image) : asset('images/logo_ciliegio.webp') }}"
-    canonical="{{ localized_route('menu_domenicale') }}"
->
+    canonical="{{ localized_route('menu_domenicale') }}">
     <x-header title=" {{ __('ui.Menu_domenicale') }}  " />
 
     <div class="container">
@@ -40,10 +38,11 @@
                                         <!-- Indicatori -->
                                         @if ($article->image_secondary)
                                             <div class="carousel-indicators">
-                                                <button type="button" data-bs-target="#carouselMenu" data-bs-slide-to="0"
-                                                    class="active" aria-current="true"
+                                                <button type="button" data-bs-target="#carouselMenu"
+                                                    data-bs-slide-to="0" class="active" aria-current="true"
                                                     aria-label="{{ __('ui.Immagine_Menu_1') }}"></button>
-                                                <button type="button" data-bs-target="#carouselMenu" data-bs-slide-to="1"
+                                                <button type="button" data-bs-target="#carouselMenu"
+                                                    data-bs-slide-to="1"
                                                     aria-label="{{ __('ui.Immagine_Menu_2') }}"></button>
                                             </div>
 

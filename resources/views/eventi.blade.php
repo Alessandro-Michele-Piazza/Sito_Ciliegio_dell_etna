@@ -1,7 +1,5 @@
-<x-layout title="{{ __('ui.eventi_page_title') }}"
-    metaDescription="{{ __('ui.eventi_meta_description') }}"
-    ogTitle="{{ __('ui.eventi_og_title') }}"
-    ogDescription="{{ __('ui.eventi_og_description') }}"
+<x-layout title="{{ __('ui.eventi_page_title') }}" metaDescription="{{ __('ui.eventi_meta_description') }}"
+    ogTitle="{{ __('ui.eventi_og_title') }}" ogDescription="{{ __('ui.eventi_og_description') }}"
     ogImage="{{ asset('media/nozze_pc.webp') }}" canonical="{{ localized_route('eventi') }}">
 
     {{-- HERO --}}
@@ -130,7 +128,8 @@
                     <div class="swiper-slide" id="eventi_slide_card_{{ $i }}">
                         <div id="eventi_card_overlay_{{ $i }}" class="eventi-overlay">
                             <img src="{{ asset('media/foto_evento(' . $i . ').webp') }}"
-                                id="eventi_foto_item_{{ $i }}" alt="{{ __('ui.ev_img_alt_gallery') }} {{ $i }}" />
+                                id="eventi_foto_item_{{ $i }}"
+                                alt="{{ __('ui.ev_img_alt_gallery') }} {{ $i }}" />
                         </div>
                     </div>
                 @endfor

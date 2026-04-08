@@ -9,18 +9,24 @@
                     @csrf
                     <div class="mb-3">
                         <label for="email" class="form-label scritta_verde_scuro">Email</label>
-                        <input type="email" class="form-control" id="email" name="email">
+                        <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}">
+                        @error('email')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
 
                     <div class="mb-3">
                         <label for="password" class="form-label scritta_verde_scuro">Password</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="password" name="password">
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password">
                             <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                 <i class="fa-solid fa-eye" id="eyeIcon"></i>
                             </button>
                         </div>
+                        @error('password')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="mb-4">

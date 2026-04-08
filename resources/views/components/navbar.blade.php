@@ -37,12 +37,16 @@
                     <a class="offcanvas-link" href="{{ localized_route('home') }}">{{ __('ui.Homepage') }}</a>
                 </li>
                 <li><a class="offcanvas-link" href="{{ localized_route('stanze') }}">{{ __('ui.Camere') }}</a></li>
-                <li><a class="offcanvas-link" href="{{ localized_route('ristorazione') }}">{{ __('ui.Ristorazione') }}</a></li>
-                <li><a class="offcanvas-link" href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer" target="_blank">{{ __('ui.Matrimoni') }}</a></li>
-                <li><a class="offcanvas-link" href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a>
+                <li><a class="offcanvas-link"
+                        href="{{ localized_route('ristorazione') }}">{{ __('ui.Ristorazione') }}</a></li>
+                <li><a class="offcanvas-link" href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer"
+                        target="_blank">{{ __('ui.Matrimoni') }}</a></li>
+                <li><a class="offcanvas-link"
+                        href="{{ localized_route('menu_domenicale') }}">{{ __('ui.Menu_domenicale') }}</a>
                 </li>
                 <li><a class="offcanvas-link" href="{{ localized_route('blog.index') }}">Blog</a></li>
-                <li><a class="offcanvas-link" href="{{ localized_route('esperienze') }}">{{ __('ui.Esperienze') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('esperienze') }}">{{ __('ui.Esperienze') }}</a>
+                </li>
                 <li><a class="offcanvas-link" href="{{ localized_route('eventi') }}">{{ __('ui.Eventi') }}</a></li>
 
                 <li class="offcanvas-divider"></li>
@@ -56,7 +60,8 @@
 
                 <li class="offcanvas-divider"></li>
 
-                <li><a class="offcanvas-link" href="{{ localized_route('contatti') }}">{{ __('ui.Contatti') }}</a></li>
+                <li><a class="offcanvas-link" href="{{ localized_route('contatti') }}">{{ __('ui.Contatti') }}</a>
+                </li>
 
                 @auth
                     <li class="offcanvas-divider"></li>
@@ -69,8 +74,7 @@
                         <form action="{{ route('logout') }}" method="POST" id="form-logout">
                             @csrf
                         </form>
-                        <a class="offcanvas-link offcanvas-link-logout" href="#"
-                            onclick="event.preventDefault(); document.getElementById('form-logout').submit();">
+                        <a class="offcanvas-link offcanvas-link-logout" href="#" id="logout-link">
                             Logout
                         </a>
                     </li>

@@ -1,7 +1,5 @@
-<x-layout title="{{ __('ui.ristorazione_page_title') }}"
-    metaDescription="{{ __('ui.ristorazione_meta_description') }}"
-    ogTitle="{{ __('ui.ristorazione_og_title') }}"
-    ogDescription="{{ __('ui.ristorazione_og_description') }}"
+<x-layout title="{{ __('ui.ristorazione_page_title') }}" metaDescription="{{ __('ui.ristorazione_meta_description') }}"
+    ogTitle="{{ __('ui.ristorazione_og_title') }}" ogDescription="{{ __('ui.ristorazione_og_description') }}"
     ogImage="{{ asset('media/tagliata_di_carne.webp') }}" canonical="{{ localized_route('ristorazione') }}">
 
     <x-header title="{{ __('ui.Ristorazione') }}" />
@@ -85,8 +83,8 @@
                 <div class="col-12 col-lg-6 d-flex align-items-center">
                     <div class="riz-text-block riz-text-right">
                         <div class="riz-badge-line">
-                            <img src="{{ asset('media/agripizza.webp') }}" alt="Agripizza"
-                                class="riz-agripizza-logo" loading="lazy">
+                            <img src="{{ asset('media/agripizza.webp') }}" alt="Agripizza" class="riz-agripizza-logo"
+                                loading="lazy">
                         </div>
                         {{-- <h2 class="riz-title">
                             {{ __('ui.ristorazione_pizzeria_titolo_1') }}
@@ -117,7 +115,8 @@
                 <a href="https://pro.pns.sm/3sshe7v" class="btn btn-prenota">
                     {{ __('ui.Prenota_il_tuo_tavolo') }}
                 </a>
-                <a href="{{ localized_route('contatti') }}" class="riz-btn-outline py-0 d-flex align-items-center gap-2">
+                <a href="{{ localized_route('contatti') }}"
+                    class="riz-btn-outline py-0 d-flex align-items-center gap-2">
                     {{ __('ui.Contattaci') }}
                 </a>
             </div>

@@ -1,11 +1,6 @@
-<x-layout
-    title="{{ __('ui.wine_tour_page_title') }}"
-    metaDescription="{{ __('ui.wine_tour_meta_description') }}"
-    ogTitle="{{ __('ui.wine_tour_og_title') }}"
-    ogDescription="{{ __('ui.wine_tour_og_description') }}"
-    ogImage="{{ asset('media/vino.webp') }}"
-    canonical="{{ localized_route('winetour') }}"
->
+<x-layout title="{{ __('ui.wine_tour_page_title') }}" metaDescription="{{ __('ui.wine_tour_meta_description') }}"
+    ogTitle="{{ __('ui.wine_tour_og_title') }}" ogDescription="{{ __('ui.wine_tour_og_description') }}"
+    ogImage="{{ asset('media/vino.webp') }}" canonical="{{ localized_route('winetour') }}">
     <x-header title="{{ __('ui.Wine_Tour') }}" />
 
     <main class="wine-page">

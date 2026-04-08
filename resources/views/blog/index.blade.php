@@ -1,11 +1,7 @@
-<x-layout
-    title="Blog"
+<x-layout title="Blog"
     metaDescription="Novita, eventi e storie dal Ciliegio dell'Etna. Leggi gli ultimi articoli del nostro blog."
-    ogTitle="Blog | Il Ciliegio dell'Etna"
-    ogDescription="Articoli, eventi e novita dal Ciliegio dell'Etna."
-    ogImage="{{ asset('images/logo_ciliegio.webp') }}"
-    canonical="{{ localized_route('blog.index') }}"
->
+    ogTitle="Blog | Il Ciliegio dell'Etna" ogDescription="Articoli, eventi e novita dal Ciliegio dell'Etna."
+    ogImage="{{ asset('images/logo_ciliegio.webp') }}" canonical="{{ localized_route('blog.index') }}">
     <x-header title="Blog" />
 
     <div class="container py-5" id="blog-container-main">
@@ -57,7 +53,8 @@
             <h2>{{ __('ui.Ultimi_Articoli') }}</h2>
             <span class="blog-heading-line"></span>
             @if (!empty($search) || !empty($tag) || !empty($year))
-                <span class="blog-results-count">{{ $posts->total() }} {{ $posts->total() === 1 ? 'risultato' : 'risultati' }}</span>
+                <span class="blog-results-count">{{ $posts->total() }}
+                    {{ $posts->total() === 1 ? 'risultato' : 'risultati' }}</span>
                 <a href="{{ localized_route('blog.index') }}" class="blog-reset-link">
                     <i class="fas fa-times me-1"></i>Cancella filtri
                 </a>
@@ -76,14 +73,15 @@
             @forelse($posts as $post)
                 <div class="col-md-6 col-lg-4">
                     <article class="blog-card">
-                        <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}" class="blog-card__img-link">
+                        <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}"
+                            class="blog-card__img-link">
                             <div class="blog-card__img-wrap">
                                 @if ($post->image)
-                                    <img src="{{ route('uploads.serve', $post->image) }}"
-                                        alt="{{ $post->title }}" loading="lazy">
+                                    <img src="{{ route('uploads.serve', $post->image) }}" alt="{{ $post->title }}"
+                                        loading="lazy">
                                 @else
-                                    <img src="{{ asset('media/placeholder.webp') }}"
-                                        alt="Immagine articolo" loading="lazy">
+                                    <img src="{{ asset('media/placeholder.webp') }}" alt="Immagine articolo"
+                                        loading="lazy">
                                 @endif
                                 <div class="blog-card__img-overlay"></div>
                             </div>
@@ -99,17 +97,16 @@
                                     <div class="blog-card__actions">
                                         <a href="{{ route('blog.edit', $post->slug) }}"
                                             id="btn-edit-post-{{ $post->id }}"
-                                            class="blog-card__action blog-card__action--edit"
-                                            title="Modifica">
+                                            class="blog-card__action blog-card__action--edit" title="Modifica">
                                             <i class="fas fa-pen"></i>
                                         </a>
-                                        <form action="{{ route('blog.destroy', $post->slug) }}" method="POST" class="d-inline">
+                                        <form action="{{ route('blog.destroy', $post->slug) }}" method="POST"
+                                            class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit"
-                                                id="btn-delete-post-{{ $post->id }}"
+                                            <button type="submit" id="btn-delete-post-{{ $post->id }}"
                                                 class="blog-card__action blog-card__action--delete"
-                                                onclick="return confirm('Vuoi eliminare questo articolo?')">
+                                                data-confirm="Vuoi eliminare questo articolo?">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
@@ -127,7 +124,8 @@
                             @endif
 
                             <h3 class="blog-card__title">
-                                <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}">{{ $post->title }}</a>
+                                <a
+                                    href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}">{{ $post->title }}</a>
                             </h3>
                             <p class="blog-card__excerpt">
                                 {!! Str::limit(strip_tags($post->content), 120) !!}
@@ -135,7 +133,8 @@
                         </div>
 
                         <div class="blog-card__footer">
-                            <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}" class="btn-peel-cherry">
+                            <a href="{{ localized_route('blog.show', ['blog' => $post->slug]) }}"
+                                class="btn-peel-cherry">
                                 <span class="read_more_button_blog">{{ __('ui.Leggi_di_più') }}</span>
                             </a>
                         </div>
