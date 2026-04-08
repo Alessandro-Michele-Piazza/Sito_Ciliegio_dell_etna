@@ -129,10 +129,9 @@
     </div>
 
     {{-- Iubenda embed script (per apertura modale dei link Privacy/Cookie Policy) --}}
-    {{--
     <script type="text/javascript">
-        (function (w, d) {
-            var loader = function () {
+        (function(w, d) {
+            var loader = function() {
                 var s = d.createElement("script"),
                     tag = d.getElementsByTagName("script")[0];
                 s.src = "https://cdn.iubenda.com/iubenda.js";
@@ -146,5 +145,5 @@
                 w.onload = loader;
             }
         })(window, document);
-    </script> --}}
+    </script>
 </footer>
