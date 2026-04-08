@@ -126,9 +126,7 @@ return [
     'Martedì_chiuso' => 'Fermé le mardi',
     'email_esempio' => 'exemple@email.fr',
     'Inviaci_un_messaggio' => 'Envoyez-nous un message',
-    'Scrivi_qui' => 'Écrivez ici...',
-    'Allega_CV' => 'Joindre CV',
-    'Solo_PDF' => 'PDF uniquement (max 5MB)',
+    'Scrivi_qui' => 'Écrivez ici...', 
     'Inviato_con_successo' => 'Envoyé avec succès',
     'Errore_invio' => "Erreur d'envoi, veuillez réessayer plus tard",
     'whatsapp_text' => "Bonjour ! J'aimerais avoir plus d'informations",
@@ -175,7 +173,6 @@ return [
     'Etnaland_titolo' => 'Etnaland et Themepark',
     'Sottotitolo_Etnaland' => "Le plus grand parc d'attractions du sud de l'Italie",
     'Etnaland_descrizione' => "Offrez-vous une journée de pure adrénaline et de divertissement. Situé à courte distance, Etnaland combine un incroyable parc à thèmes avec des attractions aquatiques spectaculaires et un parc de la préhistoire. La destination idéale pour petits et grands au pied du volcan.",
-    'Parco_Divertimenti' => "Parc d'attractions",
 
     'Taormina_titolo' => 'Taormina : Que Voir dans la Perle de l\'Ionienne',
     'Sottotitolo_Taormina' => 'Histoire, élégance et panoramas à couper le souffle entre mer et ciel',
@@ -188,7 +185,6 @@ return [
     'Sottotitolo_Alcantara' => 'Adrénaline et nature dans le canyon de basalte',
     'Alcantara_descrizione' => "Une aventure époustouflante au cœur du Parc Botanique et Géologique. Glissez dans des eaux cristallines, plongez parmi les roches laviques millénaires et laissez-vous emporter par le courant pour une expérience de body rafting inoubliable, accompagné de guides experts.",
     'Body_Rafting' => 'Body Rafting',
-    'Difficolta' => 'Difficulté',
     'Livello_Medio' => 'Intermédiaire / Sportif',
 
     'Delfini_titolo' => 'Dauphins à Giardini Naxos',
