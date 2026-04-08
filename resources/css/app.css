@@ -437,6 +437,7 @@ body::-webkit-scrollbar-thumb {
     line-height: 1.8;
     color: #444;
     font-family: 'Montserrat', sans-serif;
+    margin-top: 4vh;
 }
 
 /* --- SCACCHIERA (RISTORANTE & CAMERE) --- */
