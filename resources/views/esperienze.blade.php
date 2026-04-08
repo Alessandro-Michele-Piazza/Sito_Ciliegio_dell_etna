@@ -25,7 +25,7 @@
                         <span class="exp-section-number">01</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200" data-aos-once="true">
                             {{ __('ui.Etna_tour_escursioni') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Escursioni_etna') }}</span>
@@ -80,7 +80,7 @@
                         <span class="exp-section-number">02</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200" data-aos-once="true">
                             {{ __('ui.Etnaland_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Etnaland') }}</span>
@@ -136,7 +136,7 @@
                         <span class="exp-section-number">03</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Parco_Avventura_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Parco_Avventura') }}</span>
@@ -192,7 +192,7 @@
                         <span class="exp-section-number">04</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Alcantara_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Alcantara') }}</span>
@@ -248,7 +248,7 @@
                         <span class="exp-section-number">05</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Taormina_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Taormina') }}</span>
@@ -304,7 +304,7 @@
                         <span class="exp-section-number">06</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Etna_quad_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotilo_Quad') }}</span>
@@ -360,7 +360,7 @@
                         <span class="exp-section-number">07</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Etna_bici_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Escursioni_biclicletta') }}</span>
@@ -416,7 +416,7 @@
                         <span class="exp-section-number">08</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Etna_asini_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_asini') }}</span>
@@ -472,7 +472,7 @@
                         <span class="exp-section-number">09</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Delfini_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_Delfini') }}</span>
@@ -535,7 +535,7 @@
                         <span class="exp-section-number">10</span>
                         <h2 class="exp-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                             data-aos-once="true">{{ __('ui.Etna_sci_titolo') }}</h2>
-                        <hr class="divider-premium" data-aos="fade-right" data-aos-delay="300" data-aos-once="true">
+                        <hr class="divider-premium">
                         <span class="exp-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Sottotitolo_sci') }}</span>
