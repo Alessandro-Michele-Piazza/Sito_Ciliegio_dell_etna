@@ -451,9 +451,10 @@ body::-webkit-scrollbar-thumb {
     font-family: "Montserrat", sans-serif;
 }
 
-#mission_homepage {
-    margin-top: 30px;
+.mission-copy-offset {
+    margin-top: 2rem;
 }
+
 
 /* --- SCACCHIERA (RISTORANTE & CAMERE) --- */
 .div-scacchiera {
@@ -1152,6 +1153,10 @@ body::-webkit-scrollbar-thumb {
         padding-bottom: 50px;
     }
 
+    .mission-copy-offset {
+        margin-top: 0;
+    }
+
     .whatsapp-text {
         display: none;
     }
@@ -1205,6 +1210,10 @@ body::-webkit-scrollbar-thumb {
 @media (min-width: 768px) and (max-width: 991px) {
     .titolo-mission {
         font-size: 2.2rem;
+    }
+
+    .mission-copy-offset {
+        margin-top: 0;
     }
 }
 

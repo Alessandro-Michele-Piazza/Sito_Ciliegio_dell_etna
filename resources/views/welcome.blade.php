@@ -88,8 +88,8 @@
             </div>
 
             <div class="col-lg-7 col-md-12 text-center text-lg-start ">
-                <div class="content-wrapper">
-                    <p class="descrizione-mission" id="mission_homepage">
+                <div class="content-wrapper mission-copy-offset">
+                    <p class="descrizione-mission">
                         {{ __('ui.il_nostro') }}<strong
                             class="scritta_verde_medio">{{ __('ui.agriturismo_a_Giarre') }}</strong>
                         {{ __('ui.storia_di_passione') }}<strong class="scritta_verde_medio">
