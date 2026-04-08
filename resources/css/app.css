@@ -451,8 +451,8 @@ body::-webkit-scrollbar-thumb {
     font-family: "Montserrat", sans-serif;
 }
 
-.mission-copy-offset {
-    margin-top: 2rem;
+.mission-copy-col {
+    padding-top: 0;
 }
 
 
@@ -1153,8 +1153,8 @@ body::-webkit-scrollbar-thumb {
         padding-bottom: 50px;
     }
 
-    .mission-copy-offset {
-        margin-top: 0;
+    .mission-copy-col {
+        padding-top: 0;
     }
 
     .whatsapp-text {
@@ -1212,8 +1212,14 @@ body::-webkit-scrollbar-thumb {
         font-size: 2.2rem;
     }
 
-    .mission-copy-offset {
-        margin-top: 0;
+    .mission-copy-col {
+        padding-top: 2.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .mission-copy-col {
+        padding-top: 2.75rem;
     }
 }
 
