@@ -85,25 +85,53 @@
             </div>
 
             <div class="col-auto ms-auto">
-                <div class="footer-lang-switcher d-flex align-items-center gap-2">
-                    @php
-                        $baseName = current_route_base_name();
-                        $routeParams = request()->route() ? request()->route()->parameters() : [];
-                        unset($routeParams['locale']);
-                    @endphp
-                    @foreach (['it', 'en', 'es', 'fr', 'de'] as $loc)
+                @php
+                    $baseName = current_route_base_name();
+                    $routeParams = request()->route() ? request()->route()->parameters() : [];
+                    unset($routeParams['locale']);
+                    $currentLocale = App::getLocale();
+                    $locales = ['it', 'en', 'es', 'fr', 'de'];
+                    $countryMap = ['it' => 'it', 'en' => 'gb', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'];
+                @endphp
+
+                {{-- Desktop: tutte le bandiere in riga --}}
+                <div class="footer-lang-switcher d-none d-md-flex align-items-center gap-2">
+                    @foreach ($locales as $loc)
                         @php
-                            $countryCode = ['it' => 'it', 'en' => 'gb', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'][$loc];
+                            $countryCode = $countryMap[$loc];
                             $localizedUrl = $baseName ? localized_route_for($loc, $baseName, $routeParams) : url($loc);
                         @endphp
                         <a href="{{ $localizedUrl }}"
-                            class="footer-flag{{ App::getLocale() === $loc ? ' footer-flag--active' : '' }}"
+                            class="footer-flag{{ $currentLocale === $loc ? ' footer-flag--active' : '' }}"
                             title="{{ strtoupper($loc) }}">
                             <img src="https://flagcdn.com/w40/{{ $countryCode }}.png" alt="{{ strtoupper($loc) }}"
                                 width="24" loading="lazy">
                         </a>
                     @endforeach
                 </div>
+
+                {{-- Mobile: dropdown con solo la lingua attiva visibile --}}
+                <details class="footer-lang-dropdown d-md-none">
+                    <summary class="footer-lang-trigger footer-flag footer-flag--active">
+                        <img src="https://flagcdn.com/w40/{{ $countryMap[$currentLocale] }}.png"
+                            alt="{{ strtoupper($currentLocale) }}" width="24" loading="lazy">
+                        <span class="footer-lang-caret">&#9650;</span>
+                    </summary>
+                    <div class="footer-lang-dropdown-menu">
+                        @foreach ($locales as $loc)
+                            @php
+                                $countryCode = $countryMap[$loc];
+                                $localizedUrl = $baseName ? localized_route_for($loc, $baseName, $routeParams) : url($loc);
+                            @endphp
+                            <a href="{{ $localizedUrl }}"
+                                class="footer-flag{{ $currentLocale === $loc ? ' footer-flag--active' : '' }}"
+                                title="{{ strtoupper($loc) }}">
+                                <img src="https://flagcdn.com/w40/{{ $countryCode }}.png"
+                                    alt="{{ strtoupper($loc) }}" width="24" loading="lazy">
+                            </a>
+                        @endforeach
+                    </div>
+                </details>
             </div>
         </div>
     </div>

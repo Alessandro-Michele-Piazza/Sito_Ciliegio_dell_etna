@@ -455,7 +455,6 @@ body::-webkit-scrollbar-thumb {
     padding-top: 0;
 }
 
-
 /* --- SCACCHIERA (RISTORANTE & CAMERE) --- */
 .div-scacchiera {
     width: 100%;
@@ -990,6 +989,47 @@ body::-webkit-scrollbar-thumb {
     height: auto;
 }
 
+/* Mobile lang dropdown */
+.footer-lang-dropdown {
+    position: relative;
+}
+
+.footer-lang-trigger {
+    list-style: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.footer-lang-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.footer-lang-caret {
+    font-size: 8px;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.footer-lang-dropdown[open] .footer-lang-caret {
+    transform: rotate(180deg);
+}
+
+.footer-lang-dropdown-menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background-color: var(--verde_scurissimo);
+    border: 1px solid rgba(179, 239, 178, 0.25);
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 200;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
 #privacy_scritta:hover {
     color: var(--verde_acceso);
 }
@@ -1176,6 +1216,8 @@ body::-webkit-scrollbar-thumb {
         font-size: 0.7rem;
         line-height: 1.6;
     }
+
+    
 }
 
 @media (min-width: 768px) {
@@ -1198,6 +1240,8 @@ body::-webkit-scrollbar-thumb {
     .review-card {
         height: 30vh;
     }
+
+
 }
 
 /* Desktop */
