@@ -87,6 +87,8 @@ return [
     'TV' => 'TV',
     'Bagno_privato' => 'Salle de Bain Privée',
     'Bollitore_in_stanza' => 'Bouilloire dans la chambre',
+        'Culla_extra'=>'   Lit bébé disponible (avec supplément)',
+
     'Camere_Triple_Superior' => 'Chambres Triples Supérieures',
     'Ampiezza_e_Comfort' => 'Espace et confort pour vos moments partagés.',
     'Camere_Triple_Descrizione' => "Nos chambres triples sont idéales pour les familles et les petits groupes qui ne veulent pas renoncer au style. Chaque chambre est équipée d'un lit double et d'un lit simple, offrant le juste équilibre entre intimité et convivialité. Les espaces bien distribués et l'utilisation de matériaux naturels créent une ambiance accueillante, parfaite pour se régénérer après une excursion sur les sentiers de l'Etna. Un choix parfait pour ceux qui cherchent où dormir près de l'Etna dans la province de Catane.",

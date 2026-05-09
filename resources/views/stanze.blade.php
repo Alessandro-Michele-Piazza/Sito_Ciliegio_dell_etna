@@ -106,7 +106,8 @@
                         <span class="stanze-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350" data-aos-once="true">{{ __('ui.Un_nido') }}</span>
                         <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
-                            {{ __('ui.Camere_matrimoniali_Descrizione') }}</p>
+                            {{ __('ui.Camere_matrimoniali_Descrizione') }}
+                        </p>
                         <div class="amenity-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
@@ -127,6 +128,11 @@
                             <div class="amenity-item">
                                 <i class="fas fa-mug-hot scritta_verde_medio"></i>
                                 <span>{{ __('ui.Bollitore_in_stanza') }}</span>
+                            </div>
+
+                            <div class="amenity-item">
+                                <i class="fas fa-baby-carriage scritta_verde_medio"></i>
+                                <span>{{ __('ui.Culla_extra') }}</span>
                             </div>
                         </div>
                     </div>
@@ -162,7 +168,8 @@
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Ampiezza_e_Comfort') }}</span>
                         <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
-                            {{ __('ui.Camere_Triple_Descrizione') }}</p>
+                            {{ __('ui.Camere_Triple_Descrizione') }}
+                        </p>
                         <div class="amenity-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
@@ -220,8 +227,8 @@
                         <span class="stanze-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Spazio_e_armonia') }}</span>
-                        <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400"
-                            data-aos-once="true">{{ __('ui.Camere_Quadruple_Descrizione') }}</p>
+                        <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                            {{ __('ui.Camere_Quadruple_Descrizione') }}</p>
                         <div class="amenity-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>

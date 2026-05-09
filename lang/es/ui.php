@@ -97,6 +97,8 @@ return [
     'TV' => 'TV',
     'Bagno_privato' => 'Baño Privado',
     'Bollitore_in_stanza' => 'Hervidor en la habitación',
+        'Culla_extra'=>'Cuna disponible (con suplemento)',
+
     'Camere_Triple_Superior' => 'Habitaciones Triple Superior',
     'Ampiezza_e_Comfort' => 'Amplitud y confort para sus momentos compartidos.',
     'Camere_Triple_Descrizione' => "Nuestras habitaciones triples son ideales para familias y pequeños grupos que no quieren renunciar al estilo. Cada habitación está equipada con una cama matrimonial y una cama individual, ofreciendo el equilibrio justo entre privacidad y convivialidad. Los espacios bien distribuidos y el uso de materiales naturales crean un ambiente acogedor, perfecto para regenerarse después de una excursión por los senderos del Etna. Una elección perfecta para quienes buscan dónde alojarse cerca del Etna en la provincia de Catania.",
