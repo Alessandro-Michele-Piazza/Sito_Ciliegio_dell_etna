@@ -195,6 +195,10 @@
                                 <i class="fas fa-shower scritta_verde_medio"></i>
                                 <span>{{ __('ui.Bagno_privato') }}</span>
                             </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-baby-carriage scritta_verde_medio"></i>
+                                <span>{{ __('ui.Culla_extra') }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -228,7 +232,8 @@
                             data-aos="fade-up" data-aos-delay="350"
                             data-aos-once="true">{{ __('ui.Spazio_e_armonia') }}</span>
                         <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
-                            {{ __('ui.Camere_Quadruple_Descrizione') }}</p>
+                            {{ __('ui.Camere_Quadruple_Descrizione') }}
+                        </p>
                         <div class="amenity-row" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
@@ -253,6 +258,10 @@
                             <div class="amenity-item">
                                 <i class="fas fa-shower scritta_verde_medio"></i>
                                 <span>{{ __('ui.Bagno_privato') }}</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-baby-carriage scritta_verde_medio"></i>
+                                <span>{{ __('ui.Culla_extra') }}</span>
                             </div>
                         </div>
                     </div>
