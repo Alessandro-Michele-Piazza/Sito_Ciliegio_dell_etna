@@ -95,7 +95,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $matrimonialiMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom"
+                        <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom-stanze"
                             alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy"
                             decoding="async" width="1920" height="1278">
                     </picture>
@@ -166,7 +166,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom"
+                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom-stanze"
                             alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre" loading="lazy"
                             decoding="async" width="4096" height="2732">
                     </picture>
@@ -232,7 +232,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom"
+                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom-stanze"
                             alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy"
                             decoding="async" width="4096" height="2732">
                     </picture>
