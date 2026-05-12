@@ -66,13 +66,13 @@
                     <div class="swiper-slide">
 
                         <img src="{{ $heroBaldacchinoImage }}" class="img_carosello_stanza"
-                            alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna"
-                            loading="eager" fetchpriority="high" decoding="async" width="2560" height="1703">
+                            alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna" loading="eager"
+                            fetchpriority="high" decoding="async" width="2560" height="1703">
                     </div>
                     <div class="swiper-slide">
                         <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza"
-                            alt="Terrazza panoramica con vista Etna e costa ionica" loading="lazy"
-                            decoding="async" width="2560" height="1707">
+                            alt="Terrazza panoramica con vista Etna e costa ionica" loading="lazy" decoding="async"
+                            width="2560" height="1707">
                     </div>
                     <div class="swiper-slide">
                         <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza"
@@ -139,6 +139,16 @@
                                 <i class="fas fa-baby-carriage scritta_verde_medio"></i>
                                 <span>{{ __('ui.Culla_extra') }}</span>
                             </div>
+
+                            <div class="amenity-item">
+                                <i class="fas fa-dog scritta_verde_medio"></i>
+                                <span>{{ __('ui.Kit_dog') }}</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-bed scritta_verde_medio"></i>
+                                <span>{{ __('ui.Letto_extra') }}</span>
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -157,8 +167,8 @@
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom"
-                            alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre"
-                            loading="lazy" decoding="async" width="4096" height="2732">
+                            alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre" loading="lazy"
+                            decoding="async" width="4096" height="2732">
                     </picture>
                 </div>
 

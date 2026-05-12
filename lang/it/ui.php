@@ -88,7 +88,10 @@ return [
     'TV' => 'TV',
     'Bagno_privato' => 'Bagno Privato',
     'Bollitore_in_stanza' => 'Bollitore in stanza',
-    'Culla_extra'=>'Culla disponibile (con supplemento)',
+    'Culla_extra' => 'Culla disponibile (con supplemento)',
+    'Kit_dog' => 'Kit dog (con supplemento)',
+    'Letto_extra' => 'Letto extra (con supplemento)',
+
     'Camere_Triple_Superior' => 'Camere Triple Superior',
     'Ampiezza_e_Comfort' => 'Ampiezza e comfort per i vostri momenti condivisi.',
     'Camere_Triple_Descrizione' => "Le nostre camere triple sono ideali per famiglie e piccoli gruppi che non vogliono rinunciare allo stile. Ogni camera è dotata di un letto matrimoniale e un letto singolo, offrendo il giusto equilibrio tra privacy e convivialità. Gli spazi ben distribuiti e l'uso di materiali naturali creano un ambiente accogliente, perfetto per rigenerarsi dopo un'escursione sui sentieri dell'Etna. Una scelta perfetta per chi cerca dove dormire vicino all'Etna in provincia di Catania.",

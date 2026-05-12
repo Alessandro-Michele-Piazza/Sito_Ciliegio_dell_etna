@@ -87,7 +87,10 @@ return [
     'TV' => 'TV',
     'Bagno_privato' => 'Salle de Bain Privée',
     'Bollitore_in_stanza' => 'Bouilloire dans la chambre',
-        'Culla_extra'=>'   Lit bébé disponible (avec supplément)',
+    'Culla_extra' => '   Lit bébé disponible (avec supplément)',
+    'Kit_dog' => 'Kit dog (avec supplément)',
+    'Letto_extra' => 'Lit supplémentaire (avec supplément)',
+
 
     'Camere_Triple_Superior' => 'Chambres Triples Supérieures',
     'Ampiezza_e_Comfort' => 'Espace et confort pour vos moments partagés.',
@@ -130,7 +133,7 @@ return [
     'Martedì_chiuso' => 'Fermé le mardi',
     'email_esempio' => 'exemple@email.fr',
     'Inviaci_un_messaggio' => 'Envoyez-nous un message',
-    'Scrivi_qui' => 'Écrivez ici...', 
+    'Scrivi_qui' => 'Écrivez ici...',
     'Inviato_con_successo' => 'Envoyé avec succès',
     'Errore_invio' => "Erreur d'envoi, veuillez réessayer plus tard",
     'whatsapp_text' => "Bonjour ! J'aimerais avoir plus d'informations",

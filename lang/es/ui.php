@@ -97,7 +97,9 @@ return [
     'TV' => 'TV',
     'Bagno_privato' => 'Baño Privado',
     'Bollitore_in_stanza' => 'Hervidor en la habitación',
-        'Culla_extra'=>'Cuna disponible (con suplemento)',
+    'Culla_extra' => 'Cuna disponible (con suplemento)',
+    'Kit_dog' => 'Kit dog (con suplemento)',
+    'Letto_extra' => 'Cama extra (con suplemento)',
 
     'Camere_Triple_Superior' => 'Habitaciones Triple Superior',
     'Ampiezza_e_Comfort' => 'Amplitud y confort para sus momentos compartidos.',
