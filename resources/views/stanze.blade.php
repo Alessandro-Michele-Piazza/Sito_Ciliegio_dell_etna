@@ -95,7 +95,8 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $matrimonialiMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom img-scacchiera-custom-stanze"
+                        <img src="{{ $matrimonialiDesktopImage }}"
+                            class="img-scacchiera-custom img-scacchiera-custom-stanze"
                             alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy"
                             decoding="async" width="1920" height="1278">
                     </picture>
@@ -103,19 +104,28 @@
 
                 <!-- COLONNA TESTO -->
                 <div class="col-12 col-md-5 d-flex flex-column col-text-stanze px-4 py-4 py-md-5">
-                    <div class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
+                    <div
+                        class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
                         <div>
                             <span class="stanze-section-number">01</span>
                             <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
                                 data-aos-once="true">{{ __('ui.Camere_matrimoniali') }}</h2>
                             <hr class="divider-premium-stanze">
+                            
+
+                        </div>
+
+                        <div>
                             <span class="stanze-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
-                                data-aos="fade-up" data-aos-delay="350" data-aos-once="true">{{ __('ui.Un_nido') }}</span>
-                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                                data-aos="fade-up" data-aos-delay="350"
+                                data-aos-once="true">{{ __('ui.Un_nido') }}</span>
+                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400"
+                                data-aos-once="true">
                                 {{ __('ui.Camere_matrimoniali_Descrizione') }}
                             </p>
                         </div>
-                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
+                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500"
+                            data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
                                 <span>{{ __('ui.Aria_Condizionata') }}</span>
@@ -175,9 +185,9 @@
                 </div>
 
                 <!-- COLONNA TESTO -->
-                <div
-                    class="col-12 col-md-5 d-flex flex-column col-text-stanze px-4 py-4 py-md-5 order-2 order-md-1">
-                    <div class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
+                <div class="col-12 col-md-5 d-flex flex-column col-text-stanze px-4 py-4 py-md-5 order-2 order-md-1">
+                    <div
+                        class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
                         <div>
                             <span class="stanze-section-number">02</span>
                             <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
@@ -186,11 +196,13 @@
                             <span class="stanze-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                                 data-aos="fade-up" data-aos-delay="350"
                                 data-aos-once="true">{{ __('ui.Ampiezza_e_Comfort') }}</span>
-                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400"
+                                data-aos-once="true">
                                 {{ __('ui.Camere_Triple_Descrizione') }}
                             </p>
                         </div>
-                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
+                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500"
+                            data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
                                 <span>{{ __('ui.Aria_Condizionata') }}</span>
@@ -245,7 +257,8 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom img-scacchiera-custom-stanze"
+                        <img src="{{ $quadruplaDesktopImage }}"
+                            class="img-scacchiera-custom img-scacchiera-custom-stanze"
                             alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy"
                             decoding="async" width="4096" height="2732">
                     </picture>
@@ -253,7 +266,8 @@
 
                 <!-- COLONNA TESTO -->
                 <div class="col-12 col-md-5 d-flex flex-column col-text-stanze px-4 py-4 py-md-5">
-                    <div class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
+                    <div
+                        class="position-relative w-100 h-100 d-flex flex-column justify-content-start justify-content-md-between">
                         <div>
                             <span class="stanze-section-number">03</span>
                             <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
@@ -262,11 +276,13 @@
                             <span class="stanze-subtitle sub-label scritta_verde_medio d-block mb-2 fst-italic"
                                 data-aos="fade-up" data-aos-delay="350"
                                 data-aos-once="true">{{ __('ui.Spazio_e_armonia') }}</span>
-                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400" data-aos-once="true">
+                            <p class="stanze-description mb-4" data-aos="fade-up" data-aos-delay="400"
+                                data-aos-once="true">
                                 {{ __('ui.Camere_Quadruple_Descrizione') }}
                             </p>
                         </div>
-                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500" data-aos-once="true">
+                        <div class="amenity-row mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="500"
+                            data-aos-once="true">
                             <div class="amenity-item">
                                 <i class="fas fa-snowflake scritta_verde_medio"></i>
                                 <span>{{ __('ui.Aria_Condizionata') }}</span>
