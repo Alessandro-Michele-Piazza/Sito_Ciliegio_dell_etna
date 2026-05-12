@@ -193,6 +193,33 @@ const initPasswordToggles = () => {
     attachToggle("#toggleConfirmPassword", "#password_confirmation", "#eyeIconConfirm");
 };
 
+const initSmartImageLoading = () => {
+    const images = document.querySelectorAll("img");
+
+    images.forEach((image) => {
+        if (!image.hasAttribute("decoding")) {
+            image.setAttribute("decoding", "async");
+        }
+
+        if (image.hasAttribute("loading")) {
+            return;
+        }
+
+        if (image.closest("noscript")) {
+            return;
+        }
+
+        const isPriorityImage =
+            image.getAttribute("fetchpriority") === "high" ||
+            Boolean(image.closest(".navbar")) ||
+            Boolean(image.closest(".header")) ||
+            Boolean(image.closest(".header-modern")) ||
+            Boolean(image.closest(".h-video"));
+
+        image.setAttribute("loading", isPriorityImage ? "eager" : "lazy");
+    });
+};
+
 const initDeleteConfirm = () => {
     document.querySelectorAll("[data-confirm]").forEach((button) => {
         button.addEventListener("click", (event) => {
@@ -392,43 +419,6 @@ const loadSwiperIfNeeded = async () => {
     initEventiSwipers(Swiper);
 };
 
-const loadEditorIfNeeded = async () => {
-    const editorInput = document.querySelector("#content");
-    const editorElement = document.querySelector("#content-editor");
-
-    if (!editorInput || !editorElement) {
-        return;
-    }
-
-    const [{ default: ClassicEditor }] = await Promise.all([
-        import("@ckeditor/ckeditor5-build-classic"),
-    ]);
-
-    ClassicEditor.create(editorElement, {
-        toolbar: [
-            "heading",
-            "|",
-            "bold",
-            "italic",
-            "link",
-            "bulletedList",
-            "numberedList",
-            "blockQuote",
-            "undo",
-            "redo",
-        ],
-    })
-        .then((editor) => {
-            editor.setData(editorInput.value || "");
-            editor.model.document.on("change:data", () => {
-                editorInput.value = editor.getData();
-            });
-        })
-        .catch((error) => {
-            console.error("CKEditor initialization failed", error);
-        });
-};
-
 const initDeferredRecaptcha = () => {
     const shouldLoadRecaptcha =
         document.body?.dataset.loadRecaptcha === "1" || Boolean(document.querySelector(".g-recaptcha"));
@@ -523,32 +513,14 @@ const initDeferredVisualLibraries = () => {
     }
 };
 
-const initDeferredEditor = () => {
-    const editorElement = document.querySelector("#content-editor");
-    if (!editorElement) {
-        return;
-    }
-
-    const runEditorLoad = createRunOnce(() => {
-        void loadEditorIfNeeded();
-    });
-
-    editorElement.addEventListener("focusin", runEditorLoad, { once: true });
-    editorElement.addEventListener("pointerdown", runEditorLoad, {
-        once: true,
-        passive: true,
-    });
-    scheduleIdleTask(runEditorLoad, 3200);
-};
-
 onReady(() => {
+    initSmartImageLoading();
     initNavbarScroll();
     initOffcanvasBodyLock();
     initPasswordToggles();
     initDeferredRecaptcha();
     initDeferredGoogleMaps();
     initDeferredVisualLibraries();
-    initDeferredEditor();
 
     scheduleIdleTask(() => {
         initDeleteConfirm();

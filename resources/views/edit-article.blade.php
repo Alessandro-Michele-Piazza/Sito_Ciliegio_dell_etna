@@ -79,4 +79,5 @@
             </div>
         </div>
     </div>
+    @vite(['resources/js/admin-editor.js'])
 </x-layout>
