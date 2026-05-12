@@ -95,7 +95,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $matrimonialiMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom-stanze"
+                        <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom img-scacchiera-custom-stanze"
                             alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy"
                             decoding="async" width="1920" height="1278">
                     </picture>
@@ -166,7 +166,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom-stanze"
+                        <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom img-scacchiera-custom-stanze"
                             alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre" loading="lazy"
                             decoding="async" width="4096" height="2732">
                     </picture>
@@ -215,6 +215,15 @@
                                 <i class="fas fa-baby-carriage scritta_verde_medio"></i>
                                 <span>{{ __('ui.Culla_extra') }}</span>
                             </div>
+
+                            <div class="amenity-item">
+                                <i class="fas fa-dog scritta_verde_medio"></i>
+                                <span>{{ __('ui.Kit_dog') }}</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-bed scritta_verde_medio"></i>
+                                <span>{{ __('ui.Letto_extra') }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -232,7 +241,7 @@
                     <picture>
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
-                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom-stanze"
+                        <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom img-scacchiera-custom-stanze"
                             alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy"
                             decoding="async" width="4096" height="2732">
                     </picture>
@@ -279,6 +288,14 @@
                             <div class="amenity-item">
                                 <i class="fas fa-baby-carriage scritta_verde_medio"></i>
                                 <span>{{ __('ui.Culla_extra') }}</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-dog scritta_verde_medio"></i>
+                                <span>{{ __('ui.Kit_dog') }}</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-bed scritta_verde_medio"></i>
+                                <span>{{ __('ui.Letto_extra') }}</span>
                             </div>
                         </div>
                     </div>

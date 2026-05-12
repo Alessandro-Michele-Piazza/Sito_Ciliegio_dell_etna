@@ -237,32 +237,30 @@
     z-index: 2;
 }
 
-/* --- Row dinamica che si estende al contenuto più lungo --- */
-.stanze-page .row {
-    display: flex;
-    align-items: stretch;
-}
-
 @media (min-width: 768px) {
-    /* Desktop: assicura che la colonna immagine occupi il 100% dell'altezza della riga */
-    .stanze-page .col-img-stanze {
-        min-height: 100%;
-    }
+  /* Solo per stanze: rimuove i limiti globali di altezza della scacchiera */
+  .stanze-page .h-scacchiera {
+    min-height: 0;
+    max-height: none;
+    height: auto;
+  }
+
+  .stanze-page .div-scacchiera > .row {
+    align-items: stretch;
+  }
 }
 
 /* --- Colonna Immagine — overlay sfumato + zoom --- */
 .stanze-page .col-img-stanze {
     position: relative;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+  display: flex;
 }
 
 .stanze-page .col-img-stanze picture {
-    display: flex;
-    flex-direction: column;
+  display: block;
+  flex: 1 1 auto;
     width: 100%;
-    height: 100%;
 }
 
 .stanze-page .col-img-stanze::after {
@@ -281,10 +279,12 @@
     opacity: 0.6;
 }
 
+.stanze-page .col-img-stanze .img-scacchiera-custom,
 .stanze-page .col-img-stanze .img-scacchiera-custom-stanze {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  object-position: center;
     display: block;
     transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
         filter 0.6s ease;
@@ -292,6 +292,7 @@
     margin: 0;
 }
 
+.stanze-page .div-scacchiera:hover .col-img-stanze .img-scacchiera-custom,
 .stanze-page .div-scacchiera:hover .col-img-stanze .img-scacchiera-custom-stanze {
     transform: scale(1.04);
 }
@@ -447,6 +448,7 @@
         display: block;
     }
 
+    .stanze-page .col-img-stanze .img-scacchiera-custom,
     .stanze-page .col-img-stanze .img-scacchiera-custom-stanze {
         width: 100%;
         height: auto;
