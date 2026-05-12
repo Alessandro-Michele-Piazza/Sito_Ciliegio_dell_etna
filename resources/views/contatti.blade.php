@@ -228,8 +228,10 @@
     <section class="container-fluid px-0 pt-5">
         <div class="map-container">
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d25246.295514246463!2d15.144402091706615!3d37.724678657837224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x131407010c31b87b%3A0x7d52551d759a5837!2sCasello%20di%20Giarre%2C%20Giarre%2C%20CT!3m2!1d37.7044486!2d15.1685954!4m5!1s0x131407af435429f9%3A0x8a2bde68902eded0!2sIl%20Ciliegio%20dell&#39;Etna%20Agriturismo%2C%20Via%20Filippo%20Meda%2C%2088%2C%2095014%20Giarre%20CT!3m2!1d37.745135399999995!2d15.1634449!5e0!3m2!1sit!2sit!4v1768904173571!5m2!1sit!2sit"
-                class="map-iframe"></iframe>
+                src="about:blank"
+                data-map-src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d25246.295514246463!2d15.144402091706615!3d37.724678657837224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x131407010c31b87b%3A0x7d52551d759a5837!2sCasello%20di%20Giarre%2C%20Giarre%2C%20CT!3m2!1d37.7044486!2d15.1685954!4m5!1s0x131407af435429f9%3A0x8a2bde68902eded0!2sIl%20Ciliegio%20dell&#39;Etna%20Agriturismo%2C%20Via%20Filippo%20Meda%2C%2088%2C%2095014%20Giarre%20CT!3m2!1d37.745135399999995!2d15.1634449!5e0!3m2!1sit!2sit!4v1768904173571!5m2!1sit!2sit"
+                class="map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                title="Mappa Google - Il Ciliegio dell'Etna" aria-label="Mappa Google - Il Ciliegio dell'Etna"></iframe>
         </div>
     </section>
 

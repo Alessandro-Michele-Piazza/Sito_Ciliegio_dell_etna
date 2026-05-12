@@ -1,5 +1,11 @@
 import "./bootstrap";
-import "bootstrap";
+import Alert from "bootstrap/js/dist/alert";
+import Carousel from "bootstrap/js/dist/carousel";
+import Offcanvas from "bootstrap/js/dist/offcanvas";
+
+void Alert;
+void Carousel;
+void Offcanvas;
 
 const onReady = (callback) => {
     if (document.readyState === "loading") {
@@ -8,6 +14,93 @@ const onReady = (callback) => {
     }
 
     callback();
+};
+
+const scheduleIdleTask = (callback, timeout = 1200) => {
+    if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(() => callback(), { timeout });
+        return;
+    }
+
+    window.setTimeout(callback, Math.min(timeout, 1000));
+};
+
+const onFirstInteraction = (callback) => {
+    let called = false;
+    const run = () => {
+        if (called) {
+            return;
+        }
+
+        called = true;
+        callback();
+    };
+
+    window.addEventListener("pointerdown", run, { once: true, passive: true });
+    window.addEventListener("touchstart", run, { once: true, passive: true });
+    window.addEventListener("scroll", run, { once: true, passive: true });
+    window.addEventListener("keydown", run, { once: true });
+};
+
+const observeWhenNearViewport = (element, callback, rootMargin = "250px") => {
+    if (!element) {
+        return;
+    }
+
+    if (typeof window.IntersectionObserver !== "function") {
+        callback();
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) {
+                return;
+            }
+
+            observer.disconnect();
+            callback();
+        },
+        { rootMargin },
+    );
+
+    observer.observe(element);
+};
+
+const loadExternalScriptOnce = (id, src) => {
+    const existing = document.getElementById(id);
+    if (existing) {
+        return Promise.resolve();
+    }
+
+    const existingBySource = document.querySelector(`script[src*="${src}"]`);
+    if (existingBySource) {
+        return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.id = id;
+        script.src = src;
+        script.async = true;
+        script.defer = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error(`Unable to load script: ${src}`));
+        document.head.appendChild(script);
+    });
+};
+
+const createRunOnce = (callback) => {
+    let hasRun = false;
+
+    return () => {
+        if (hasRun) {
+            return;
+        }
+
+        hasRun = true;
+        callback();
+    };
 };
 
 const initNavbarScroll = () => {
@@ -337,17 +430,130 @@ const loadEditorIfNeeded = async () => {
         });
 };
 
+const initDeferredRecaptcha = () => {
+    const shouldLoadRecaptcha =
+        document.body?.dataset.loadRecaptcha === "1" || Boolean(document.querySelector(".g-recaptcha"));
+
+    if (!shouldLoadRecaptcha) {
+        return;
+    }
+
+    const recaptchaElement = document.querySelector(".g-recaptcha");
+    if (!recaptchaElement) {
+        return;
+    }
+
+    const locale = document.body?.dataset.recaptchaLocale || document.documentElement.lang || "it";
+    const recaptchaSource = `https://www.google.com/recaptcha/api.js?hl=${encodeURIComponent(locale)}`;
+    const startRecaptchaLoad = createRunOnce(() => {
+        void loadExternalScriptOnce("recaptcha-api-script", recaptchaSource).catch((error) => {
+            console.warn(error);
+        });
+    });
+
+    const recaptchaForm = recaptchaElement.closest("form");
+    if (recaptchaForm) {
+        recaptchaForm.addEventListener("focusin", startRecaptchaLoad, { once: true });
+        recaptchaForm.addEventListener("pointerdown", startRecaptchaLoad, {
+            once: true,
+            passive: true,
+        });
+        recaptchaForm.addEventListener("submit", startRecaptchaLoad, { once: true });
+    }
+
+    observeWhenNearViewport(recaptchaElement, startRecaptchaLoad, "280px");
+    onFirstInteraction(startRecaptchaLoad);
+};
+
+const initDeferredGoogleMaps = () => {
+    const mapIframes = document.querySelectorAll("iframe[data-map-src]");
+    if (!mapIframes.length) {
+        return;
+    }
+
+    mapIframes.forEach((iframe) => {
+        const loadMap = createRunOnce(() => {
+            const mapSource = iframe.dataset.mapSrc;
+            if (!mapSource) {
+                return;
+            }
+
+            iframe.src = mapSource;
+            iframe.dataset.mapLoaded = "1";
+        });
+
+        observeWhenNearViewport(iframe, loadMap, "360px");
+
+        const mapContainer = iframe.closest(".map-container") || iframe;
+        mapContainer.addEventListener("pointerdown", loadMap, {
+            once: true,
+            passive: true,
+        });
+        mapContainer.addEventListener("touchstart", loadMap, {
+            once: true,
+            passive: true,
+        });
+        mapContainer.addEventListener("mouseenter", loadMap, {
+            once: true,
+            passive: true,
+        });
+    });
+};
+
+const initDeferredVisualLibraries = () => {
+    const runAos = createRunOnce(() => {
+        void loadAosIfNeeded();
+    });
+
+    const runSwiper = createRunOnce(() => {
+        void loadSwiperIfNeeded();
+    });
+
+    if (document.querySelector("[data-aos]")) {
+        onFirstInteraction(runAos);
+        scheduleIdleTask(runAos, 1700);
+    }
+
+    if (
+        document.querySelector(
+            ".mySwiper, #sezione-carosello-1 .swiper-verticale-1, #ciliegio-ev-swiper-container, #eventi_swiper_principale",
+        )
+    ) {
+        onFirstInteraction(runSwiper);
+        scheduleIdleTask(runSwiper, 2400);
+    }
+};
+
+const initDeferredEditor = () => {
+    const editorElement = document.querySelector("#content-editor");
+    if (!editorElement) {
+        return;
+    }
+
+    const runEditorLoad = createRunOnce(() => {
+        void loadEditorIfNeeded();
+    });
+
+    editorElement.addEventListener("focusin", runEditorLoad, { once: true });
+    editorElement.addEventListener("pointerdown", runEditorLoad, {
+        once: true,
+        passive: true,
+    });
+    scheduleIdleTask(runEditorLoad, 3200);
+};
+
 onReady(() => {
     initNavbarScroll();
     initOffcanvasBodyLock();
     initPasswordToggles();
-    initDeleteConfirm();
-    initLogoutLink();
-    initHeroVideoControl();
+    initDeferredRecaptcha();
+    initDeferredGoogleMaps();
+    initDeferredVisualLibraries();
+    initDeferredEditor();
 
-    void Promise.all([
-        loadAosIfNeeded(),
-        loadSwiperIfNeeded(),
-        loadEditorIfNeeded(),
-    ]);
+    scheduleIdleTask(() => {
+        initDeleteConfirm();
+        initLogoutLink();
+        initHeroVideoControl();
+    }, 900);
 });

@@ -74,7 +74,7 @@
         };
     </script>
     <script type="text/javascript" src="https://cs.iubenda.com/autoblocking/55795456.js"></script>
-    <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+    <script type="text/javascript" src="https://cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -148,12 +148,6 @@
         <link rel="preload" as="image" href="{{ $pagePreloadImage }}" fetchpriority="high">
     @endif
 
-    @if ($loadRecaptcha)
-        {{-- GOOGLE CAPTCHA --}}
-        <script src="https://www.google.com/recaptcha/api.js?hl={{ app()->getLocale() }}" async defer></script>
-        {{-- FINE GOOGLE CAPTCHA --}}
-    @endif
-
     {{-- PARTE NECESSARIA PER LA CONDIVISIONE BLOG --}}
     <meta property="og:title" content="{{ $pageOgTitle }}">
     <meta property="og:description" content="{{ $pageOgDescription }}">
@@ -225,7 +219,7 @@
 
 </head>
 
-<body class="w-100">
+<body class="w-100" @if ($loadRecaptcha) data-load-recaptcha="1" data-recaptcha-locale="{{ app()->getLocale() }}" @endif>
     @if ($showGlobalSkipLink)
         <a href="#{{ $skipTargetId }}" class="skip-link skip-link-floating">{{ __('ui.skip_to_content') }}</a>
     @endif
@@ -240,8 +234,8 @@
     <div class="whatsapp-container">
         <span class="whatsapp-text"> {{ __('ui.whatsapp_text') }}</span>
         <a href="https://wa.me/39095969109?text=Ciao!%20Vorrei%20ricevere%20informazioni" class="whatsapp-btn"
-            target="_blank">
-            <i class="fa-brands fa-whatsapp"></i>
+            target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </a>
     </div>
 

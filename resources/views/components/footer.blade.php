@@ -34,7 +34,7 @@
 
             <!-- COLONNA LINK RAPIDI -->
             <div class="col-lg-2 col-md-6 ms-lg-auto">
-                <h5 class="footer-title">{{ __('ui.esplora') }}</h5>
+                <h3 class="footer-title">{{ __('ui.esplora') }}</h3>
                 <ul class="list-unstyled footer-links">
                     <li><a href="{{ localized_route('ristorazione') }}">{{ __('ui.ristorazione_footer') }}</a></li>
                     <li><a href="{{ localized_route('stanze') }}">{{ __('ui.le_camere') }}</a></li>
@@ -52,13 +52,11 @@
             <!-- COLONNA CONTATTI -->
             <div class="col-lg-4 col-md-6">
                 <a href="{{ localized_route('contatti') }}">
-                    <h5 class="footer-title" id="contatti">{{ __('ui.contatti') }}</h5>
+                    <h3 class="footer-title" id="contatti">{{ __('ui.contatti') }}</h3>
                 </a>
                 <ul class="list-unstyled footer-contact">
-                    <a href="https://maps.app.goo.gl/3xSpixaTwDHq2xfP6">
-                        <li id="indicazione_mappa_footer"> <i class="fas fa-map-marker-alt"></i> <span>Via Filippo Meda,
-                                88 - 95014 - Giarre (CT)</span></li>
-                    </a>
+                    <li id="indicazione_mappa_footer"><a href="https://maps.app.goo.gl/3xSpixaTwDHq2xfP6" rel="noopener noreferrer" target="_blank"><i class="fas fa-map-marker-alt"></i> <span>Via Filippo Meda,
+                                88 - 95014 - Giarre (CT)</span></a></li>
                     <li><i class="fas fa-phone-alt"></i> <span>095 969109 | +39 391 168 6078</span></li>
                     <li><i class="fas fa-envelope"></i> <span>info@ilciliegiodelletna.it</span></li>
                     <li><i class="fas fa-clock"></i> <span>{{ __('ui.orari') }}</span></li>
@@ -151,7 +149,7 @@
                         class="iubenda-white iubenda-noiframe iubenda-embed" title="Cookie Policy">Cookie Policy</a>
                 </span>
             </p>
-            <p class="small opacity-75 mb-0 my-3 ">
+            <p class="small mb-0 my-3">
                 Powered by <a href="https://www.linkedin.com/in/alessandro-michele-piazza-13b751171/" target="_blank"
                     rel="noopener noreferrer" class="text-decoration-none" id="il_mio_nome">Alessandro Michele
                     Piazza</a>
