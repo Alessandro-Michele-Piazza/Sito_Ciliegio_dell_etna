@@ -102,7 +102,7 @@
                 </div>
 
                 <!-- COLONNA TESTO -->
-                <div class="col-12 col-md-5 d-flex align-items-center col-text-stanze py-5 px-4 p-md-5">
+                <div class="col-12 col-md-5 d-flex align-items-center col-text-stanze  px-4 p-md-5">
                     <div class="position-relative w-100">
                         <span class="stanze-section-number">01</span>
                         <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
@@ -174,7 +174,7 @@
 
                 <!-- COLONNA TESTO -->
                 <div
-                    class="col-12 col-md-5 d-flex align-items-center col-text-stanze py-5 px-4 p-md-5 order-2 order-md-1">
+                    class="col-12 col-md-5 d-flex align-items-center col-text-stanze  px-4 p-md-5 order-2 order-md-1">
                     <div class="position-relative w-100">
                         <span class="stanze-section-number">02</span>
                         <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
@@ -248,7 +248,7 @@
                 </div>
 
                 <!-- COLONNA TESTO -->
-                <div class="col-12 col-md-5 d-flex align-items-center col-text-stanze  px-4 p-md-5 justify-content-between">
+                <div class="col-12 col-md-5 d-flex align-items-center col-text-stanze px-4 p-md-5 justify-content-between">
                     <div class="position-relative w-100">
                         <span class="stanze-section-number">03</span>
                         <h2 class="stanze-title fw-bold mb-3" data-aos="fade-up" data-aos-delay="200"
