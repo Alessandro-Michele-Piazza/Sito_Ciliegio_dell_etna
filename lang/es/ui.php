@@ -103,9 +103,9 @@ return [
 
     'Camere_Triple_Superior' => 'Habitaciones Triple Superior',
     'Ampiezza_e_Comfort' => 'Amplitud y confort para sus momentos compartidos.',
-    'Camere_Triple_Descrizione' => "Nuestras habitaciones triples son ideales para familias y pequeños grupos que no quieren renunciar al estilo. Cada habitación está equipada con una cama matrimonial y una cama individual, ofreciendo el equilibrio justo entre privacidad y convivialidad. Los espacios bien distribuidos y el uso de materiales naturales crean un ambiente acogedor, perfecto para regenerarse después de una excursión por los senderos del Etna. Una elección perfecta para quienes buscan dónde alojarse cerca del Etna en la provincia de Catania.",
+    'Camere_Triple_Descrizione' => "Habitaciones triples de estilo para familias y grupos, con cama matrimonial y cama individual. Espacios acogedores en materiales naturales, ideales para el relax después de las excursiones. La elección perfecta para dormir cerca del Etna en la provincia de Catania.",
     'Accesso_Disabili' => 'Acceso para Discapacitados',
-    'Camere_Quadruple_Descrizione' => "Pensadas para familias o grupos de amigos, nuestras habitaciones cuádruples de dos ambientes ofrecen espacios amplios y confortables. La habitación está climatizada, equipada con dos televisores, una cama matrimonial y dos camas individuales, con una agradable vista al mar. El diseño evoca los colores y materiales del territorio etneo, garantizando a cada huésped su propio espacio de bienestar. Un alojamiento perfecto en Sicilia oriental para unas vacaciones en el Etna.",
+    'Camere_Quadruple_Descrizione' => "Habitaciones cuádruples espaciosas de dos ambientes para familias o grupos, equipadas con aire acondicionado, dos televisores, cama matrimonial y dos camas individuales con vista al mar. El diseño inspirado en el territorio del Etna las convierte en el alojamiento ideal en Sicilia oriental para sus vacaciones en el Etna.",
     'Spazio_e_armonia' => 'Espacio y armonía para sus momentos más preciados.',
     'Quadrupla' => 'Cuádruple Family Suite',
     'Piatti_Tipici' => 'Platos Típicos',

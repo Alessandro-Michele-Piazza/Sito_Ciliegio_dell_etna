@@ -96,10 +96,10 @@ return [
 
     'Camere_Triple_Superior' => 'Camere Triple Superior',
     'Ampiezza_e_Comfort' => 'Ampiezza e comfort per i vostri momenti condivisi.',
-    'Camere_Triple_Descrizione' => "Le nostre camere triple sono ideali per famiglie e piccoli gruppi che non vogliono rinunciare allo stile. Ogni camera è dotata di un letto matrimoniale e un letto singolo, offrendo il giusto equilibrio tra privacy e convivialità. Gli spazi ben distribuiti e l'uso di materiali naturali creano un ambiente accogliente, perfetto per rigenerarsi dopo un'escursione sui sentieri dell'Etna. Una scelta perfetta per chi cerca dove dormire vicino all'Etna in provincia di Catania.",
+    'Camere_Triple_Descrizione' => "Camere triple di stile per famiglie e gruppi, con letto matrimoniale e singolo. Ambienti accoglienti in materiali naturali, ideali per il relax post-escursioni. La scelta perfetta per dormire vicino all'Etna in provincia di Catania.",
     'Accesso_Disabili' => 'Accesso Disabili',
     'Quadrupla' => 'Quadruple Family Suite',
-    'Camere_Quadruple_Descrizione' => "Pensate per famiglie o gruppi di amici, le nostre camere quadruple bilocali offrono ambienti ampi e confortevoli. La camera è climatizzata, dotata di due televisori, un letto matrimoniale e due letti singoli, con una piacevole vista mare. Il design richiama i colori e i materiali del territorio etneo, garantendo a ogni ospite il proprio spazio di benessere. Un alloggio in Sicilia orientale perfetto per le vacanze sull'Etna.",
+    'Camere_Quadruple_Descrizione' => "Ampie camere quadruple bilocali per famiglie o gruppi, dotate di climatizzazione, due TV, letto matrimoniale e due singoli con vista mare. Il design ispirato al territorio etneo le rende l'alloggio in Sicilia orientale perfetto per le tue vacanze sull'Etna.",
     'Spazio_e_armonia' => 'Spazio e armonia per i vostri momenti più preziosi.',
     'Pizzeria_Descrizione' => "Le nostre pizze sono preparate con ingredienti locali a km 0, seguendo la tradizione siciliana. Ogni impasto è lievitato naturalmente 48h per garantire una qualità superiore e un sapore autentico della tradizione etnea. La nostra pizzeria a lievitazione naturale a Giarre è tra le più apprezzate in provincia di Catania: il posto ideale per cenare nella nostra terrazza estiva con vista costa ionica.",
     'Piatti_Tipici' => 'Piatti Tipici',

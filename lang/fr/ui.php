@@ -94,10 +94,10 @@ return [
 
     'Camere_Triple_Superior' => 'Chambres Triples Supérieures',
     'Ampiezza_e_Comfort' => 'Espace et confort pour vos moments partagés.',
-    'Camere_Triple_Descrizione' => "Nos chambres triples sont idéales pour les familles et les petits groupes qui ne veulent pas renoncer au style. Chaque chambre est équipée d'un lit double et d'un lit simple, offrant le juste équilibre entre intimité et convivialité. Les espaces bien distribués et l'utilisation de matériaux naturels créent une ambiance accueillante, parfaite pour se régénérer après une excursion sur les sentiers de l'Etna. Un choix parfait pour ceux qui cherchent où dormir près de l'Etna dans la province de Catane.",
+    'Camere_Triple_Descrizione' => "Chambres triples de style pour familles et groupes, avec lit double et lit simple. Espaces accueillants en matériaux naturels, idéaux pour la détente après les excursions. Le choix parfait pour dormir près de l'Etna dans la province de Catane.",
     'Accesso_Disabili' => 'Accès Handicapés',
     'Quadrupla' => 'Suite Familiale Quadruple',
-    'Camere_Quadruple_Descrizione' => "Pensées pour les familles ou les groupes d'amis, nos chambres quadruples de deux pièces offrent des espaces spacieux et confortables. La chambre est climatisée, équipée de deux télévisions, d'un lit double et de deux lits simples, avec une agréable vue sur la mer. Le design rappelle les couleurs et les matériaux du territoire de l'Etna, garantissant à chaque invité son propre espace de bien-être. Un hébergement parfait en Sicile orientale pour des vacances sur l'Etna.",
+    'Camere_Quadruple_Descrizione' => "Chambres quadruples spacieuses de deux pièces pour familles ou groupes, équipées de climatisation, deux télévisions, un lit double et deux lits simples avec vue sur la mer. Le design inspiré du territoire de l'Etna en fait l'hébergement idéal en Sicile orientale pour vos vacances sur l'Etna.",
     'Spazio_e_armonia' => 'Espace et harmonie pour vos moments les plus précieux.',
     'Pizzeria_Descrizione' => "Nos pizzas sont préparées avec des ingrédients locaux à km 0, suivant la tradition sicilienne. Chaque pâte lève naturellement pendant 48 heures pour garantir une qualité supérieure et une saveur authentique de la tradition de l'Etna. Notre pizzeria à fermentation naturelle à Giarre est parmi les plus appréciées de la province de Catane : l'endroit idéal pour dîner sur notre terrasse d'été avec vue sur la côte ionienne.",
     'Piatti_Tipici' => 'Plats Typiques',
