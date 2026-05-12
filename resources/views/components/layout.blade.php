@@ -31,6 +31,8 @@
         }
     }
 
+    $isHomePage = $currentBaseName === 'home';
+
     $showGlobalSkipLink = $showGlobalSkipLink ?? true;
     $skipTargetId = $skipTargetId ?? 'main-content';
     $pagePreloadImage = $preloadImage ?? null;
@@ -92,7 +94,11 @@
         <link rel="alternate" hreflang="{{ $locale }}" href="{{ $alternateUrl }}">
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ $alternateLinks['it'] }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if ($isHomePage)
+        @vite(['resources/css/home.css', 'resources/js/app.js'])
+    @else
+        @vite(['resources/css/app.css', 'resources/css/pages.css', 'resources/js/app.js'])
+    @endif
 
     {{-- PRECONNECT --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,4 +1,3 @@
-import "./bootstrap";
 import Alert from "bootstrap/js/dist/alert";
 import Carousel from "bootstrap/js/dist/carousel";
 import Offcanvas from "bootstrap/js/dist/offcanvas";
@@ -509,18 +508,18 @@ const initDeferredVisualLibraries = () => {
         void loadSwiperIfNeeded();
     });
 
-    if (document.querySelector("[data-aos]")) {
+    const aosElement = document.querySelector("[data-aos]");
+    if (aosElement) {
+        observeWhenNearViewport(aosElement, runAos, "220px");
         onFirstInteraction(runAos);
-        scheduleIdleTask(runAos, 1700);
     }
 
-    if (
-        document.querySelector(
-            ".mySwiper, #sezione-carosello-1 .swiper-verticale-1, #ciliegio-ev-swiper-container, #eventi_swiper_principale",
-        )
-    ) {
+    const swiperElement = document.querySelector(
+        ".mySwiper, #sezione-carosello-1 .swiper-verticale-1, #ciliegio-ev-swiper-container, #eventi_swiper_principale",
+    );
+    if (swiperElement) {
+        observeWhenNearViewport(swiperElement, runSwiper, "260px");
         onFirstInteraction(runSwiper);
-        scheduleIdleTask(runSwiper, 2400);
     }
 };
 

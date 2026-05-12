@@ -1,16 +1,4 @@
 @import "bootstrap";
-@import "./contatti.css";
-@import "./stanze.css";
-@import "./ristorante.css";
-@import "./pizzeria.css";
-@import "./ristorazione.css";
-@import "./bandiere.css";
-@import "./menu_domenicale.css";
-@import "./blog.css";
-@import "./wine_tour.css";
-@import "./corso_pizzeria.css";
-@import "./eventi.css";
-@import "./esperienze.css";
 
 /* --- VARIABILI E ROOT --- */
 :root {

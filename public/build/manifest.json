@@ -34,12 +34,32 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-Cm4TBUGP.css",
+    "file": "assets/app-DvVyZVwl.css",
     "src": "resources/css/app.css",
     "isEntry": true,
-    "name": "app",
+    "name": "home",
     "names": [
-      "app.css"
+      "app.css",
+      "home.css"
+    ]
+  },
+  "resources/css/home.css": {
+    "file": "assets/app-DvVyZVwl.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "home",
+    "names": [
+      "app.css",
+      "home.css"
+    ]
+  },
+  "resources/css/pages.css": {
+    "file": "assets/pages-TnIXbzM_.css",
+    "src": "resources/css/pages.css",
+    "isEntry": true,
+    "name": "pages",
+    "names": [
+      "pages.css"
     ]
   },
   "resources/images/ciliegio_esterno.webp": {
@@ -47,7 +67,7 @@
     "src": "resources/images/ciliegio_esterno.webp"
   },
   "resources/js/app.js": {
-    "file": "assets/app-v9At9QXb.js",
+    "file": "assets/app-B33Evm7X.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

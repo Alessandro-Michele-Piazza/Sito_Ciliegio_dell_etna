@@ -56,7 +56,7 @@
     </script>
 
     <div class="h-video">
-        <video id="hero-video" class="video_home px-0" autoplay loop muted playsinline preload="none"
+        <video id="hero-video" class="video_home px-0" autoplay loop muted playsinline preload="metadata"
             poster="{{ asset('images/ciliegio_esterno.webp') }}">
             <source src="{{ asset('media/video_ciliegio_home.webm') }}" type="video/webm">
         </video>
