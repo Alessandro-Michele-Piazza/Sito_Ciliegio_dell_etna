@@ -150,7 +150,7 @@
                 </span>
             </p>
             <p class="small mb-0 my-3">
-                Powered by <a href="https://www.linkedin.com/in/alessandro-michele-piazza-13b751171/" target="_blank"
+                Powered by <a href="https://alessandro-michele-piazza.github.io" target="_blank"
                     rel="noopener noreferrer" class="text-decoration-none" id="il_mio_nome">Alessandro Michele
                     Piazza</a>
             </p>
