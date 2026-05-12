@@ -81,7 +81,7 @@ return [
     'Contatti' => 'Contacts',
     'Camere_matrimoniali' => 'Chambres Doubles sur l\'Etna',
     'Un_nido' => 'Un nid de paix',
-    'Camere_matrimoniali_Descrizione' => "Nos chambres doubles sont nées de la restauration savante des espaces historiques du domaine, fusionnant l'esthétique du design rural sicilien avec les standards les plus élevés de confort moderne. Chaque espace est un refuge exclusif, conçu pour ceux qui désirent un séjour régénérateur entouré par la nature préservée du volcan. La solution idéale pour un bed and breakfast à Giarre avec vue sur l'Etna.",
+    'Camere_matrimoniali_Descrizione' => "Chambres doubles entre design rural sicilien et confort moderne dans des espaces historiques restaurés. Un refuge dans la nature du volcan : le bed and breakfast à Giarre avec vue sur l'Etna idéal.",
     'Aria_Condizionata' => 'Climatisation',
     'Wi-Fi_Free' => 'Wi-Fi Gratuit',
     'TV' => 'TV',

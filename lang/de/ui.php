@@ -82,7 +82,7 @@ return [
     'Contatti' => 'Kontakt',
     'Camere_matrimoniali' => 'Doppelzimmer am Ätna',
     'Un_nido' => 'Ein Nest der Ruhe',
-    'Camere_matrimoniali_Descrizione' => "Unsere Doppelzimmer sind aus der fachgerechten Restaurierung der historischen Räume des Anwesens entstanden und verbinden die Ästhetik des sizilianischen ländlichen Designs mit höchsten modernen Komfortstandards. Jeder Raum ist ein exklusiver Rückzugsort für alle, die einen erholsamen Aufenthalt inmitten der unberührten Natur des Vulkans suchen. Die ideale Lösung für ein Bed and Breakfast in Giarre mit Blick auf den Ätna.",
+    'Camere_matrimoniali_Descrizione' => "Doppelzimmer zwischen sizilianischem Landhausstil und modernem Komfort in restaurierten historischen Räumen. Ein Rückzugsort in der Natur des Vulkans: das ideale Bed and Breakfast in Giarre mit Blick auf den Ätna.",
     'Aria_Condizionata' => 'Klimaanlage',
     'Wi-Fi_Free' => 'Kostenloses WLAN',
     'TV' => 'TV',

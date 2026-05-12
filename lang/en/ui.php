@@ -91,7 +91,7 @@ return [
     'Contatti' => 'Contacts',
     'Camere_matrimoniali' => 'Double Rooms on Mount Etna',
     'Un_nido' => 'A nest of peace',
-    'Camere_matrimoniali_Descrizione' => "Our double rooms are born from the wise recovery of the historic spaces of the estate, blending the aesthetics of Sicilian rural design with the highest standards of modern comfort. Each environment is an exclusive refuge, designed for those who desire a regenerating stay surrounded by the uncontaminated nature of the volcano. The perfect bed and breakfast near Mount Etna with a view.",
+    'Camere_matrimoniali_Descrizione' => "Double rooms between Sicilian rural design and modern comfort in restored historic spaces. A refuge in the nature of the volcano: the ideal bed and breakfast near Mount Etna with a view.",
     'Aria_Condizionata' => 'Air Conditioning',
     'Wi-Fi_Free' => 'Wi-Fi Free',
     'TV' => 'TV',

@@ -91,7 +91,7 @@ return [
     'Contatti' => 'Contactos',
     'Camere_matrimoniali' => 'Habitaciones Matrimoniales en el Etna',
     'Un_nido' => 'Un nido de paz',
-    'Camere_matrimoniali_Descrizione' => "Nuestras habitaciones matrimoniales nacen de la sabia recuperación de los espacios históricos de la finca, fusionando la estética del diseño rural siciliano con los más altos estándares de confort moderno. Cada ambiente es un refugio exclusivo, pensado para quienes desean una estancia regeneradora rodeados por la naturaleza incontaminada del volcán. La solución ideal para un bed and breakfast en Giarre con vista al Etna.",
+    'Camere_matrimoniali_Descrizione' => "Habitaciones matrimoniales entre diseño rural siciliano y confort moderno en espacios históricos restaurados. Un refugio en la naturaleza del volcán: el bed and breakfast en Giarre con vista al Etna ideal.",
     'Aria_Condizionata' => 'Aire Acondicionado',
     'Wi-Fi_Free' => 'Wi-Fi Gratis',
     'TV' => 'TV',
