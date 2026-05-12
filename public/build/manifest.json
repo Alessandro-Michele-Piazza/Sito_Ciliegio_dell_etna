@@ -1,4 +1,38 @@
 {
+  "__commonjsHelpers-Cpj98o6Y.js": {
+    "file": "assets/_commonjsHelpers-Cpj98o6Y.js",
+    "name": "_commonjsHelpers"
+  },
+  "_aos-BbKOI7X_.js": {
+    "file": "assets/aos-BbKOI7X_.js",
+    "name": "aos",
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers-Cpj98o6Y.js"
+    ]
+  },
+  "_ckeditor-CeP4_ATE.js": {
+    "file": "assets/ckeditor-CeP4_ATE.js",
+    "name": "ckeditor",
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers-Cpj98o6Y.js"
+    ]
+  },
+  "node_modules/aos/dist/aos.css": {
+    "file": "assets/aos-DvB2Xm2x.css",
+    "src": "node_modules/aos/dist/aos.css"
+  },
+  "node_modules/swiper/swiper-bundle.css": {
+    "file": "assets/swiper-bundle-DDQ4uUkz.css",
+    "src": "node_modules/swiper/swiper-bundle.css"
+  },
+  "node_modules/swiper/swiper-bundle.mjs": {
+    "file": "assets/swiper-bundle-WqPRX-Q6.js",
+    "name": "swiper-bundle",
+    "src": "node_modules/swiper/swiper-bundle.mjs",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
     "file": "assets/app-DF72LLvk.css",
     "src": "resources/css/app.css",
@@ -13,12 +47,14 @@
     "src": "resources/images/ciliegio_esterno.webp"
   },
   "resources/js/app.js": {
-    "file": "assets/app-BP9uKkbh.js",
+    "file": "assets/app-CxBgBzgB.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
-    "css": [
-      "assets/app-B5TAodXb.css"
+    "dynamicImports": [
+      "_aos-BbKOI7X_.js",
+      "node_modules/swiper/swiper-bundle.mjs",
+      "_ckeditor-CeP4_ATE.js"
     ]
   }
 }

@@ -1,6 +1,7 @@
 <x-layout title="{{ __('ui.homepage_title') }}" metaDescription="{{ __('ui.homepage_meta_description') }}"
     ogTitle="Il Ciliegio dell'Etna | Agriturismo a Giarre" ogDescription="{{ __('ui.homepage_meta_description') }}"
     ogImage="{{ asset('images/ciliegio_esterno_og.jpg') }}" canonical="{{ localized_route('home') }}"
+    preloadImage="{{ asset('images/ciliegio_esterno.webp') }}"
     skipTargetId="home-main-content" :showGlobalSkipLink="false">
     @php
         $structuredData = [
@@ -133,7 +134,8 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/tagliata_di_carne.webp') }}" class=" img-scacchiera-custom"
-                        alt="{{ __('ui.alt_homepage_ristorante') }}">
+                        alt="{{ __('ui.alt_homepage_ristorante') }}" loading="lazy" decoding="async"
+                        width="1004" height="1004">
                 </picture>
             </div>
 
@@ -201,7 +203,8 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/foto(12).webp') }}" class=" img-scacchiera-custom"
-                        alt="{{ __('ui.alt_homepage_camere') }}">
+                        alt="{{ __('ui.alt_homepage_camere') }}" loading="lazy" decoding="async"
+                        width="1920" height="1278">
                 </picture>
             </div>
         </div>
@@ -221,7 +224,8 @@
                         class="w-full h-screen object-cover">
                     <!-- Immagine per Desktop (default) -->
                     <img src="{{ asset('media/nozze_pc.webp') }}" class=" img-scacchiera-custom"
-                        alt="{{ __('ui.alt_homepage_eventi') }}">
+                        alt="{{ __('ui.alt_homepage_eventi') }}" loading="lazy" decoding="async"
+                        width="1066" height="600">
                 </picture>
             </div>
 

@@ -1,13 +1,14 @@
 @php
     // Mapping dei codici lingua ai codici nazione per le bandiere
-    $countryCode =
-        [
-            'it' => 'it',
-            'en' => 'gb',
-            'es' => 'es',
-            'fr' => 'fr',
-            'de' => 'de', 
-        ][$lang] ?? $lang;
+    $countryMap = [
+        'it' => 'it',
+        'en' => 'gb',
+        'es' => 'es',
+        'fr' => 'fr',
+        'de' => 'de',
+    ];
+    $langKey = isset($lang) ? (string) $lang : '';
+    $countryCode = $countryMap[$langKey] ?? $langKey;
 
     // Calcola l'URL localizzato: rimuove il prefisso lingua corrente e aggiunge il nuovo
     $path = request()->path();
@@ -21,10 +22,10 @@
             break;
         }
     }
-    $localizedUrl = url($lang . ($pathWithoutLocale ? '/' . $pathWithoutLocale : ''));
+    $localizedUrl = url($langKey . ($pathWithoutLocale ? '/' . $pathWithoutLocale : ''));
 @endphp
 
-<a href="{{ $localizedUrl }}" class="d-inline mx-1" title="{{ strtoupper($lang) }}">
-    <img src="https://flagcdn.com/w40/{{ $countryCode }}.png" alt="{{ $lang }}" width="28"
-        class="rounded shadow-sm flag-hover">
+<a href="{{ $localizedUrl }}" class="d-inline mx-1" title="{{ strtoupper($langKey) }}">
+    <img src="https://flagcdn.com/w40/{{ $countryCode }}.png" alt="{{ $langKey }}" width="28" height="21"
+        loading="lazy" decoding="async" class="rounded shadow-sm flag-hover">
 </a>

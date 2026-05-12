@@ -5,6 +5,7 @@
     ogDescription="{{ __('ui.contatti_og_description') }}"
     ogImage="{{ asset('images/logo_ciliegio_og.jpg') }}"
     canonical="{{ localized_route('contatti') }}"
+    :loadRecaptcha="true"
 >
 
     @php

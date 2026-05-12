@@ -1,4 +1,4 @@
-<x-layout title="login">
+<x-layout title="login" :loadRecaptcha="true">
 
     <x-header title="Login" />
 

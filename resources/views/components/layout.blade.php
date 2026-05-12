@@ -33,6 +33,8 @@
 
     $showGlobalSkipLink = $showGlobalSkipLink ?? true;
     $skipTargetId = $skipTargetId ?? 'main-content';
+    $pagePreloadImage = $preloadImage ?? null;
+    $loadRecaptcha = (bool) ($loadRecaptcha ?? false);
 @endphp
 
 <!DOCTYPE html>
@@ -96,7 +98,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -142,19 +143,16 @@
         }
     </style>
 
-    {{-- Preload the main OG image (helps LCP when it's the hero image) --}}
-    @if (!empty($pageOgImage))
-        <link rel="preload" as="image" href="{{ $pageOgImage }}">
+    {{-- Optional hero preload (pass preloadImage from page only when useful for LCP) --}}
+    @if (!empty($pagePreloadImage))
+        <link rel="preload" as="image" href="{{ $pagePreloadImage }}" fetchpriority="high">
     @endif
 
-    {{-- GOOGLE CAPTCHA --}}
-    <script src="https://www.google.com/recaptcha/api.js?hl={{ app()->getLocale() }}" async defer></script>
-    {{-- FINE GOOGLE CAPTCHA --}}
-
-    {{-- CAROSELLO DI SWIPERSJS.COM --}}
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    {{-- FINE CAROSELLO --}}
+    @if ($loadRecaptcha)
+        {{-- GOOGLE CAPTCHA --}}
+        <script src="https://www.google.com/recaptcha/api.js?hl={{ app()->getLocale() }}" async defer></script>
+        {{-- FINE GOOGLE CAPTCHA --}}
+    @endif
 
     {{-- PARTE NECESSARIA PER LA CONDIVISIONE BLOG --}}
     <meta property="og:title" content="{{ $pageOgTitle }}">
@@ -248,13 +246,16 @@
     </div>
 
     {{-- FONT AWESOME (CDN CSS – non viene bloccato dall'auto-blocking Iubenda) --}}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        onload="this.onload=null;this.rel='stylesheet'"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    {{-- CAROSELLO --}}
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </noscript>
 
 
 </body>

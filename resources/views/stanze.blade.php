@@ -19,7 +19,8 @@
 
 <x-layout title="{{ __('ui.camere_page_title') }}" metaDescription="{{ __('ui.camere_meta_description') }}"
     ogTitle="{{ __('ui.camere_og_title') }}" ogDescription="{{ __('ui.camere_og_description') }}"
-    ogImage="{{ asset('media/foto9_og.jpg') }}" canonical="{{ localized_route('stanze') }}">
+    ogImage="{{ asset('media/foto9_og.jpg') }}" canonical="{{ localized_route('stanze') }}"
+    preloadImage="{{ $heroBaldacchinoImage }}">
 
     @php
         $stanzeStructuredData = [
@@ -65,15 +66,18 @@
                     <div class="swiper-slide">
 
                         <img src="{{ $heroBaldacchinoImage }}" class="img_carosello_stanza"
-                            alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna" loading="lazy">
+                            alt="Camera romantica con letto a baldacchino nell'agriturismo sull'Etna"
+                            loading="eager" fetchpriority="high" decoding="async" width="2560" height="1703">
                     </div>
                     <div class="swiper-slide">
                         <img src="{{ $heroTerrazzaImage }}" class="img_carosello_stanza"
-                            alt="Terrazza panoramica con vista Etna e costa ionica" loading="lazy">
+                            alt="Terrazza panoramica con vista Etna e costa ionica" loading="lazy"
+                            decoding="async" width="2560" height="1707">
                     </div>
                     <div class="swiper-slide">
                         <img src="{{ $heroBalconeImage }}" class="img_carosello_stanza"
-                            alt="Vista panoramica dal balcone dell'agriturismo sull'Etna a Giarre" loading="eager">
+                            alt="Vista panoramica dal balcone dell'agriturismo sull'Etna a Giarre" loading="lazy"
+                            decoding="async" width="2560" height="1703">
                     </div>
                 </div>
                 <div class="swiper-pagination pag-verticale-1"></div>
@@ -92,7 +96,8 @@
                         <source media="(max-width: 767px)" srcset="{{ $matrimonialiMobileImage }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ $matrimonialiDesktopImage }}" class="img-scacchiera-custom"
-                            alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy">
+                            alt="Camera matrimoniale con vista Etna e arredamento rurale siciliano" loading="lazy"
+                            decoding="async" width="1920" height="1278">
                     </picture>
                 </div>
 
@@ -152,7 +157,8 @@
                         <source media="(max-width: 767px)" srcset="{{ $triplaMobileImage }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ $triplaDesktopImage }}" class="img-scacchiera-custom"
-                            alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre" loading="lazy">
+                            alt="Camera tripla superior con arredamento etneo nell'agriturismo a Giarre"
+                            loading="lazy" decoding="async" width="4096" height="2732">
                     </picture>
                 </div>
 
@@ -217,7 +223,8 @@
                         <source media="(max-width: 767px)" srcset="{{ $quadruplaMobileImage }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ $quadruplaDesktopImage }}" class="img-scacchiera-custom"
-                            alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy">
+                            alt="Camera quadrupla familiare con vista nell'agriturismo a Giarre" loading="lazy"
+                            decoding="async" width="4096" height="2732">
                     </picture>
                 </div>
 

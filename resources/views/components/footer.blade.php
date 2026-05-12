@@ -5,7 +5,8 @@
             <!-- COLONNA BRAND -->
             <div class="col-lg-4 col-md-12">
                 <a href="{{ localized_route('home') }}"> <img src="{{ asset('images/logo_ciliegio.webp') }}"
-                        alt="Logo Il Ciliegio dell'Etna" class="footer-logo mb-3"></a>
+                        alt="Logo Il Ciliegio dell'Etna" class="footer-logo mb-3" width="425" height="586"
+                        loading="lazy" decoding="async"></a>
                 <p class="footer-description mb-3">
                     {{ __('ui.footer_scritta') }}
                 </p>
@@ -105,7 +106,7 @@
                             class="footer-flag{{ $currentLocale === $loc ? ' footer-flag--active' : '' }}"
                             title="{{ strtoupper($loc) }}">
                             <img src="https://flagcdn.com/w40/{{ $countryCode }}.png" alt="{{ strtoupper($loc) }}"
-                                width="24" loading="lazy">
+                                width="24" height="18" loading="lazy" decoding="async">
                         </a>
                     @endforeach
                 </div>
@@ -114,7 +115,8 @@
                 <details class="footer-lang-dropdown d-md-none">
                     <summary class="footer-lang-trigger footer-flag footer-flag--active">
                         <img src="https://flagcdn.com/w40/{{ $countryMap[$currentLocale] }}.png"
-                            alt="{{ strtoupper($currentLocale) }}" width="24" loading="lazy">
+                            alt="{{ strtoupper($currentLocale) }}" width="24" height="18" loading="lazy"
+                            decoding="async">
                         <span class="footer-lang-caret">&#9650;</span>
                     </summary>
                     <div class="footer-lang-dropdown-menu">
@@ -127,7 +129,8 @@
                                 class="footer-flag{{ $currentLocale === $loc ? ' footer-flag--active' : '' }}"
                                 title="{{ strtoupper($loc) }}">
                                 <img src="https://flagcdn.com/w40/{{ $countryCode }}.png"
-                                    alt="{{ strtoupper($loc) }}" width="24" loading="lazy">
+                                    alt="{{ strtoupper($loc) }}" width="24" height="18" loading="lazy"
+                                    decoding="async">
                             </a>
                         @endforeach
                     </div>

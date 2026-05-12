@@ -1,132 +1,206 @@
 import "./bootstrap";
-import "./eventi.js";
-import * as bootstrap from "bootstrap";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import "bootstrap";
 
-import Swiper from "swiper/bundle";
-import "swiper/css/bundle";
-window.Swiper = Swiper;
-AOS.init();
-
-const navbar = document.getElementById("navbar");
-const navbarOffcanvas = document.getElementById("navbarOffcanvas");
-const navbarRight = document.querySelector('.navbar-right');
-
-let _scrollTicking = false;
-window.addEventListener("scroll", () => {
-    if (!_scrollTicking) {
-        window.requestAnimationFrame(() => {
-            if (window.scrollY > 50) {
-                navbar.classList.add("navbar-scrolled");
-            } else {
-                navbar.classList.remove("navbar-scrolled");
-            }
-            _scrollTicking = false;
-        });
-        _scrollTicking = true;
+const onReady = (callback) => {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", callback, { once: true });
+        return;
     }
-});
 
-let _lastScrollY = 0;
+    callback();
+};
 
-if (navbar && navbarOffcanvas) {
+const initNavbarScroll = () => {
+    const navbar = document.getElementById("navbar");
+    if (!navbar) {
+        return;
+    }
+
+    let scrollTicking = false;
+
+    window.addEventListener(
+        "scroll",
+        () => {
+            if (scrollTicking) {
+                return;
+            }
+
+            scrollTicking = true;
+            window.requestAnimationFrame(() => {
+                navbar.classList.toggle("navbar-scrolled", window.scrollY > 50);
+                scrollTicking = false;
+            });
+        },
+        { passive: true },
+    );
+};
+
+const initOffcanvasBodyLock = () => {
+    const navbar = document.getElementById("navbar");
+    const navbarOffcanvas = document.getElementById("navbarOffcanvas");
+    const navbarRight = document.querySelector(".navbar-right");
+
+    if (!navbar || !navbarOffcanvas) {
+        return;
+    }
+
+    let lastScrollY = 0;
+
     navbarOffcanvas.addEventListener("shown.bs.offcanvas", () => {
-        // visual class
         navbar.classList.add("navbar-offcanvas-open");
 
-        // accessibility
         if (navbarRight) {
-            navbarRight.setAttribute('aria-hidden', 'true');
+            navbarRight.setAttribute("aria-hidden", "true");
         }
 
-        // lock body scroll while preserving position
-        _lastScrollY = window.scrollY || window.pageYOffset;
-        document.body.style.position = 'fixed';
-        document.body.style.top = `-${_lastScrollY}px`;
-        document.body.style.left = '0';
-        document.body.style.right = '0';
-        document.body.style.width = '100%';
+        lastScrollY = window.scrollY || window.pageYOffset;
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${lastScrollY}px`;
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
     });
 
     navbarOffcanvas.addEventListener("hidden.bs.offcanvas", () => {
         navbar.classList.remove("navbar-offcanvas-open");
 
         if (navbarRight) {
-            navbarRight.removeAttribute('aria-hidden');
+            navbarRight.removeAttribute("aria-hidden");
         }
 
-        // restore body scroll
-        document.body.style.position = '';
-        document.body.style.top = '';
-        document.body.style.left = '';
-        document.body.style.right = '';
-        document.body.style.width = '';
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.width = "";
 
-        // restore previous scroll position
-        window.scrollTo(0, _lastScrollY);
-        _lastScrollY = 0;
+        window.scrollTo(0, lastScrollY);
+        lastScrollY = 0;
     });
-}
+};
 
-document.addEventListener("DOMContentLoaded", () => {
-    var swiper = new Swiper(".mySwiper", {
+const initPasswordToggles = () => {
+    const attachToggle = (toggleId, inputId, iconId) => {
+        const toggle = document.querySelector(toggleId);
+        const input = document.querySelector(inputId);
+        const icon = document.querySelector(iconId);
+
+        if (!toggle || !input || !icon) {
+            return;
+        }
+
+        toggle.addEventListener("click", () => {
+            const type = input.getAttribute("type") === "password" ? "text" : "password";
+            input.setAttribute("type", type);
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+        });
+    };
+
+    attachToggle("#togglePassword", "#password", "#eyeIcon");
+    attachToggle("#toggleConfirmPassword", "#password_confirmation", "#eyeIconConfirm");
+};
+
+const initDeleteConfirm = () => {
+    document.querySelectorAll("[data-confirm]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            if (!confirm(button.dataset.confirm)) {
+                event.preventDefault();
+            }
+        });
+    });
+};
+
+const initLogoutLink = () => {
+    const logoutLink = document.getElementById("logout-link");
+    const logoutForm = document.getElementById("form-logout");
+
+    if (!logoutLink || !logoutForm) {
+        return;
+    }
+
+    logoutLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        logoutForm.submit();
+    });
+};
+
+const initHeroVideoControl = () => {
+    const heroVideo = document.getElementById("hero-video");
+    const pauseButton = document.getElementById("hero-video-pause");
+
+    if (!heroVideo || !pauseButton) {
+        return;
+    }
+
+    const iconElement = pauseButton.querySelector("i");
+    if (!iconElement) {
+        return;
+    }
+
+    const pauseLabel = pauseButton.getAttribute("aria-label") || "Pause video";
+    const playLabel = pauseButton.dataset.playLabel || "Play video";
+
+    pauseButton.addEventListener("click", () => {
+        if (heroVideo.paused) {
+            heroVideo.play();
+            iconElement.className = "fa-solid fa-pause";
+            pauseButton.setAttribute("aria-label", pauseLabel);
+            return;
+        }
+
+        heroVideo.pause();
+        iconElement.className = "fa-solid fa-play";
+        pauseButton.setAttribute("aria-label", playLabel);
+    });
+};
+
+const loadAosIfNeeded = async () => {
+    if (!document.querySelector("[data-aos]")) {
+        return;
+    }
+
+    const [{ default: AOS }] = await Promise.all([
+        import("aos"),
+        import("aos/dist/aos.css"),
+    ]);
+
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100,
+    });
+};
+
+const initHomeSwiper = (Swiper) => {
+    if (!document.querySelector(".mySwiper")) {
+        return;
+    }
+
+    new Swiper(".mySwiper", {
         loop: true,
         centeredSlides: false,
         spaceBetween: 30,
         grabCursor: true,
-
-        // Freemode per scorrimento fluido
         freeMode: true,
-
-        // Quante slide vedere
         slidesPerView: 1,
-
         navigation: {
             nextEl: "#button-next",
             prevEl: "#button-prev",
         },
-
         breakpoints: {
             768: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
         },
     });
+};
 
-    const editorInput = document.querySelector("#content");
-    const editorElement = document.querySelector("#content-editor");
-
-    if (editorInput && editorElement) {
-        ClassicEditor.create(editorElement, {
-            toolbar: [
-                "heading",
-                "|",
-                "bold",
-                "italic",
-                "link",
-                "bulletedList",
-                "numberedList",
-                "blockQuote",
-                "undo",
-                "redo",
-            ],
-        })
-            .then((editor) => {
-                editor.setData(editorInput.value || "");
-                editor.model.document.on("change:data", () => {
-                    editorInput.value = editor.getData();
-                });
-            })
-            .catch((error) => {
-                console.error("CKEditor initialization failed", error);
-            });
+const initStanzeHeroSwiper = (Swiper) => {
+    if (!document.querySelector("#sezione-carosello-1 .swiper-verticale-1")) {
+        return;
     }
-});
 
-// CAROSELLO STANZE (desktop)
-if (document.querySelector("#sezione-carosello-1 .swiper-verticale-1")) {
-    var swiperVerticale1 = new Swiper("#sezione-carosello-1 .swiper-verticale-1", {
+    new Swiper("#sezione-carosello-1 .swiper-verticale-1", {
         direction: "vertical",
         spaceBetween: 0,
         effect: "fade",
@@ -145,85 +219,135 @@ if (document.querySelector("#sezione-carosello-1 .swiper-verticale-1")) {
             clickable: true,
         },
     });
-}
+};
 
-document.addEventListener("DOMContentLoaded", function () {
-    // --- LOGICA PER PASSWORD ---
-    const togglePassword = document.querySelector("#togglePassword");
-    const passwordInput = document.querySelector("#password");
-    const eyeIcon = document.querySelector("#eyeIcon");
-
-    if (togglePassword && passwordInput && eyeIcon) {
-        togglePassword.addEventListener("click", function () {
-            const type =
-                passwordInput.getAttribute("type") === "password"
-                    ? "text"
-                    : "password";
-            passwordInput.setAttribute("type", type);
-            // Cambia l'icona FontAwesome
-            eyeIcon.classList.toggle("fa-eye");
-            eyeIcon.classList.toggle("fa-eye-slash");
+const initEventiSwipers = (Swiper) => {
+    const eventiCards = document.getElementById("ciliegio-ev-swiper-container");
+    if (eventiCards) {
+        new Swiper("#ciliegio-ev-swiper-container", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: "#ciliegio-ev-swiper-next",
+                prevEl: "#ciliegio-ev-swiper-prev",
+            },
+            pagination: {
+                el: "#ciliegio-ev-swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
         });
     }
 
-    // --- LOGICA PER CONFERMA PASSWORD ---
-    const toggleConfirmPassword = document.querySelector(
-        "#toggleConfirmPassword",
+    const eventiSection = document.getElementById("eventi_section_coverflow_container");
+    const eventiCoverflow = document.getElementById("eventi_swiper_principale");
+    if (eventiSection && eventiCoverflow) {
+        new Swiper("#eventi_swiper_principale", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            coverflowEffect: {
+                rotate: 40,
+                stretch: 0,
+                depth: 150,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: "#eventi_paginazione_bullets",
+                clickable: true,
+            },
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+        });
+    }
+};
+
+const loadSwiperIfNeeded = async () => {
+    const shouldLoadSwiper = document.querySelector(
+        ".mySwiper, #sezione-carosello-1 .swiper-verticale-1, #ciliegio-ev-swiper-container, #eventi_swiper_principale",
     );
-    const confirmPasswordInput = document.querySelector(
-        "#password_confirmation",
-    );
-    const eyeIconConfirm = document.querySelector("#eyeIconConfirm");
 
-    if (toggleConfirmPassword && confirmPasswordInput && eyeIconConfirm) {
-        toggleConfirmPassword.addEventListener("click", function () {
-            const type =
-                confirmPasswordInput.getAttribute("type") === "password"
-                    ? "text"
-                    : "password";
-            confirmPasswordInput.setAttribute("type", type);
-            // Cambia l'icona FontAwesome
-            eyeIconConfirm.classList.toggle("fa-eye");
-            eyeIconConfirm.classList.toggle("fa-eye-slash");
-        });
+    if (!shouldLoadSwiper) {
+        return;
     }
 
-    // --- DELETE CONFIRM (replaces inline onclick) ---
-    document.querySelectorAll("[data-confirm]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-            if (!confirm(btn.dataset.confirm)) {
-                e.preventDefault();
-            }
-        });
-    });
+    const [{ default: Swiper }] = await Promise.all([
+        import("swiper/bundle"),
+        import("swiper/css/bundle"),
+    ]);
 
-    // --- LOGOUT LINK (replaces inline onclick) ---
-    const logoutLink = document.getElementById("logout-link");
-    if (logoutLink) {
-        logoutLink.addEventListener("click", (e) => {
-            e.preventDefault();
-            document.getElementById("form-logout").submit();
-        });
+    window.Swiper = Swiper;
+
+    initHomeSwiper(Swiper);
+    initStanzeHeroSwiper(Swiper);
+    initEventiSwipers(Swiper);
+};
+
+const loadEditorIfNeeded = async () => {
+    const editorInput = document.querySelector("#content");
+    const editorElement = document.querySelector("#content-editor");
+
+    if (!editorInput || !editorElement) {
+        return;
     }
 
-    // --- HERO VIDEO PAUSE / PLAY ---
-    const heroVideo = document.getElementById("hero-video");
-    const pauseBtn = document.getElementById("hero-video-pause");
-    if (heroVideo && pauseBtn) {
-        const iconEl = pauseBtn.querySelector("i");
-        const pauseLabel = pauseBtn.getAttribute("aria-label");
-        const playLabel = pauseBtn.dataset.playLabel || "Play video";
+    const [{ default: ClassicEditor }] = await Promise.all([
+        import("@ckeditor/ckeditor5-build-classic"),
+    ]);
 
-        pauseBtn.addEventListener("click", () => {
-            if (heroVideo.paused) {
-                heroVideo.play();
-                iconEl.className = "fa-solid fa-pause";
-                pauseBtn.setAttribute("aria-label", pauseLabel);
-            } else {
-                heroVideo.pause();
-                iconEl.className = "fa-solid fa-play";
-                pauseBtn.setAttribute("aria-label", playLabel);
-            }
+    ClassicEditor.create(editorElement, {
+        toolbar: [
+            "heading",
+            "|",
+            "bold",
+            "italic",
+            "link",
+            "bulletedList",
+            "numberedList",
+            "blockQuote",
+            "undo",
+            "redo",
+        ],
+    })
+        .then((editor) => {
+            editor.setData(editorInput.value || "");
+            editor.model.document.on("change:data", () => {
+                editorInput.value = editor.getData();
+            });
+        })
+        .catch((error) => {
+            console.error("CKEditor initialization failed", error);
         });
-    }
+};
+
+onReady(() => {
+    initNavbarScroll();
+    initOffcanvasBodyLock();
+    initPasswordToggles();
+    initDeleteConfirm();
+    initLogoutLink();
+    initHeroVideoControl();
+
+    void Promise.all([
+        loadAosIfNeeded(),
+        loadSwiperIfNeeded(),
+        loadEditorIfNeeded(),
+    ]);
 });

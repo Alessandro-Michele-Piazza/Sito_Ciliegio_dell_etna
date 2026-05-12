@@ -74,11 +74,13 @@
                     <div class="riz-img-stack">
                         <div class="riz-img-main">
                             <img src="{{ asset('media/tagliata_di_carne.webp') }}" alt="{{ __('ui.Ristorante') }}"
-                                class="riz-img shadow" loading="lazy">
+                                class="riz-img shadow" loading="eager" fetchpriority="high" decoding="async"
+                                width="1004" height="1004">
                         </div>
                         <div class="riz-img-accent">
                             <img src="{{ asset('media/foto(6).webp') }}" alt="{{ __('ui.Piatti_Tipici') }}"
-                                class="riz-img shadow-sm" loading="lazy">
+                                class="riz-img shadow-sm" loading="lazy" decoding="async" width="1600"
+                                height="1600">
                         </div>
                     </div>
                 </div>
@@ -108,12 +110,13 @@
                     <div class="riz-img-stack riz-img-stack-reverse">
                         <div class="riz-img-main">
                             <img src="{{ asset('media/pizza_4.webp') }}" alt="{{ __('ui.Pizzeria') }}"
-                                class="riz-img shadow" loading="lazy">
+                                class="riz-img shadow" loading="lazy" decoding="async" width="1600"
+                                height="1600">
                         </div>
                         <div class="riz-img-accent riz-img-accent-right">
                             <img src="{{ asset('media/pizza_3.webp') }}"
                                 alt="{{ __('ui.ristorazione_pizza_tradizionale') }}" class="riz-img shadow-sm"
-                                loading="lazy">
+                                loading="lazy" decoding="async" width="900" height="900">
                         </div>
                     </div>
                 </div>
@@ -123,7 +126,7 @@
                     <div class="riz-text-block riz-text-right">
                         <div class="riz-badge-line">
                             <img src="{{ asset('media/agripizza.webp') }}" alt="Agripizza" class="riz-agripizza-logo"
-                                loading="lazy">
+                                loading="lazy" decoding="async" width="985" height="254">
                         </div>
                         {{-- <h2 class="riz-title">
                             {{ __('ui.ristorazione_pizzeria_titolo_1') }}

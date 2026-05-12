@@ -44,7 +44,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_1_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_1.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_etna') }}">
+                            alt="{{ __('ui.exp_alt_etna') }}" loading="eager" fetchpriority="high"
+                            decoding="async" width="1600" height="1068">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -99,7 +100,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etnaland_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etnaland.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_etnaland') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_etnaland') }}" loading="lazy" decoding="async"
+                            width="1200" height="850">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -154,7 +156,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/parco_avventura_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/parco_avventura.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_parco_avventura') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_parco_avventura') }}" loading="lazy" decoding="async"
+                            width="1470" height="828">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -210,7 +213,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/alcantara_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/alcantara.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_alcantara') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_alcantara') }}" loading="lazy" decoding="async"
+                            width="1600" height="900">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -266,7 +270,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/taormina_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/taormina.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_taormina') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_taormina') }}" loading="lazy" decoding="async"
+                            width="1600" height="1072">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -322,7 +327,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_quad_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_quad.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_quad') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_quad') }}" loading="lazy" decoding="async"
+                            width="1280" height="904">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -378,7 +384,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_bici_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_bici.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_ebike') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_ebike') }}" loading="lazy" decoding="async"
+                            width="1920" height="1280">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -434,7 +441,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/asini_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/asini.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_asini') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_asini') }}" loading="lazy" decoding="async"
+                            width="1600" height="1068">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -490,7 +498,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/delfini_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/delfini.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_delfini') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_delfini') }}" loading="lazy" decoding="async"
+                            width="1600" height="904">
                     </picture>
                 </div>
                 <!-- Testo -->
@@ -553,7 +562,8 @@
                         <source media="(max-width: 767px)" srcset="{{ asset('media/etna_scii_tel.webp') }}"
                             class="w-full h-screen object-cover">
                         <img src="{{ asset('media/etna_scii.webp') }}" class="img-scacchiera-custom"
-                            alt="{{ __('ui.exp_alt_sci') }}" loading="lazy">
+                            alt="{{ __('ui.exp_alt_sci') }}" loading="lazy" decoding="async"
+                            width="1600" height="1066">
                     </picture>
                 </div>
                 <!-- Testo -->

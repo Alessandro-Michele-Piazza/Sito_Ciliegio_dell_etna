@@ -49,10 +49,12 @@
                         <picture>
                             <source media="(max-width: 576px)" srcset="{{ asset('media/laurea_pc.webp') }}">
                             <img id="ev-intro-img-main" src="{{ asset('media/laurea_pc.webp') }}"
-                                alt="{{ __('ui.ev_img_alt_festa') }}" loading="lazy">
+                                alt="{{ __('ui.ev_img_alt_festa') }}" loading="eager" fetchpriority="high"
+                                decoding="async" width="1592" height="1592">
                         </picture>
                         <img id="ev-intro-img-accent" src="{{ asset('media/laurea_pc (2).webp') }}"
-                            alt="{{ __('ui.ev_img_alt_dettaglio') }}" loading="lazy">
+                            alt="{{ __('ui.ev_img_alt_dettaglio') }}" loading="lazy" decoding="async"
+                            width="1600" height="1600">
                     </div>
                 </div>
             </div>
@@ -115,7 +117,8 @@
                     <picture>
                         <source media="(max-width: 576px)" srcset="{{ asset('media/18°compl_pc.webp') }}">
                         <img id="ev-gallery-img" src="{{ asset('media/18°compl_pc.webp') }}"
-                            alt="{{ __('ui.ev_img_alt_location') }}" loading="lazy">
+                            alt="{{ __('ui.ev_img_alt_location') }}" loading="lazy" decoding="async"
+                            width="1024" height="1024">
                     </picture>
                 </div>
                 <div class="col-lg-6 d-flex align-items-center justify-content-center" data-aos="fade-left"
@@ -159,7 +162,8 @@
                         <div id="eventi_card_overlay_{{ $i }}" class="eventi-overlay">
                             <img src="{{ asset('media/foto_evento(' . $i . ').webp') }}"
                                 id="eventi_foto_item_{{ $i }}"
-                                alt="{{ __('ui.ev_img_alt_gallery') }} {{ $i }}" />
+                                alt="{{ __('ui.ev_img_alt_gallery') }} {{ $i }}" loading="lazy" decoding="async"
+                                width="1200" height="1200" />
                         </div>
                     </div>
                 @endfor

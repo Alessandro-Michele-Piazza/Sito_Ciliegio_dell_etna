@@ -6,6 +6,7 @@ use App\Http\Controllers\MenuPizzeriaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PublicController;
 use App\Models\Post;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Route multilingua con URL tradotti per ogni lingua.
@@ -48,15 +49,37 @@ foreach ($supportedLocales as $locale) {
 }
 
 // Serve uploaded files from storage without requiring a symlink
-Route::get('/uploads/{path}', function (string $path) {
+Route::get('/uploads/{path}', function (Request $request, string $path) {
     if (str_contains($path, '..')) {
         abort(403);
     }
+
     $fullPath = storage_path('app/public/' . $path);
     if (!is_file($fullPath)) {
         abort(404);
     }
-    return response()->file($fullPath);
+
+    $lastModified = filemtime($fullPath) ?: time();
+    $etag = '"' . md5($fullPath . '|' . filesize($fullPath) . '|' . $lastModified) . '"';
+    $lastModifiedHttp = gmdate('D, d M Y H:i:s', $lastModified) . ' GMT';
+
+    $headers = [
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+        'ETag' => $etag,
+        'Last-Modified' => $lastModifiedHttp,
+        'Vary' => 'Accept-Encoding',
+    ];
+
+    if ($request->headers->get('If-None-Match') === $etag) {
+        return response('', 304, $headers);
+    }
+
+    $ifModifiedSince = $request->headers->get('If-Modified-Since');
+    if ($ifModifiedSince && strtotime($ifModifiedSince) >= $lastModified) {
+        return response('', 304, $headers);
+    }
+
+    return response()->file($fullPath, $headers);
 })->where('path', '.*')->name('uploads.serve');
 
 // Redirect root al locale di default (italiano)

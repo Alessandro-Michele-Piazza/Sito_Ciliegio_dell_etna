@@ -1,7 +1,8 @@
 <nav class="navbar " id="navbar">
     <div class="navbar-left d-none d-md-block">
         <a class="navbar-brand" href="{{ localized_route('home') }}">
-            <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo Il Ciliegio dell'Etna" class="icona_navbar">
+            <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo Il Ciliegio dell'Etna" class="icona_navbar"
+                width="425" height="586" decoding="async" fetchpriority="high">
         </a>
     </div>
 
@@ -23,7 +24,8 @@
 
     <div class="offcanvas-header">
         <a href="{{ localized_route('home') }}">
-            <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo" class="offcanvas-logo">
+            <img src="{{ asset('images/logo_ciliegio.webp') }}" alt="Logo" class="offcanvas-logo" width="425"
+                height="586" decoding="async">
         </a>
         <button type="button" class="btn-close-offcanvas" data-bs-dismiss="offcanvas" aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
