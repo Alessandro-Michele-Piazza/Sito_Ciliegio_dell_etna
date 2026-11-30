@@ -52,8 +52,9 @@ test('gli admin vedono pagina, voce della sidebar e sezione in home anche senza 
 
     $this->actingAs($admin)->get('/it/festivita')
         ->assertOk()
-        ->assertSee('Gestione festività')
-        ->assertSee('Nuova festività');
+        ->assertSee(route('festivita.edit'), false)
+        ->assertSee('GESTISCI FESTIVITÀ')
+        ->assertDontSee('Nuova festività');
 
     $this->actingAs($admin)->get('/it')
         ->assertOk()
@@ -71,7 +72,8 @@ test('le festività attive compaiono nel carosello, in sidebar e in home sopra i
         ->assertSee($festivity->title)
         ->assertSee(route('uploads.serve', $festivity->left_image), false)
         ->assertSee(route('uploads.serve', $festivity->right_image), false)
-        ->assertDontSee('Gestione festività');
+        ->assertDontSee('GESTISCI FESTIVITÀ')
+        ->assertDontSee(route('festivita.edit'), false);
 
     $home = $this->get('/it')->assertOk()->assertSee('Scopri le festività')
         ->assertSee('media/festivita_pc.webp', false)
@@ -288,7 +290,7 @@ test('nel pannello il titolo sta sopra le immagini e c\'è un solo pulsante di s
     $festivity = makeFestivity();
     $id = $festivity->id;
 
-    $html = $this->actingAs($admin)->get('/it/festivita')->assertOk()->getContent();
+    $html = $this->actingAs($admin)->get(route('festivita.edit'))->assertOk()->getContent();
 
     expect(strpos($html, "items[{$id}][title]"))->toBeLessThan(strpos($html, "items[{$id}][left_image]"))
         ->and(substr_count($html, 'Salva tutte le modifiche'))->toBe(1)
@@ -299,6 +301,7 @@ test('nel pannello il titolo sta sopra le immagini e c\'è un solo pulsante di s
 test('i visitatori non possono gestire le festività', function () {
     $festivity = makeFestivity();
 
+    $this->get(route('festivita.edit'))->assertRedirect(route('login'));
     $this->put(route('festivita.save'), ['items' => [$festivity->id => ['title' => 'x']]])
         ->assertRedirect(route('login'));
     $this->delete(route('festivita.destroy', $festivity))->assertRedirect(route('login'));
@@ -322,7 +325,7 @@ test('senza la tabella delle festività il sito continua a funzionare', function
     $this->get('/sitemap.xml')->assertOk()->assertDontSee('/it/festivita', false);
 
     $admin = User::factory()->create();
-    $this->actingAs($admin)->get('/it/festivita')
+    $this->actingAs($admin)->get(route('festivita.edit'))
         ->assertOk()
         ->assertSee('migrazioni da eseguire');
 });
@@ -334,4 +337,25 @@ test('con la tabella creata ma senza il campo titolo la funzione resta spenta', 
 
     expect(Festivity::isReady())->toBeFalse();
     $this->get('/it')->assertOk()->assertDontSee('Scopri le festività');
+});
+
+// ── Pannello di gestione ─────────────────────────────
+
+test('l\'admin vede nel pannello il form e tutte le festività, anche quelle scadute', function () {
+    Cache::put('festivities_purge_lock', true, 3600); // nessuna pulizia automatica durante il test
+    $admin = User::factory()->create();
+    $active = makeFestivity(['title' => 'Natale']);
+    $expired = makeFestivity([
+        'title' => 'Ferragosto',
+        'expires_on' => Carbon::now('Europe/Rome')->subDay()->toDateString(),
+    ]);
+
+    $this->actingAs($admin)->get(route('festivita.edit'))
+        ->assertOk()
+        ->assertSee('Gestione festività')
+        ->assertSee('Nuova festività')
+        ->assertSee('festivita-admin-form', false)
+        ->assertSee($active->title)
+        ->assertSee($expired->title)
+        ->assertSee('Scaduta il');
 });

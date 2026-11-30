@@ -220,6 +220,8 @@ Route::middleware(['auth'])->group(function () {
 
 // Area riservata (Admin): caricamento, modifica ed eliminazione delle coppie di immagini
 Route::middleware(['auth'])->group(function () {
+    // Pannello di gestione (raggiungibile dal pulsante flottante nella pagina Festività)
+    Route::get('/admin/festivita', [FestivityController::class, 'edit'])->name('festivita.edit');
     // Salvataggio globale: nuova festività + modifiche a tutte quelle esistenti
     Route::put('/admin/festivita', [FestivityController::class, 'save'])->name('festivita.save');
     Route::delete('/admin/festivita/{festivity}', [FestivityController::class, 'destroy'])->name('festivita.destroy');

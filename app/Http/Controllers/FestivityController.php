@@ -29,13 +29,22 @@ class FestivityController extends Controller
             return redirect(localized_route('home'));
         }
 
-        return view('festivita', [
-            'festivities' => $festivities,
-            // Per l'admin: tutte le festività salvate (anche quelle già scadute ma non ancora ripulite)
-            'managed' => auth()->check() && Festivity::isReady()
-                ? Festivity::query()->ordered()->get()
-                : collect(),
-            'schemaReady' => Festivity::isReady(),
+        return view('festivita', ['festivities' => $festivities]);
+    }
+
+    /**
+     * Pannello di gestione (solo admin, rotta protetta da "auth").
+     */
+    public function edit(): View
+    {
+        Festivity::purgeExpiredThrottled();
+
+        $schemaReady = Festivity::isReady();
+
+        return view('festivita-edit', [
+            // Tutte le festività salvate (anche quelle già scadute ma non ancora ripulite)
+            'managed' => $schemaReady ? Festivity::query()->ordered()->get() : collect(),
+            'schemaReady' => $schemaReady,
         ]);
     }
 
