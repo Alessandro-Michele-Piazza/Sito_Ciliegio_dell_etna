@@ -96,180 +96,204 @@
                             La gestione delle festività sarà disponibile dopo l'aggiornamento del database (migrazioni da eseguire).
                         </div>
                     @else
-                        {{-- Nuova festività --}}
-                        @php $createErrors = $errors->festivityCreate; @endphp
-                        <form action="{{ route('festivita.store') }}" method="POST" enctype="multipart/form-data"
-                            class="festivita-admin__new p-3 p-md-4 rounded-4 mb-4">
+                        {{--
+                            Un unico form per tutto: nuova festività (opzionale) e modifiche a quelle esistenti,
+                            con un solo pulsante "Salva tutte le modifiche". Le eliminazioni usano form separati
+                            (in fondo, fuori da questo form) collegati ai pulsanti tramite l'attributo "form".
+                        --}}
+                        <form id="festivita-admin-form" action="{{ route('festivita.save') }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
-                            <h3 class="h6 text-uppercase fw-bold text-muted mb-3">Nuova festività</h3>
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <label for="new-title" class="form-label fw-semibold">Titolo</label>
-                                    <input type="text" name="title" id="new-title" maxlength="120" required
-                                        value="{{ $createErrors->any() ? old('title') : '' }}"
-                                        placeholder="Es. Pranzo di Natale 2026"
-                                        class="form-control @if ($createErrors->has('title')) is-invalid @endif">
-                                    @foreach ($createErrors->get('title') as $message)
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @endforeach
-                                    <div class="form-text">Mostrato sopra la coppia di immagini.</div>
+                            @method('PUT')
+
+                            @if ($errors->any())
+                                <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    Nessuna modifica è stata salvata: correggi i campi evidenziati e salva di nuovo
+                                    (le immagini selezionate vanno riselezionate).
                                 </div>
-                                <div class="col-md-6">
-                                    <label for="new-left-image" class="form-label fw-semibold">Immagine sinistra</label>
-                                    <input type="file" name="left_image" id="new-left-image" accept="{{ $mimesAccept }}" required
-                                        class="form-control @if ($createErrors->has('left_image')) is-invalid @endif">
-                                    @foreach ($createErrors->get('left_image') as $message)
-                                        <div class="invalid-feedback">{{ $message }}</div>
+                            @endif
+
+                            {{-- Nuova festività (opzionale) --}}
+                            <div class="festivita-admin__new p-3 p-md-4 rounded-4 mb-4">
+                                <h3 class="h6 text-uppercase fw-bold text-muted mb-1">Nuova festività</h3>
+                                <p class="small text-muted mb-3">Lascia vuoto se non devi aggiungerne una.</p>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="new-title" class="form-label fw-semibold">Titolo</label>
+                                        <input type="text" name="new[title]" id="new-title" maxlength="120"
+                                            value="{{ old('new.title') }}" placeholder="Es. Pranzo di Natale 2026"
+                                            class="form-control @error('new.title') is-invalid @enderror">
+                                        @error('new.title')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    @foreach (\App\Models\Festivity::SIDES as $side)
+                                        <div class="col-md-6">
+                                            <label for="new-{{ $side }}-image" class="form-label fw-semibold">
+                                                Immagine {{ $side === 'left' ? 'sinistra' : 'destra' }}
+                                            </label>
+                                            <input type="file" name="new[{{ $side }}_image]" id="new-{{ $side }}-image"
+                                                accept="{{ $mimesAccept }}"
+                                                class="form-control @error('new.' . $side . '_image') is-invalid @enderror">
+                                            @error('new.' . $side . '_image')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
                                     @endforeach
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="new-right-image" class="form-label fw-semibold">Immagine destra</label>
-                                    <input type="file" name="right_image" id="new-right-image" accept="{{ $mimesAccept }}" required
-                                        class="form-control @if ($createErrors->has('right_image')) is-invalid @endif">
-                                    @foreach ($createErrors->get('right_image') as $message)
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @endforeach
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="new-expires-on" class="form-label fw-semibold">Data di scadenza
-                                        <span class="text-muted fw-normal">(opzionale)</span></label>
-                                    <input type="date" name="expires_on" id="new-expires-on" min="{{ $today }}"
-                                        value="{{ $createErrors->any() ? old('expires_on') : '' }}"
-                                        class="form-control @if ($createErrors->has('expires_on')) is-invalid @endif">
-                                    @foreach ($createErrors->get('expires_on') as $message)
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @endforeach
-                                    <div class="form-text">Ultimo giorno in cui la festività resta visibile.</div>
-                                </div>
-                                <div class="col-md-6 d-flex align-items-end">
-                                    <button type="submit" class="btn btn-success rounded-pill shadow w-100">
-                                        <i class="fas fa-cloud-upload-alt me-2"></i>Pubblica festività
-                                    </button>
+                                    <div class="col-md-6">
+                                        <label for="new-expires-on" class="form-label fw-semibold">Data di scadenza
+                                            <span class="text-muted fw-normal">(opzionale)</span></label>
+                                        <input type="date" name="new[expires_on]" id="new-expires-on" min="{{ $today }}"
+                                            value="{{ old('new.expires_on') }}"
+                                            class="form-control @error('new.expires_on') is-invalid @enderror">
+                                        @error('new.expires_on')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                        <div class="form-text">Ultimo giorno in cui la festività resta visibile.</div>
+                                    </div>
                                 </div>
                             </div>
-                        </form>
 
-                        {{-- Festività esistenti --}}
-                        <h3 class="h6 text-uppercase fw-bold text-muted mb-3">Festività caricate ({{ $managed->count() }})</h3>
+                            {{-- Festività esistenti --}}
+                            <h3 class="h6 text-uppercase fw-bold text-muted mb-1">Festività caricate ({{ $managed->count() }})</h3>
+                            @if ($managed->isNotEmpty())
+                                <p class="small text-muted mb-3">
+                                    Le eliminazioni sono immediate: salva prima le altre modifiche.
+                                </p>
+                            @endif
 
-                        @forelse ($managed as $festivity)
-                            @php $bag = $errors->{'festivity' . $festivity->id}; @endphp
-                            <div class="card festivita-admin__item border-0 shadow-sm rounded-4 mb-3">
-                                <div class="card-body p-3 p-md-4">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                                        <span class="fw-semibold scritta_verde_scuro">
-                                            {{ $festivity->title ?: 'Festività #' . $loop->iteration . ' (senza titolo)' }}
-                                            @if ($festivity->expires_on)
-                                                <span class="badge rounded-pill ms-1 {{ $festivity->expires_on->toDateString() < $today ? 'text-bg-danger' : 'text-bg-light border' }}">
-                                                    <i class="far fa-calendar-alt me-1"></i>
-                                                    {{ $festivity->expires_on->toDateString() < $today ? 'Scaduta il' : 'Visibile fino al' }}
-                                                    {{ $festivity->expires_on->format('d/m/Y') }}
-                                                </span>
-                                            @else
-                                                <span class="badge rounded-pill text-bg-light border ms-1">Nessuna scadenza</span>
-                                            @endif
-                                        </span>
-                                        <form action="{{ route('festivita.destroy', $festivity) }}" method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill"
+                            @forelse ($managed as $festivity)
+                                @php
+                                    $id = $festivity->id;
+                                    $isExpired = $festivity->expires_on && $festivity->expires_on->toDateString() < $today;
+                                @endphp
+                                <div class="card festivita-admin__item border-0 shadow-sm rounded-4 mb-3">
+                                    <div class="card-body p-3 p-md-4">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                            <span class="small fw-semibold text-muted text-uppercase">
+                                                Festività {{ $loop->iteration }}
+                                                @if ($festivity->expires_on)
+                                                    <span class="badge rounded-pill ms-1 {{ $isExpired ? 'text-bg-danger' : 'text-bg-light border' }}">
+                                                        <i class="far fa-calendar-alt me-1"></i>
+                                                        {{ $isExpired ? 'Scaduta il' : 'Visibile fino al' }}
+                                                        {{ $festivity->expires_on->format('d/m/Y') }}
+                                                    </span>
+                                                @else
+                                                    <span class="badge rounded-pill text-bg-light border ms-1">Nessuna scadenza</span>
+                                                @endif
+                                            </span>
+                                            <button type="submit" form="festivita-delete-{{ $id }}"
+                                                class="btn btn-sm btn-outline-danger rounded-pill"
                                                 data-confirm="Eliminare l'intera festività (entrambe le immagini)?">
                                                 <i class="fas fa-trash-alt me-1"></i>Elimina coppia
                                             </button>
-                                        </form>
-                                    </div>
+                                        </div>
 
-                                    <div class="row g-3">
-                                        @foreach (\App\Models\Festivity::SIDES as $side)
-                                            @php $path = $festivity->imagePath($side); @endphp
-                                            <div class="col-6">
-                                                <div class="festivita-admin__thumb">
-                                                    @if ($path)
-                                                        <img src="{{ route('uploads.serve', $path) }}"
-                                                            alt="Immagine {{ $side === 'left' ? 'sinistra' : 'destra' }}" loading="lazy">
-                                                    @else
-                                                        <span class="text-muted small"><i class="far fa-image me-1"></i>Nessuna immagine</span>
-                                                    @endif
-                                                </div>
-                                                <div class="d-flex justify-content-between align-items-center mt-2">
-                                                    <span class="small text-muted">{{ $side === 'left' ? 'Sinistra' : 'Destra' }}</span>
-                                                    @if ($path)
-                                                        <form action="{{ route('festivita.destroy_image', [$festivity, $side]) }}"
-                                                            method="POST" class="d-inline">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                                aria-label="Elimina immagine {{ $side === 'left' ? 'sinistra' : 'destra' }}"
+                                        {{-- Titolo, sopra le immagini --}}
+                                        <div class="mb-3">
+                                            <label for="f{{ $id }}-title" class="form-label fw-semibold">Titolo</label>
+                                            <input type="text" name="items[{{ $id }}][title]" id="f{{ $id }}-title"
+                                                maxlength="120" required
+                                                value="{{ old('items.' . $id . '.title', $festivity->title) }}"
+                                                class="form-control @error('items.' . $id . '.title') is-invalid @enderror">
+                                            @error('items.' . $id . '.title')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        {{-- Immagini: anteprima, sostituzione ed eliminazione --}}
+                                        <div class="row g-3">
+                                            @foreach (\App\Models\Festivity::SIDES as $side)
+                                                @php
+                                                    $path = $festivity->imagePath($side);
+                                                    $sideLabel = $side === 'left' ? 'sinistra' : 'destra';
+                                                    $field = 'items.' . $id . '.' . $side . '_image';
+                                                @endphp
+                                                <div class="col-md-6">
+                                                    <div class="festivita-admin__thumb">
+                                                        @if ($path)
+                                                            <img src="{{ route('uploads.serve', $path) }}"
+                                                                alt="Immagine {{ $sideLabel }}" loading="lazy">
+                                                        @else
+                                                            <span class="text-muted small"><i class="far fa-image me-1"></i>Nessuna immagine</span>
+                                                        @endif
+                                                    </div>
+                                                    <div class="d-flex justify-content-between align-items-center mt-2 mb-1">
+                                                        <label for="f{{ $id }}-{{ $side }}" class="form-label small mb-0">
+                                                            {{ $path ? 'Sostituisci' : 'Carica' }} immagine {{ $sideLabel }}
+                                                        </label>
+                                                        @if ($path)
+                                                            <button type="submit" form="festivita-delete-{{ $id }}-{{ $side }}"
+                                                                class="btn btn-sm btn-outline-danger"
+                                                                aria-label="Elimina immagine {{ $sideLabel }}"
                                                                 data-confirm="Eliminare questa immagine?">
                                                                 <i class="fas fa-trash-alt" aria-hidden="true"></i>
                                                             </button>
-                                                        </form>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-
-                                    {{-- Modifica titolo, sostituzione immagini e data di scadenza --}}
-                                    <form action="{{ route('festivita.update', $festivity) }}" method="POST"
-                                        enctype="multipart/form-data" class="mt-3 pt-3 border-top">
-                                        @csrf
-                                        @method('PUT')
-                                        <div class="row g-2 align-items-end">
-                                            <div class="col-12">
-                                                <label for="f{{ $festivity->id }}-title" class="form-label small mb-1">Titolo</label>
-                                                <input type="text" name="title" id="f{{ $festivity->id }}-title" maxlength="120" required
-                                                    value="{{ $bag->any() ? old('title') : $festivity->title }}"
-                                                    class="form-control form-control-sm @if ($bag->has('title')) is-invalid @endif">
-                                                @foreach ($bag->get('title') as $message)
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @endforeach
-                                            </div>
-                                            @foreach (\App\Models\Festivity::SIDES as $side)
-                                                <div class="col-md-4">
-                                                    <label for="f{{ $festivity->id }}-{{ $side }}" class="form-label small mb-1">
-                                                        {{ $festivity->imagePath($side) ? 'Sostituisci' : 'Carica' }}
-                                                        {{ $side === 'left' ? 'sinistra' : 'destra' }}
-                                                    </label>
-                                                    <input type="file" name="{{ $side }}_image" id="f{{ $festivity->id }}-{{ $side }}"
-                                                        accept="{{ $mimesAccept }}"
-                                                        class="form-control form-control-sm @if ($bag->has($side . '_image')) is-invalid @endif">
-                                                    @foreach ($bag->get($side . '_image') as $message)
+                                                        @endif
+                                                    </div>
+                                                    <input type="file" name="items[{{ $id }}][{{ $side }}_image]"
+                                                        id="f{{ $id }}-{{ $side }}" accept="{{ $mimesAccept }}"
+                                                        class="form-control form-control-sm @error($field) is-invalid @enderror">
+                                                    @error($field)
                                                         <div class="invalid-feedback">{{ $message }}</div>
-                                                    @endforeach
+                                                    @enderror
                                                 </div>
                                             @endforeach
-                                            <div class="col-md-2">
-                                                <label for="f{{ $festivity->id }}-expires" class="form-label small mb-1">Scadenza</label>
-                                                <input type="date" name="expires_on" id="f{{ $festivity->id }}-expires"
-                                                    min="{{ $today }}" value="{{ $festivity->expires_on?->toDateString() }}"
-                                                    class="form-control form-control-sm @if ($bag->has('expires_on')) is-invalid @endif">
-                                                @foreach ($bag->get('expires_on') as $message)
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @endforeach
-                                            </div>
-                                            <div class="col-md-2">
-                                                <button type="submit" class="btn btn-sm btn-success rounded-pill w-100">
-                                                    <i class="fas fa-save me-1"></i>Salva
-                                                </button>
-                                            </div>
                                         </div>
-                                    </form>
+
+                                        <div class="mt-3" style="max-width: 16rem">
+                                            <label for="f{{ $id }}-expires" class="form-label small mb-1">Data di scadenza</label>
+                                            <input type="date" name="items[{{ $id }}][expires_on]" id="f{{ $id }}-expires"
+                                                value="{{ old('items.' . $id . '.expires_on', $festivity->expires_on?->toDateString()) }}"
+                                                class="form-control form-control-sm @error('items.' . $id . '.expires_on') is-invalid @enderror">
+                                            @error('items.' . $id . '.expires_on')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
                                 </div>
+                            @empty
+                                <p class="text-muted">
+                                    Nessuna festività caricata: finché la pagina è vuota, la voce "Festività" e la sezione in
+                                    home sono visibili solo a te.
+                                </p>
+                            @endforelse
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-success btn-lg rounded-pill shadow">
+                                    <i class="fas fa-save me-2"></i>Salva tutte le modifiche
+                                </button>
                             </div>
-                        @empty
-                            <p class="text-muted mb-0">
-                                Nessuna festività caricata: finché la pagina è vuota, la voce "Festività" e la sezione in
-                                home sono visibili solo a te.
-                            </p>
-                        @endforelse
+                        </form>
+
+                        {{-- Form di eliminazione (fuori dal form principale: i form non possono essere annidati) --}}
+                        @foreach ($managed as $festivity)
+                            <form id="festivita-delete-{{ $festivity->id }}" method="POST" class="d-none"
+                                action="{{ route('festivita.destroy', $festivity) }}">
+                                @csrf
+                                @method('DELETE')
+                            </form>
+                            @foreach (\App\Models\Festivity::SIDES as $side)
+                                @if ($festivity->imagePath($side))
+                                    <form id="festivita-delete-{{ $festivity->id }}-{{ $side }}" method="POST" class="d-none"
+                                        action="{{ route('festivita.destroy_image', [$festivity, $side]) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                    </form>
+                                @endif
+                            @endforeach
+                        @endforeach
                     @endif
                 </div>
             </section>
 
-            <a href="#gestione-festivita" class="btn btn-warning edit-fab shadow">
-                🔧 GESTISCI FESTIVITÀ
-            </a>
+            @if ($schemaReady)
+                {{-- Salvataggio globale, sempre a portata di mano mentre si scorre --}}
+                <button type="submit" form="festivita-admin-form" class="btn btn-warning edit-fab shadow">
+                    💾 SALVA TUTTO
+                </button>
+            @endif
         @endauth
     </div>
 </x-layout>

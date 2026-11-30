@@ -40,60 +40,87 @@ class FestivityController extends Controller
     }
 
     /**
-     * Nuova festività: entrambe le immagini obbligatorie.
+     * Salvataggio globale del pannello admin, con un solo pulsante:
+     *  - new[...]          nuova festività (opzionale: se compilata servono titolo e due immagini)
+     *  - items[id][...]    modifiche alle festività esistenti (titolo, sostituzione immagini, scadenza)
+     *
+     * Se un campo non è valido non viene salvato nulla.
      */
-    public function store(Request $request): RedirectResponse
+    public function save(Request $request): RedirectResponse
     {
         abort_unless(Festivity::isReady(), 503, 'Migrazioni da eseguire.');
 
-        $validated = $request->validateWithBag('festivityCreate', [
-            'title' => ['required', 'string', 'max:120'],
-            'left_image' => ['required', ...$this->imageRules()],
-            'right_image' => ['required', ...$this->imageRules()],
-            'expires_on' => ['nullable', 'date', 'after_or_equal:' . Festivity::today()],
-        ], $this->messages());
+        $today = Festivity::today();
+        // Festività presenti nel form, indicizzate per id (quelle eliminate nel frattempo vengono ignorate)
+        $submitted = Festivity::query()
+            ->whereIn('id', array_map('intval', array_keys((array) $request->input('items', []))))
+            ->get()
+            ->keyBy('id');
 
-        Festivity::create([
-            'title' => $this->cleanTitle($validated['title']),
-            'left_image' => $this->storeImage($request->file('left_image')),
-            'right_image' => $this->storeImage($request->file('right_image')),
-            'expires_on' => $validated['expires_on'] ?? null,
-        ]);
-
-        return back()->with('success', 'Festività pubblicata.');
-    }
-
-    /**
-     * Modifica: sostituzione di una o entrambe le immagini e/o della data di scadenza.
-     */
-    public function update(Request $request, Festivity $festivity): RedirectResponse
-    {
-        $validated = $request->validateWithBag('festivity' . $festivity->id, [
-            'title' => ['required', 'string', 'max:120'],
-            'left_image' => ['nullable', ...$this->imageRules()],
-            'right_image' => ['nullable', ...$this->imageRules()],
-            'expires_on' => ['nullable', 'date', 'after_or_equal:' . Festivity::today()],
-        ], $this->messages());
-
-        $oldPaths = [];
-        foreach (Festivity::SIDES as $side) {
-            $file = $request->file($side . '_image');
-            if ($file) {
-                $oldPaths[] = $festivity->imagePath($side);
-                $festivity->{$side . '_image'} = $this->storeImage($file);
-            }
+        $rules = [];
+        foreach ($submitted as $id => $festivity) {
+            $rules["items.$id.title"] = ['required', 'string', 'max:120'];
+            $rules["items.$id.left_image"] = ['nullable', ...$this->imageRules()];
+            $rules["items.$id.right_image"] = ['nullable', ...$this->imageRules()];
+            $rules["items.$id.expires_on"] = [
+                'nullable',
+                'date',
+                // Una data già passata è ammessa solo se non è stata cambiata
+                // (festività scaduta non ancora ripulita): non blocca il salvataggio delle altre.
+                function (string $attribute, mixed $value, \Closure $fail) use ($festivity, $today) {
+                    if ($value && $value !== $festivity->expires_on?->toDateString() && $value < $today) {
+                        $fail('La data di scadenza non può essere nel passato.');
+                    }
+                },
+            ];
         }
 
-        $festivity->title = $this->cleanTitle($validated['title']);
-        $festivity->expires_on = $validated['expires_on'] ?? null;
-        $festivity->save();
+        $hasNew = filled($request->input('new.title'))
+            || filled($request->input('new.expires_on'))
+            || $request->hasFile('new.left_image')
+            || $request->hasFile('new.right_image');
+
+        if ($hasNew) {
+            $rules['new.title'] = ['required', 'string', 'max:120'];
+            $rules['new.left_image'] = ['required', ...$this->imageRules()];
+            $rules['new.right_image'] = ['required', ...$this->imageRules()];
+            $rules['new.expires_on'] = ['nullable', 'date', 'after_or_equal:' . $today];
+        }
+
+        $validated = $request->validate($rules, $this->messages());
+
+        // Modifiche alle festività esistenti
+        $oldPaths = [];
+        foreach ($submitted as $id => $festivity) {
+            foreach (Festivity::SIDES as $side) {
+                $file = $request->file("items.$id.{$side}_image");
+                if ($file) {
+                    $oldPaths[] = $festivity->imagePath($side);
+                    $festivity->{$side . '_image'} = $this->storeImage($file);
+                }
+            }
+
+            $festivity->title = $this->cleanTitle($validated['items'][$id]['title']);
+            $festivity->expires_on = $validated['items'][$id]['expires_on'] ?? null;
+            $festivity->save();
+        }
+
+        // Nuova festività
+        if ($hasNew) {
+            Festivity::create([
+                'title' => $this->cleanTitle($validated['new']['title']),
+                'left_image' => $this->storeImage($request->file('new.left_image')),
+                'right_image' => $this->storeImage($request->file('new.right_image')),
+                'expires_on' => $validated['new']['expires_on'] ?? null,
+            ]);
+        }
 
         $oldPaths = array_filter($oldPaths);
         if ($oldPaths !== []) {
             Storage::disk('public')->delete($oldPaths);
         }
 
-        return back()->with('success', 'Festività aggiornata.');
+        return back()->with('success', $hasNew ? 'Modifiche salvate e nuova festività pubblicata.' : 'Modifiche salvate.');
     }
 
     /**
@@ -146,18 +173,29 @@ class FestivityController extends Controller
     {
         $maxMb = rtrim(rtrim(number_format(config('festivita.max_file_size_kb') / 1024, 1, ',', ''), '0'), ',');
 
-        return [
+        $messages = [
             'title.required' => 'Inserisci il titolo della festività.',
             'title.max' => 'Il titolo può contenere al massimo 120 caratteri.',
-            'left_image.required' => 'Carica l\'immagine di sinistra.',
-            'right_image.required' => 'Carica l\'immagine di destra.',
-            '*.uploaded' => 'Caricamento non riuscito (file troppo grande per il server?).',
-            '*.image' => 'Il file deve essere un\'immagine.',
-            '*.mimes' => 'Formati ammessi: ' . implode(', ', config('festivita.mimes')) . '.',
-            '*.max' => 'Ogni immagine può pesare al massimo ' . $maxMb . ' MB.',
+            '*_image.uploaded' => 'Caricamento non riuscito (file troppo grande per il server?).',
+            '*_image.image' => 'Il file deve essere un\'immagine.',
+            '*_image.mimes' => 'Formati ammessi: ' . implode(', ', config('festivita.mimes')) . '.',
+            '*_image.max' => 'Ogni immagine può pesare al massimo ' . $maxMb . ' MB.',
             'expires_on.date' => 'Data di scadenza non valida.',
             'expires_on.after_or_equal' => 'La data di scadenza non può essere nel passato.',
         ];
+
+        // Stessi messaggi per la nuova festività ("new.") e per quelle esistenti ("items.{id}.").
+        // In Laravel "*" non attraversa i punti, quindi servono entrambi i prefissi.
+        $result = [
+            'new.left_image.required' => 'Carica l\'immagine di sinistra.',
+            'new.right_image.required' => 'Carica l\'immagine di destra.',
+        ];
+        foreach ($messages as $key => $message) {
+            $result['new.' . $key] = $message;
+            $result['items.*.' . $key] = $message;
+        }
+
+        return $result;
     }
 
     private function cleanTitle(string $title): string

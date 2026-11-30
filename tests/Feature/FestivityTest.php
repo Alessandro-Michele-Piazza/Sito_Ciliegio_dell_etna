@@ -130,35 +130,6 @@ test('la pulizia avviene anche durante le visite, senza scheduler', function () 
 
 // ── Gestione admin ──────────────────────────────────
 
-test('l\'admin carica una nuova festività con due immagini e una scadenza', function () {
-    $admin = User::factory()->create();
-    $expires = Carbon::now('Europe/Rome')->addWeek()->toDateString();
-
-    $this->actingAs($admin)->post(route('festivita.store'), [
-        'title' => '  Pranzo di <b>Natale</b>  ',
-        'left_image' => UploadedFile::fake()->image('sx.jpg', 800, 1200),
-        'right_image' => UploadedFile::fake()->image('dx.png', 800, 1200),
-        'expires_on' => $expires,
-    ])->assertRedirect()->assertSessionHasNoErrors();
-
-    $festivity = Festivity::sole();
-    expect($festivity->expires_on->toDateString())->toBe($expires)
-        ->and($festivity->title)->toBe('Pranzo di Natale')
-        ->and($festivity->left_image)->toEndWith('.webp');
-    Storage::disk('public')->assertExists([$festivity->left_image, $festivity->right_image]);
-});
-
-test('per una nuova festività servono titolo, entrambe le immagini e una scadenza non passata', function () {
-    $admin = User::factory()->create();
-
-    $this->actingAs($admin)->post(route('festivita.store'), [
-        'left_image' => UploadedFile::fake()->image('sx.jpg'),
-        'expires_on' => Carbon::now('Europe/Rome')->subDay()->toDateString(),
-    ])->assertSessionHasErrorsIn('festivityCreate', ['title', 'right_image', 'expires_on']);
-
-    expect(Festivity::count())->toBe(0);
-});
-
 test('l\'admin elimina una singola immagine e, se non ne restano, l\'intera festività', function () {
     $admin = User::factory()->create();
     $festivity = makeFestivity();
@@ -188,35 +159,153 @@ test('l\'admin elimina l\'intera coppia', function () {
     Storage::disk('public')->assertMissing([$festivity->left_image, $festivity->right_image]);
 });
 
-test('l\'admin sostituisce un\'immagine e cambia titolo e scadenza', function () {
+test('l\'admin carica una nuova festività con titolo, due immagini e una scadenza', function () {
     $admin = User::factory()->create();
-    $festivity = makeFestivity();
-    $oldLeft = $festivity->left_image;
-    $expires = Carbon::now('Europe/Rome')->addDays(3)->toDateString();
+    $expires = Carbon::now('Europe/Rome')->addWeek()->toDateString();
 
-    $this->actingAs($admin)->put(route('festivita.update', $festivity), [
-        'title' => 'Cenone di Capodanno',
-        'left_image' => UploadedFile::fake()->image('nuova.jpg', 600, 900),
-        'expires_on' => $expires,
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'new' => [
+            'title' => '  Pranzo di <b>Natale</b>  ',
+            'left_image' => UploadedFile::fake()->image('sx.jpg', 800, 1200),
+            'right_image' => UploadedFile::fake()->image('dx.png', 800, 1200),
+            'expires_on' => $expires,
+        ],
     ])->assertRedirect()->assertSessionHasNoErrors();
 
-    $festivity->refresh();
-    expect($festivity->left_image)->not->toBe($oldLeft)
-        ->and($festivity->title)->toBe('Cenone di Capodanno')
-        ->and($festivity->expires_on->toDateString())->toBe($expires);
-    Storage::disk('public')->assertMissing($oldLeft);
+    $festivity = Festivity::sole();
+    expect($festivity->expires_on->toDateString())->toBe($expires)
+        ->and($festivity->title)->toBe('Pranzo di Natale')
+        ->and($festivity->left_image)->toEndWith('.webp');
     Storage::disk('public')->assertExists([$festivity->left_image, $festivity->right_image]);
+});
+
+test('per una nuova festività servono titolo, entrambe le immagini e una scadenza non passata', function () {
+    $admin = User::factory()->create();
+
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'new' => [
+            'left_image' => UploadedFile::fake()->image('sx.jpg'),
+            'expires_on' => Carbon::now('Europe/Rome')->subDay()->toDateString(),
+        ],
+    ])->assertSessionHasErrors([
+        'new.title' => 'Inserisci il titolo della festività.',
+        'new.right_image' => 'Carica l\'immagine di destra.',
+        'new.expires_on' => 'La data di scadenza non può essere nel passato.',
+    ]);
+
+    expect(Festivity::count())->toBe(0);
+});
+
+test('con il blocco "nuova festività" vuoto il salvataggio non ne crea una', function () {
+    $admin = User::factory()->create();
+    $festivity = makeFestivity();
+
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'new' => ['title' => '', 'expires_on' => ''],
+        'items' => [$festivity->id => ['title' => 'Nuovo titolo', 'expires_on' => '']],
+    ])->assertRedirect()->assertSessionHasNoErrors();
+
+    expect(Festivity::count())->toBe(1)
+        ->and($festivity->fresh()->title)->toBe('Nuovo titolo');
+});
+
+test('un solo salvataggio applica le modifiche a tutte le festività e aggiunge la nuova', function () {
+    $admin = User::factory()->create();
+    $first = makeFestivity();
+    $second = makeFestivity(['expires_on' => Carbon::now('Europe/Rome')->addDays(5)->toDateString()]);
+    $oldLeft = $first->left_image;
+    $oldRight = $second->right_image;
+    $expires = Carbon::now('Europe/Rome')->addDays(3)->toDateString();
+
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'items' => [
+            $first->id => [
+                'title' => 'Cenone di Capodanno',
+                'left_image' => UploadedFile::fake()->image('nuova.jpg', 600, 900),
+                'expires_on' => $expires,
+            ],
+            $second->id => [
+                'title' => 'Pasqua',
+                'right_image' => UploadedFile::fake()->image('pasqua.jpg', 600, 900),
+                'expires_on' => '',
+            ],
+        ],
+        'new' => [
+            'title' => 'Ferragosto',
+            'left_image' => UploadedFile::fake()->image('a.jpg'),
+            'right_image' => UploadedFile::fake()->image('b.jpg'),
+        ],
+    ])->assertRedirect()->assertSessionHasNoErrors();
+
+    $first->refresh();
+    $second->refresh();
+    expect($first->title)->toBe('Cenone di Capodanno')
+        ->and($first->left_image)->not->toBe($oldLeft)
+        ->and($first->expires_on->toDateString())->toBe($expires)
+        ->and($second->title)->toBe('Pasqua')
+        ->and($second->right_image)->not->toBe($oldRight)
+        ->and($second->expires_on)->toBeNull()
+        ->and(Festivity::where('title', 'Ferragosto')->exists())->toBeTrue();
+    Storage::disk('public')->assertMissing([$oldLeft, $oldRight]);
+    Storage::disk('public')->assertExists([$first->left_image, $second->right_image]);
+});
+
+test('se un campo non è valido non viene salvato nulla', function () {
+    $admin = User::factory()->create();
+    $first = makeFestivity();
+    $second = makeFestivity();
+    $originalTitle = $first->title;
+
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'items' => [
+            $first->id => ['title' => 'Titolo cambiato'],
+            $second->id => ['title' => ''],
+        ],
+    ])->assertSessionHasErrors(["items.{$second->id}.title" => 'Inserisci il titolo della festività.']);
+
+    expect($first->fresh()->title)->toBe($originalTitle);
+});
+
+test('una festività scaduta non ancora ripulita non blocca il salvataggio delle altre', function () {
+    Cache::put('festivities_purge_lock', true, 3600);
+    $admin = User::factory()->create();
+    $past = Carbon::now('Europe/Rome')->subDays(2)->toDateString();
+    $expired = makeFestivity(['expires_on' => $past]);
+    $active = makeFestivity();
+
+    $this->actingAs($admin)->put(route('festivita.save'), [
+        'items' => [
+            $expired->id => ['title' => $expired->title, 'expires_on' => $past],
+            $active->id => ['title' => 'Aggiornata'],
+        ],
+    ])->assertSessionHasNoErrors();
+
+    expect($active->fresh()->title)->toBe('Aggiornata');
+});
+
+test('nel pannello il titolo sta sopra le immagini e c\'è un solo pulsante di salvataggio', function () {
+    $admin = User::factory()->create();
+    $festivity = makeFestivity();
+    $id = $festivity->id;
+
+    $html = $this->actingAs($admin)->get('/it/festivita')->assertOk()->getContent();
+
+    expect(strpos($html, "items[{$id}][title]"))->toBeLessThan(strpos($html, "items[{$id}][left_image]"))
+        ->and(substr_count($html, 'Salva tutte le modifiche'))->toBe(1)
+        ->and(substr_count($html, 'form="festivita-admin-form"'))->toBe(1) // pulsante fisso "Salva tutto"
+        ->and(substr_count($html, 'action="' . route('festivita.save') . '"'))->toBe(1);
 });
 
 test('i visitatori non possono gestire le festività', function () {
     $festivity = makeFestivity();
 
-    $this->post(route('festivita.store'))->assertRedirect(route('login'));
+    $this->put(route('festivita.save'), ['items' => [$festivity->id => ['title' => 'x']]])
+        ->assertRedirect(route('login'));
     $this->delete(route('festivita.destroy', $festivity))->assertRedirect(route('login'));
     $this->delete(route('festivita.destroy_image', [$festivity, 'left']))->assertRedirect(route('login'));
-    $this->put(route('festivita.update', $festivity))->assertRedirect(route('login'));
 
-    expect(Festivity::count())->toBe(1);
+    expect(Festivity::count())->toBe(1)
+        ->and($festivity->fresh()->title)->not->toBe('x');
 });
 
 // ── Migrazione non ancora eseguita (il deploy non esegue migrate) ──
