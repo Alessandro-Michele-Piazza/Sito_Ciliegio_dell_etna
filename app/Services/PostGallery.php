@@ -7,6 +7,8 @@ use App\Models\PostImage;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -35,6 +37,30 @@ class PostGallery
         'gallery_remove',
         'gallery_order',
     ];
+
+    /**
+     * Le migrazioni della galleria sono state eseguite?
+     *
+     * Finché mancano la tabella "post_images" o la colonna "posts.user_id"
+     * la galleria resta disattivata e il blog funziona come prima, invece
+     * di andare in errore. Il risultato positivo viene messo in cache
+     * (svuotata da "php artisan optimize:clear" / "cache:clear").
+     */
+    public static function isReady(): bool
+    {
+        return once(function () {
+            if (Cache::get('blog_gallery_schema_ready')) {
+                return true;
+            }
+
+            $ready = Schema::hasTable('post_images') && Schema::hasColumn('posts', 'user_id');
+            if ($ready) {
+                Cache::forever('blog_gallery_schema_ready', true);
+            }
+
+            return $ready;
+        });
+    }
 
     /**
      * La richiesta contiene modifiche alla galleria?

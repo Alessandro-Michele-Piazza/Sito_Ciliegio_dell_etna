@@ -18,6 +18,15 @@
         ->unique();
 @endphp
 
+@if (! \App\Services\PostGallery::isReady())
+    <div class="mb-4">
+        <span class="form-label fw-semibold d-block">Galleria immagini</span>
+        <p class="form-text text-muted mt-0">
+            <i class="fas fa-info-circle me-1" aria-hidden="true"></i>
+            La galleria sarà disponibile dopo l'aggiornamento del database (migrazioni da eseguire).
+        </p>
+    </div>
+@else
 <fieldset class="mb-4 blog-gallery-manager" data-gallery-manager
     data-max-images="{{ $config['max_images'] }}"
     data-max-size="{{ $config['max_file_size_kb'] * 1024 }}"
@@ -111,3 +120,4 @@
         </li>
     </template>
 </fieldset>
+@endif

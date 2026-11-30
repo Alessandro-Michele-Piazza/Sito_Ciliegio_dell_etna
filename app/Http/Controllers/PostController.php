@@ -78,10 +78,15 @@ class PostController extends Controller
             'tags' => 'nullable|string|max:255',
             ...$this->gallery->rules(),
         ], $this->gallery->messages());
-        $this->gallery->ensureWithinLimit($request);
+        $galleryReady = PostGallery::isReady();
+        if ($galleryReady) {
+            $this->gallery->ensureWithinLimit($request);
+        }
 
         $post = new Post();
-        $post->user_id = $request->user()->id;
+        if ($galleryReady) {
+            $post->user_id = $request->user()->id;
+        }
         $cleanTitle = html_entity_decode($request->title);
 
         $post->title = $cleanTitle;
@@ -95,7 +100,9 @@ class PostController extends Controller
         $post->save();
 
         $this->syncTags($post, $request->input('tags'));
-        $this->gallery->sync($post, $request);
+        if ($galleryReady) {
+            $this->gallery->sync($post, $request);
+        }
 
         $this->cleanOldPosts();
 
@@ -107,7 +114,7 @@ class PostController extends Controller
      */
     public function show(Post $blog)
     { // Laravel usa l'ID automaticamente
-        $blog->load(['tags', 'images']);
+        $this->loadRelations($blog);
         // Se non c'è un valore o il file non esiste in storage pubblico,
         // usiamo il placeholder presente in storage/app/public/media/placeholder.webp
         if (empty($blog->image) || !Storage::disk('public')->exists($blog->image)) {
@@ -115,6 +122,21 @@ class PostController extends Controller
         }
 
         return view('blog.show', ['post' => $blog]);
+    }
+
+    /**
+     * Carica tag e galleria. Se le migrazioni della galleria non sono ancora
+     * state eseguite, la galleria risulta semplicemente vuota.
+     */
+    private function loadRelations(Post $blog): void
+    {
+        $blog->load('tags');
+
+        if (PostGallery::isReady()) {
+            $blog->load('images');
+        } else {
+            $blog->setRelation('images', $blog->newCollection());
+        }
     }
 
     private function cleanOldPosts()
@@ -134,7 +156,7 @@ class PostController extends Controller
      */
     public function edit(Post $blog) // Cambiato $post in $blog per coerenza con la rotta
     {
-        $blog->load(['tags', 'images']);
+        $this->loadRelations($blog);
         return view('blog.edit', compact('blog'));
     }
 
@@ -144,7 +166,7 @@ class PostController extends Controller
     public function update(Request $request, Post $blog)
     {
         // Solo l'autore può modificare gli allegati della galleria.
-        $editsGallery = $this->gallery->hasInput($request);
+        $editsGallery = PostGallery::isReady() && $this->gallery->hasInput($request);
         if ($editsGallery) {
             Gate::authorize('manageGallery', $blog);
         }

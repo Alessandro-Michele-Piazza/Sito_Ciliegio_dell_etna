@@ -224,3 +224,13 @@ Route::get('/admin/crea-storage-link', function () {
     Artisan::call('storage:link');
     return 'Storage link creato! ' . Artisan::output();
 })->middleware('auth')->name('admin.storage_link');
+
+// Admin (TEMPORANEA): esegue le migrazioni in sospeso sul server senza terminale.
+// Da rimuovere dopo l'uso.
+Route::get('/admin/esegui-migrazioni', function () {
+    Artisan::call('migrate', ['--force' => true]);
+    $output = Artisan::output();
+    Artisan::call('optimize:clear');
+
+    return response('<pre>' . e($output) . "\nMigrazioni completate.</pre>");
+})->middleware('auth')->name('admin.migrate');

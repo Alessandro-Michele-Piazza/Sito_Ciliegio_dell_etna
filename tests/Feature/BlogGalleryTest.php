@@ -5,6 +5,8 @@ use App\Models\PostImage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
@@ -282,4 +284,40 @@ test('la galleria non compare se l\'articolo non ha immagini', function () {
         ->assertOk()
         ->assertDontSee('data-blog-gallery', false)
         ->assertDontSee('blog-lightbox', false);
+});
+
+// ── Migrazioni non ancora eseguite (es. subito dopo il deploy) ──
+
+test('senza le migrazioni della galleria il blog continua a funzionare', function () {
+    $user = User::factory()->create();
+    $post = makePost(null);
+
+    // Riporta il database allo stato precedente alla galleria
+    Artisan::call('migrate:rollback', ['--step' => 2]);
+    expect(Schema::hasTable('post_images'))->toBeFalse()
+        ->and(Schema::hasColumn('posts', 'user_id'))->toBeFalse();
+
+    $this->get(route('localized.it.blog.show', ['blog' => $post->slug]))
+        ->assertOk()
+        ->assertDontSee('data-blog-gallery', false);
+
+    $this->actingAs($user)->get(route('blog.create'))
+        ->assertOk()
+        ->assertSee('La galleria sarà disponibile', false);
+
+    $this->actingAs($user)->get(route('blog.edit', $post->slug))->assertOk();
+
+    $this->actingAs($user)->post(route('blog.store'), postPayload(['title' => 'Nuovo articolo']))
+        ->assertRedirect()->assertSessionHasNoErrors();
+
+    $this->actingAs($user)->put(route('blog.update', $post->slug), postPayload(['title' => 'Titolo cambiato']))
+        ->assertRedirect()->assertSessionHasNoErrors();
+
+    $this->actingAs($user)->delete(route('blog.destroy', 'titolo-cambiato'))->assertRedirect();
+
+    expect(Post::pluck('title')->all())->toBe(['Nuovo articolo']);
+
+    // Ripristina lo schema per i test successivi
+    Artisan::call('migrate');
+    expect(Schema::hasTable('post_images'))->toBeTrue();
 });

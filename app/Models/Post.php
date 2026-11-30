@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\PostGallery;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -60,8 +61,10 @@ class Post extends Model
         static::deleting(function ($post) {
             // Elimina le immagini della galleria una per una, così scatta
             // l'evento del modello PostImage che rimuove i file dallo storage.
-            $post->images()->get()->each->delete();
-            Storage::disk('public')->deleteDirectory('blog_gallery/' . $post->id);
+            if (PostGallery::isReady()) {
+                $post->images()->get()->each->delete();
+                Storage::disk('public')->deleteDirectory('blog_gallery/' . $post->id);
+            }
 
             // Se il post ha un percorso immagine salvato...
             if ($post->image) {
