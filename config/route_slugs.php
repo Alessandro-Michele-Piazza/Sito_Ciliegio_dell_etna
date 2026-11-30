@@ -10,6 +10,7 @@ return [
     'it' => [
         'contatti'       => 'contatti',
         'stanze'         => 'camere',
+        'festivita'      => 'festivita',
         'ristorazione'   => 'ristorazione',
         'menu_domenicale'=> 'menu_domenicale',
         'esperienze'     => 'esperienze',
@@ -23,6 +24,7 @@ return [
     'en' => [
         'contatti'       => 'contact',
         'stanze'         => 'rooms',
+        'festivita'      => 'holidays',
         'ristorazione'   => 'restaurant',
         'menu_domenicale'=> 'sunday-menu',
         'esperienze'     => 'experiences',
@@ -36,6 +38,7 @@ return [
     'es' => [
         'contatti'       => 'contactos',
         'stanze'         => 'habitaciones',
+        'festivita'      => 'festividades',
         'ristorazione'   => 'restaurante',
         'menu_domenicale'=> 'menu-dominical',
         'esperienze'     => 'experiencias',
@@ -49,6 +52,7 @@ return [
     'fr' => [
         'contatti'       => 'contact',
         'stanze'         => 'chambres',
+        'festivita'      => 'fetes',
         'ristorazione'   => 'restaurant',
         'menu_domenicale'=> 'menu-dimanche',
         'esperienze'     => 'experiences',
@@ -62,6 +66,7 @@ return [
     'de' => [
         'contatti'       => 'kontakt',
         'stanze'         => 'zimmer',
+        'festivita'      => 'feiertage',
         'ristorazione'   => 'restaurant',
         'menu_domenicale'=> 'sonntagsmenu',
         'esperienze'     => 'erlebnisse',

@@ -1,0 +1,134 @@
+/* ══════════════════════════════════════════
+   FESTIVITÀ
+   ══════════════════════════════════════════ */
+
+/* --- Home: coppia di immagini nella colonna della scacchiera --- */
+.festivita-home-pair {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 2px;
+    background-color: var(--verde_scurissimo);
+}
+
+.festivita-home-pair .img-scacchiera-custom {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.festivita-home-pair:hover .img-scacchiera-custom {
+    transform: scale(1.02);
+}
+
+.festivita-home-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: inherit;
+    padding: 2rem;
+    text-align: center;
+    color: var(--verde_scuro);
+    background-color: var(--bianco_sfondo);
+    font-family: "Montserrat", sans-serif;
+}
+
+/* --- Pagina: carosello --- */
+.festivita-carousel {
+    padding-bottom: 3rem; /* spazio per gli indicatori */
+}
+
+.festivita-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 15px 35px rgba(0, 26, 35, 0.12);
+}
+
+.festivita-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .festivita-frame {
+        height: min(75vh, 760px);
+    }
+
+    .festivita-img {
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.festivita-control {
+    width: auto;
+    opacity: 1;
+    padding: 0 0.5rem;
+}
+
+.festivita-control__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(0, 26, 35, 0.75);
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.festivita-control:hover .festivita-control__icon,
+.festivita-control:focus-visible .festivita-control__icon {
+    background-color: var(--rosso_ciliegia);
+    transform: scale(1.08);
+}
+
+.festivita-indicators {
+    margin-bottom: 0;
+}
+
+.festivita-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    background-color: var(--verde_scurissimo);
+    opacity: 0.3;
+}
+
+.festivita-indicators .active {
+    background-color: var(--rosso_ciliegia);
+    opacity: 1;
+}
+
+/* --- Gestione (admin) --- */
+.festivita-admin__new {
+    background-color: var(--bianco_sfondo);
+}
+
+.festivita-admin__thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f4f7f6;
+    border: 1px solid #e0e0e0;
+}
+
+.festivita-admin__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

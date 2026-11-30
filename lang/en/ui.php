@@ -471,4 +471,17 @@ return [
     'exp_badge_requisiti' => 'Requirements',
     'exp_badge_patente_b' => 'Driving licence',
 
+    // Festività
+    'Festivita' => 'Holidays',
+    'festivita_page_title' => 'Holidays | Il Ciliegio dell\'Etna - Farmhouse in Giarre',
+    'festivita_meta_description' => 'Holidays at Il Ciliegio dell\'Etna: discover the special menus and events of our farmhouse in Giarre for the upcoming celebrations.',
+    'festivita_home_subtitle' => 'Celebrations to share',
+    'festivita_home_description' => 'Lunches, dinners and special events designed for the upcoming holidays: discover what Il Ciliegio dell\'Etna has in store and book your table in time.',
+    'festivita_home_quote' => 'The best celebrations happen around a shared table.',
+    'festivita_home_cta' => 'Discover the holidays',
+    'festivita_img_alt' => 'Holiday :number – image :index',
+    'festivita_prev' => 'Previous holiday',
+    'festivita_next' => 'Next holiday',
+    'festivita_goto' => 'Go to holiday :number',
+
 ];

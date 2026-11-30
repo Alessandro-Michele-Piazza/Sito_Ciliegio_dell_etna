@@ -39,6 +39,11 @@
                     <a class="offcanvas-link" href="{{ localized_route('home') }}">{{ __('ui.Homepage') }}</a>
                 </li>
                 <li><a class="offcanvas-link" href="{{ localized_route('stanze') }}">{{ __('ui.Camere') }}</a></li>
+                {{-- Festività: nascosta ai visitatori se non ci sono festività attive; sempre visibile agli admin --}}
+                @if (auth()->check() || \App\Models\Festivity::hasVisible())
+                    <li><a class="offcanvas-link"
+                            href="{{ localized_route('festivita') }}">{{ __('ui.Festivita') }}</a></li>
+                @endif
                 <li><a class="offcanvas-link"
                         href="{{ localized_route('ristorazione') }}">{{ __('ui.Ristorazione') }}</a></li>
                 <li><a class="offcanvas-link" href="https://www.tenutadeiciliegi.it" rel="noopener noreferrer"

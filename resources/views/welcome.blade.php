@@ -120,14 +120,77 @@
 
 
     {{-- INIZIO SCACCHIERA --}}
+    @php
+        // Alternanza della scacchiera: le righe pari hanno l'immagine a sinistra, le dispari a destra.
+        // La sezione Festività (quando visibile) occupa la prima riga e sposta l'alternanza di quelle sotto.
+        // Su mobile l'immagine resta sempre sopra il testo.
+        $showFestivities = $showFestivities ?? false;
+        $festivityPreview = $festivityPreview ?? null;
+        $boardOffset = $showFestivities ? 1 : 0;
+        $board = fn(int $row) => ($row + $boardOffset) % 2 === 0
+            ? ['aos' => 'fade-right', 'img' => 'order-1 order-md-1', 'text' => 'order-2 order-md-2']
+            : ['aos' => 'fade-left', 'img' => 'order-1 order-md-2', 'text' => 'order-2 order-md-1'];
+    @endphp
+
+    {{-- INIZIO SECTION FESTIVITÀ (nascosta ai visitatori quando non ci sono festività) --}}
+    @if ($showFestivities)
+        <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="fade-right"
+            data-aos-duration="1500" data-aos-once="true">
+            <div class="row g-0 align-items-stretch">
+                <!-- COLONNA IMMAGINE: le due immagini della prossima festività, affiancate -->
+                <div class="col-12 col-md-7 h-scacchiera order-1 order-md-1">
+                    @if ($festivityPreview)
+                        <a href="{{ localized_route('festivita') }}" class="festivita-home-pair" tabindex="-1"
+                            aria-hidden="true">
+                            @foreach (array_values($festivityPreview->images()) as $index => $path)
+                                <img src="{{ route('uploads.serve', $path) }}" class="img-scacchiera-custom"
+                                    alt=""
+                                    loading="lazy" decoding="async">
+                            @endforeach
+                        </a>
+                    @else
+                        {{-- Solo admin: nessuna festività attiva --}}
+                        <div class="festivita-home-empty">
+                            <i class="far fa-images fa-3x mb-3" aria-hidden="true"></i>
+                            <p class="mb-0">Nessuna festività attiva.<br>Questa sezione è visibile solo agli admin.</p>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- COLONNA TESTO -->
+                <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 order-2 order-md-2">
+                    <div>
+                        <h2 class="fw-bold mb-3">{{ __('ui.Festivita') }}</h2>
+                        <div class="divider-short mb-4 mt-0"></div>
+                        <span
+                            class="sub-label scritta_verde_medio d-block mb-2 fst-italic">{{ __('ui.festivita_home_subtitle') }}</span>
+
+                        <p class="descrizione-scacchiera mb-4">
+                            {{ __('ui.festivita_home_description') }}
+                        </p>
+
+                        <p class="testo-radici-sul-vulcano mb-5 fst-italic fs-6 fs-md-5 fs-lg-4">
+                            "{{ __('ui.festivita_home_quote') }}"
+                        </p>
+
+                        <a href="{{ localized_route('festivita') }}" class="link-scopri">
+                            <span>{{ __('ui.festivita_home_cta') }}</span>
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+    {{-- FINE SECTION FESTIVITÀ --}}
 
     {{-- INIZIO TERZA SECTION --}}
 
-    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="fade-right" data-aos-duration="1500"
+    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="{{ $board(0)['aos'] }}" data-aos-duration="1500"
         data-aos-once="true">
         <div class="row g-0 align-items-stretch">
             <!-- COLONNA IMMAGINE -->
-            <div class="col-12 col-md-7 h-scacchiera">
+            <div class="col-12 col-md-7 h-scacchiera {{ $board(0)['img'] }}">
                 <picture>
                     <!-- Immagine per Mobile (schermi fino a 767px) -->
                     <source media="(max-width: 767px)" srcset="{{ asset('media/foto(5).webp') }}"
@@ -140,7 +203,7 @@
             </div>
 
             <!-- COLONNA TESTO -->
-            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5  ">
+            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 {{ $board(0)['text'] }}">
                 <div>
                     <h2 class="fw-bold mb-3"> {{ __('ui.Ristorante') }} <span class="scritta_verde_medio">&</span>
                         {{ __('ui.Pizzeria') }}</h2>
@@ -168,12 +231,12 @@
     {{-- FINE TERZA SECTION --}}
 
     {{-- INIZIO QUARTA SECTION --}}
-    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="fade-left" data-aos-duration="1500"
+    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="{{ $board(1)['aos'] }}" data-aos-duration="1500"
         data-aos-once="true">
         <div class="row g-0 align-items-stretch">
 
-            <!-- COLONNA TESTO: diventa seconda su mobile (order-2) e torna prima su desktop (order-md-1) -->
-            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 order-2 order-md-1">
+            <!-- COLONNA TESTO: sempre seconda su mobile; su desktop il lato dipende dall'alternanza -->
+            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 {{ $board(1)['text'] }}">
                 <div>
                     <h2 class="fw-bold mb-3">Comfort <span class="scritta_verde_medio">&</span> Relax</h2>
                     <div class="divider-short mb-4 mt-0"></div>
@@ -195,8 +258,8 @@
                 </div>
             </div>
 
-            <!-- COLONNA IMMAGINE: diventa prima su mobile (order-1) e torna seconda su desktop (order-md-2) -->
-            <div class="col-12 col-md-7 h-scacchiera order-1 order-md-2">
+            <!-- COLONNA IMMAGINE: sempre prima su mobile; su desktop il lato dipende dall'alternanza -->
+            <div class="col-12 col-md-7 h-scacchiera {{ $board(1)['img'] }}">
                 <picture>
                     <!-- Immagine per Mobile (schermi fino a 767px) -->
                     <source media="(max-width: 767px)" srcset="{{ asset('media/foto_telefono(12).webp') }}"
@@ -213,11 +276,11 @@
 
     {{-- INIZIO QUINTA SECTION --}}
 
-    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="fade-right" data-aos-duration="1500"
+    <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="{{ $board(2)['aos'] }}" data-aos-duration="1500"
         data-aos-once="true">
         <div class="row g-0 align-items-stretch">
             <!-- COLONNA IMMAGINE -->
-            <div class="col-12 col-md-7 h-scacchiera">
+            <div class="col-12 col-md-7 h-scacchiera {{ $board(2)['img'] }}">
                 <picture>
                     <!-- Immagine per Mobile (schermi fino a 767px) -->
                     <source media="(max-width: 767px)" srcset="{{ asset('media/nozze_tel.webp') }}"
@@ -230,7 +293,7 @@
             </div>
 
             <!-- COLONNA TESTO -->
-            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5  ">
+            <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 {{ $board(2)['text'] }}">
                 <div>
                     <h2 class="fw-bold mb-3"> {{ __('ui.Matrimoni') }} </h2>
                     <div class="divider-short mb-4 mt-0"></div>

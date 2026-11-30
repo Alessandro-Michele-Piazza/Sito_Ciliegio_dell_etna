@@ -452,4 +452,17 @@ return [
     'exp_badge_requisiti' => 'Requisitos',
     'exp_badge_patente_b' => 'Carné de conducir',
 
+    // Festività
+    'Festivita' => 'Festividades',
+    'festivita_page_title' => 'Festividades | Il Ciliegio dell\'Etna - Agroturismo en Giarre',
+    'festivita_meta_description' => 'Las festividades en Il Ciliegio dell\'Etna: descubre los menús y las propuestas especiales de nuestro agroturismo en Giarre para las próximas celebraciones.',
+    'festivita_home_subtitle' => 'Celebraciones para compartir',
+    'festivita_home_description' => 'Comidas, cenas y propuestas especiales pensadas para las próximas festividades: descubre lo que Il Ciliegio dell\'Etna te ofrece y reserva tu mesa a tiempo.',
+    'festivita_home_quote' => 'Las mejores fiestas se celebran alrededor de una mesa compartida.',
+    'festivita_home_cta' => 'Descubre las festividades',
+    'festivita_img_alt' => 'Festividad :number – imagen :index',
+    'festivita_prev' => 'Festividad anterior',
+    'festivita_next' => 'Festividad siguiente',
+    'festivita_goto' => 'Ir a la festividad :number',
+
 ];

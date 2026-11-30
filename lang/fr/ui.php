@@ -463,4 +463,17 @@ return [
     'exp_badge_requisiti' => 'Prérequis',
     'exp_badge_patente_b' => 'Permis de conduire',
 
+    // Festività
+    'Festivita' => 'Fêtes',
+    'festivita_page_title' => 'Fêtes | Il Ciliegio dell\'Etna - Agritourisme à Giarre',
+    'festivita_meta_description' => 'Les fêtes au Ciliegio dell\'Etna : découvrez les menus et les initiatives spéciales de notre agritourisme à Giarre pour les prochaines célébrations.',
+    'festivita_home_subtitle' => 'Des fêtes à partager',
+    'festivita_home_description' => 'Déjeuners, dîners et événements spéciaux pensés pour les prochaines fêtes : découvrez les propositions du Ciliegio dell\'Etna et réservez votre table à temps.',
+    'festivita_home_quote' => 'Les plus belles fêtes se célèbrent autour d\'une table partagée.',
+    'festivita_home_cta' => 'Découvrir les fêtes',
+    'festivita_img_alt' => 'Fête :number – image :index',
+    'festivita_prev' => 'Fête précédente',
+    'festivita_next' => 'Fête suivante',
+    'festivita_goto' => 'Aller à la fête :number',
+
 ];

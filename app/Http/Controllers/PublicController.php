@@ -2,13 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Festivity;
 use Illuminate\Http\Request;
 
 class PublicController extends \App\Http\Controllers\Controller
 {
     public function home()
     {
-        return view('welcome');
+        Festivity::purgeExpiredThrottled();
+
+        // Prima festività attiva con immagini: anteprima della sezione in home.
+        // Senza festività la sezione è visibile solo agli admin.
+        $festivityPreview = Festivity::visible()->first(fn(Festivity $festivity) => $festivity->hasImages());
+
+        return view('welcome', [
+            'festivityPreview' => $festivityPreview,
+            'showFestivities' => $festivityPreview !== null || auth()->check(),
+        ]);
     }
 
     public function contatti()

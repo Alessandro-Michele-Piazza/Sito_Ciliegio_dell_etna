@@ -293,7 +293,11 @@ test('senza le migrazioni della galleria il blog continua a funzionare', functio
     $post = makePost(null);
 
     // Riporta il database allo stato precedente alla galleria
-    Artisan::call('migrate:rollback', ['--step' => 2]);
+    // (solo le due migrazioni della galleria, indipendentemente da quelle aggiunte dopo)
+    Artisan::call('migrate:rollback', ['--path' => [
+        'database/migrations/2026_11_30_100100_create_post_images_table.php',
+        'database/migrations/2026_11_30_100000_add_user_id_to_posts_table.php',
+    ]]);
     expect(Schema::hasTable('post_images'))->toBeFalse()
         ->and(Schema::hasColumn('posts', 'user_id'))->toBeFalse();
 

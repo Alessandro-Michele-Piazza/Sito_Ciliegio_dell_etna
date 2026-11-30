@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FestivityController;
 use App\Http\Controllers\MenuPizzeriaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PublicController;
+use App\Models\Festivity;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +21,7 @@ $routeMap = [
     'home'            => [[PublicController::class, 'home'], null],
     'contatti'        => [[PublicController::class, 'contatti'], null],
     'stanze'          => [[PublicController::class, 'stanze'], null],
+    'festivita'       => [[FestivityController::class, 'index'], null],
     'ristorazione'    => [[PublicController::class, 'ristorazione'], null],
     'menu_domenicale' => [[ArticleController::class, 'index'], null],
     'esperienze'      => [[PublicController::class, 'esperienze'], null],
@@ -94,6 +97,7 @@ Route::get('/sitemap.xml', function () {
         ['name' => 'home',            'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '1.0'],
         ['name' => 'contatti',        'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.6'],
         ['name' => 'stanze',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'festivita',       'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.6', 'enabled' => Festivity::hasVisible()],
         ['name' => 'ristorazione',    'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
         ['name' => 'menu_domenicale', 'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.7'],
         ['name' => 'esperienze',      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
@@ -120,6 +124,8 @@ Route::get('/sitemap.xml', function () {
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
 
     foreach ($routeEntries as $entry) {
+        // Pagine nascoste quando non hanno contenuti (es. Festività senza immagini)
+        if (($entry['enabled'] ?? true) === false) continue;
         $params = $entry['params'] ?? [];
         foreach ($supportedLocales as $locale) {
             $routeName = "localized.{$locale}.{$entry['name']}";
@@ -159,6 +165,7 @@ Route::get('/sitemap.xml', function () {
 Route::get('/contatti', fn() => redirect('/it/contatti', 301))->name("contatti");
 Route::post('/contatti/invio', [ContactController::class, 'send'])->name('contact.send');
 Route::get('/camere', fn() => redirect('/it/camere', 301))->name("stanze");
+Route::get('/festivita', fn() => redirect('/it/festivita', 301))->name('festivita');
 Route::get('/ristorazione', fn() => redirect('/it/ristorazione', 301))->name("ristorazione");
 
 // Redirect vecchi URL per SEO
@@ -207,6 +214,18 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/menu-pizzeria/edit', [MenuPizzeriaController::class, 'edit'])->name('menu_pizzeria_edit');
     Route::post('/admin/menu-pizzeria/update', [MenuPizzeriaController::class, 'update'])->name('menu_pizzeria_update');
+});
+
+//ROTTE FESTIVITÀ
+
+// Area riservata (Admin): caricamento, modifica ed eliminazione delle coppie di immagini
+Route::middleware(['auth'])->group(function () {
+    Route::post('/admin/festivita', [FestivityController::class, 'store'])->name('festivita.store');
+    Route::put('/admin/festivita/{festivity}', [FestivityController::class, 'update'])->name('festivita.update');
+    Route::delete('/admin/festivita/{festivity}', [FestivityController::class, 'destroy'])->name('festivita.destroy');
+    Route::delete('/admin/festivita/{festivity}/immagine/{side}', [FestivityController::class, 'destroyImage'])
+        ->whereIn('side', ['left', 'right'])
+        ->name('festivita.destroy_image');
 });
 
 Route::get('/Apri-Menu-PDF', function () {

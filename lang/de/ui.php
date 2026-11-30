@@ -449,4 +449,17 @@ return [
     'exp_badge_requisiti' => 'Voraussetzungen',
     'exp_badge_patente_b' => 'Führerschein',
 
+    // Festività
+    'Festivita' => 'Feiertage',
+    'festivita_page_title' => 'Feiertage | Il Ciliegio dell\'Etna - Agriturismo in Giarre',
+    'festivita_meta_description' => 'Feiertage im Ciliegio dell\'Etna: Entdecken Sie die besonderen Menüs und Angebote unseres Agriturismo in Giarre für die kommenden Festtage.',
+    'festivita_home_subtitle' => 'Festtage gemeinsam erleben',
+    'festivita_home_description' => 'Mittag- und Abendessen sowie besondere Angebote für die kommenden Feiertage: Entdecken Sie, was Il Ciliegio dell\'Etna für Sie vorbereitet hat, und reservieren Sie rechtzeitig Ihren Tisch.',
+    'festivita_home_quote' => 'Die schönsten Feste feiert man an einem gemeinsamen Tisch.',
+    'festivita_home_cta' => 'Feiertage entdecken',
+    'festivita_img_alt' => 'Feiertag :number – Bild :index',
+    'festivita_prev' => 'Vorheriger Feiertag',
+    'festivita_next' => 'Nächster Feiertag',
+    'festivita_goto' => 'Zum Feiertag :number',
+
 ];
