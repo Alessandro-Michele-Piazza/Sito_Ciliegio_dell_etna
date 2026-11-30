@@ -8,7 +8,6 @@
     --verde_chiaro: #b3efb2;
     --bianco_sfondo: #e8f1f2;
     --rosso_ciliegia: #de0722;
-    --verde_acceso: #00ff00;
 }
 
 /* --- RESET & BASE --- */
@@ -63,10 +62,6 @@ a {
 
 .scritta_rossa {
     color: var(--rosso_ciliegia);
-}
-
-.scritta_verde_acceso {
-    color: var(--verde_acceso);
 }
 
 .scritta_verde_scurissimo {
@@ -446,7 +441,6 @@ body::-webkit-scrollbar-thumb {
 /* --- SCACCHIERA (RISTORANTE & CAMERE) --- */
 .div-scacchiera {
     width: 100%;
-    border: 1px solid var(--verde_scurissimo);
 }
 
 .h-scacchiera {
@@ -916,7 +910,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 #il_mio_nome:hover {
-    color: var(--verde_acceso);
+    color: var(--verde_chiaro);
 }
 
 #privacy_scritta {
@@ -1020,11 +1014,11 @@ body::-webkit-scrollbar-thumb {
 }
 
 #privacy_scritta:hover {
-    color: var(--verde_acceso);
+    color: var(--verde_chiaro);
 }
 
 #contatti:hover {
-    color: var(--verde_acceso);
+    color: var(--verde_chiaro);
 }
 
 #cookie_scritta {
@@ -1035,7 +1029,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 #cookie_scritta:hover {
-    color: var(--verde_acceso);
+    color: var(--verde_chiaro);
 }
 
 /* FINE FOOTER */

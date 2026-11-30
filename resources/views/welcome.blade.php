@@ -331,13 +331,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-1">
-                            N <div class="google-icon">G</div>
+                            M <div class="google-icon">G</div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro">Mariella Di Bella</div>
-                        <div class="review-date">05-04-2025</div>
+                        <div class="reviewer-name scritta_verde_scuro">Maria G.</div>
+                        <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Il Posto è favoloso, il personale eccellente, la cucina da Dio! Merita davvero! Lo stra-consiglio!!!', 100, '...') }}
+                            {{ Str::limit('Ci sono luoghi che non si limitano a ospitarti, ma ti accolgono e ti restano nel cuore. Questa struttura è per noi un’autentica oasi, un posto in cui tornare significa ogni volta ritrovare il calore, l’armonia e la sensazione impagabile di sentirsi davvero a casa.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -346,17 +346,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-2">
-                            M <div class="google-icon">G</div>
+                            F <div class="google-icon">G</div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro"> Elisa Licciardello</div>
-                        <div class="review-date">12-01-2026</div>
+                        <div class="reviewer-name scritta_verde_scuro">Francesco T.</div>
+                        <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit(
-                                'Cibo buonissimo.Ottima organizzazione.Personale cortese.Vista stupenda. Struttura bellissima e pulita.',
-                                100,
-                                '...',
-                            ) }}
+                            {{ Str::limit('Cibo ottimo... servizio impeccabile con la ragazza Marika che ci ha serviti con professionalità e disponibilissima.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -365,17 +361,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-3">
-                            R <div class="google-icon">G</div>
+                            M <div class="google-icon">G</div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro">Riccardo Carmeci</div>
-                        <div class="review-date">06-12-2025</div>
+                        <div class="reviewer-name scritta_verde_scuro">Martino V.</div>
+                        <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit(
-                                'Locale molto accogliente e personale efficiente. La pizza era buonissima. Completamente soddisfatta tornerò sicuramente.',
-                                100,
-                                '...',
-                            ) }}
+                            {{ Str::limit('Posto stupendo, la vista dalle terrazze è mozzafiato, personale del ristorante e dell’agriturismo/albergo cordiali e gentili. Marika e Marco due giovanissimi camerieri super cordiali.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -384,17 +376,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-4">
-                            S <div class="google-icon">G</div>
+                            R <div class="google-icon">G</div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro">Stefania Arcidiacono</div>
-                        <div class="review-date">20-10-2025</div>
+                        <div class="reviewer-name scritta_verde_scuro">Roxi</div>
+                        <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit(
-                                'Cucina raffinata che esalta i sapori del territorio. I primi piatti sono un’esplosione di gusto, impiattamento curatissimo. Un plauso allo chef!',
-                                100,
-                                '...',
-                            ) }}
+                            {{ Str::limit('Location stupenda con vista panoramica fino alla costa calabrese. In ogni angolo di questa splendida struttura si sente la Sicilia vera, ma anche innovazione e peculiarità per i dettagli. Ottima la cucina, piatti preparati con cura e servizio ottimo. Sicuramente ritornerò.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -403,13 +391,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-5">
-                            L <div class="google-icon">G</div>
+                            M <div class="google-icon">G</div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro">Luca Contarino</div>
-                        <div class="review-date">08-05-2025</div>
+                        <div class="reviewer-name scritta_verde_scuro">Michele</div>
+                        <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Soggiorno indimenticabile. Camere pulitissime, silenziose e arredate con gusto. Svegliarsi immersi in questa pace non ha prezzo. Personale gentilissimo.', 100, '...') }}
+                            {{ Str::limit('Abbiamo festeggiato il nostro matrimonio in questa bellissima location. Già la nostra impressione era stata positiva dall’inizio, ma la conferma è venuta dai nostri invitati.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -421,10 +409,10 @@
                             A <div class="google-icon">G</div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Alessia Lizzio</div>
-                        <div class="review-date">14-09-2025</div>
+                        <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Ho festeggiato qui i miei 18 anni ed è stato tutto perfetto! Musica, cibo ottimo e un’organizzazione impeccabile che ha reso la festa magica.', 100, '...') }}
+                            {{ Str::limit('Una delle migliori pizze provate di recente. L’impasto è leggerissimo, incredibilmente digeribile e con un cornicione ben alveolato e fragrante. La qualità delle materie prime si percepisce al primo boccone.', 100, '...') }}
                         </p>
                     </div>
                 </div>
