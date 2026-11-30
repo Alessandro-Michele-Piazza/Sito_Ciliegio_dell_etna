@@ -79,8 +79,7 @@
                         </div>
                         <div class="riz-img-accent">
                             <img src="{{ asset('media/foto(6).webp') }}" alt="{{ __('ui.Piatti_Tipici') }}"
-                                class="riz-img shadow-sm" loading="lazy" decoding="async" width="1600"
-                                height="1600">
+                                class="riz-img shadow-sm" loading="lazy" decoding="async" width="1600" height="1600">
                         </div>
                     </div>
                 </div>
@@ -110,8 +109,7 @@
                     <div class="riz-img-stack riz-img-stack-reverse">
                         <div class="riz-img-main">
                             <img src="{{ asset('media/pizza_4.webp') }}" alt="{{ __('ui.Pizzeria') }}"
-                                class="riz-img shadow" loading="lazy" decoding="async" width="1600"
-                                height="1600">
+                                class="riz-img shadow" loading="lazy" decoding="async" width="1600" height="1600">
                         </div>
                         <div class="riz-img-accent riz-img-accent-right">
                             <img src="{{ asset('media/pizza_3.webp') }}"
@@ -136,10 +134,12 @@
                             {{ __('ui.Pizzeria_Descrizione') }}
                         </p>
                         <div class="d-flex flex-wrap gap-3 align-items-center">
-                            <a href="{{ route('apri_menu_diretto') }}" class="link-scopri" target="_blank">
-                                <span>{{ __('ui.Vedi_il_nostro_menu') }}</span>
-                                <i class="fas fa-arrow-right ms-2"></i>
-                            </a>
+                            {{-- <a href="{{ route('apri_menu_diretto') }}" class="link-scopri" target="_blank"> --}}
+                                <a href="https://pnssm.pro/9x6729y" class="link-scopri" target="_blank">
+
+                                    <span>{{ __('ui.Vedi_il_nostro_menu') }}</span>
+                                    <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
                         </div>
                     </div>
                 </div>
@@ -155,7 +155,7 @@
             <p class="riz-cta-subtitle">{{ __('ui.ristorazione_cta_sottotitolo') }}</p>
             <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
                 <a href="https://pro.pns.sm/3sshe7v" class="btn btn-prenota">
-                    {{ __('ui.Prenota_il_tuo_tavolo') }}
+                    {{ __('ui.Prenota_il_tuo_tavolo') }} 
                 </a>
                 <a href="{{ localized_route('contatti') }}"
                     class="riz-btn-outline py-0 d-flex align-items-center gap-2">
