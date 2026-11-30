@@ -331,13 +331,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-1">
-                            M <div class="google-icon">G</div>
+                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Maria G.</div>
                         <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Ci sono luoghi che non si limitano a ospitarti, ma ti accolgono e ti restano nel cuore. Questa struttura è per noi un’autentica oasi, un posto in cui tornare significa ogni volta ritrovare il calore, l’armonia e la sensazione impagabile di sentirsi davvero a casa.', 100, '...') }}
+                            {{ Str::limit('Ci sono luoghi che non si limitano a ospitarti, ma ti accolgono e ti restano nel cuore.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -346,13 +346,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-2">
-                            F <div class="google-icon">G</div>
+                            F <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Francesco T.</div>
                         <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Cibo ottimo... servizio impeccabile con la ragazza Marika che ci ha serviti con professionalità e disponibilissima.', 100, '...') }}
+                            {{ Str::limit('Cibo ottimo e servizio impeccabile: Marika ci ha serviti con professionalità e disponibilità.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -361,13 +361,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-3">
-                            M <div class="google-icon">G</div>
+                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Martino V.</div>
                         <div class="review-date">11-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Posto stupendo, la vista dalle terrazze è mozzafiato, personale del ristorante e dell’agriturismo/albergo cordiali e gentili. Marika e Marco due giovanissimi camerieri super cordiali.', 100, '...') }}
+                            {{ Str::limit('Posto stupendo, la vista dalle terrazze è mozzafiato. Personale cordiale e gentile.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -376,13 +376,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-4">
-                            R <div class="google-icon">G</div>
+                            R <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Roxi</div>
                         <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Location stupenda con vista panoramica fino alla costa calabrese. In ogni angolo di questa splendida struttura si sente la Sicilia vera, ma anche innovazione e peculiarità per i dettagli. Ottima la cucina, piatti preparati con cura e servizio ottimo. Sicuramente ritornerò.', 100, '...') }}
+                            {{ Str::limit('Location stupenda con vista panoramica fino alla costa calabrese. Sicuramente ritornerò.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -391,13 +391,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-5">
-                            M <div class="google-icon">G</div>
+                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Michele</div>
                         <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Abbiamo festeggiato il nostro matrimonio in questa bellissima location. Già la nostra impressione era stata positiva dall’inizio, ma la conferma è venuta dai nostri invitati.', 100, '...') }}
+                            {{ Str::limit('Abbiamo festeggiato qui il nostro matrimonio: un evento davvero elegante e allegro.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -406,13 +406,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-6">
-                            A <div class="google-icon">G</div>
+                            A <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Alessia Lizzio</div>
                         <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Una delle migliori pizze provate di recente. L’impasto è leggerissimo, incredibilmente digeribile e con un cornicione ben alveolato e fragrante. La qualità delle materie prime si percepisce al primo boccone.', 100, '...') }}
+                            {{ Str::limit('Una delle migliori pizze provate di recente. L’impasto è leggerissimo e digeribile.', 100, '...') }}
                         </p>
                     </div>
                 </div>
@@ -421,13 +421,13 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-7">
-                            F <div class="google-icon">G</div>
+                            G <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
                         </div>
-                        <div class="reviewer-name scritta_verde_scuro">Federica & Marco</div>
-                        <div class="review-date">10-02-2025</div>
+                        <div class="reviewer-name scritta_verde_scuro">giokannis</div>
+                        <div class="review-date">10-2026</div>
                         <div class="stars">★★★★★ <small>✔</small></div>
                         <p class="review-text scritta_verde_scuro">
-                            {{ Str::limit('Il giorno più bello della nostra vita reso perfetto da questa location da sogno. Gestione professionale e buffet di benvenuto infinito. Grazie di cuore!', 100, '...') }}
+                            {{ Str::limit('Ottima accoglienza e ottimo servizio. Piatti al di sopra delle nostre aspettative.', 100, '...') }}
                         </p>
                     </div>
                 </div>
