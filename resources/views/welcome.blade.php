@@ -331,7 +331,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-1">
-                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            M
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Maria G.</div>
                         <div class="review-date">11-2026</div>
@@ -346,7 +346,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-2">
-                            F <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            F
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Francesco T.</div>
                         <div class="review-date">11-2026</div>
@@ -361,7 +361,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-3">
-                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            M
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Martino V.</div>
                         <div class="review-date">11-2026</div>
@@ -376,7 +376,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-4">
-                            R <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            R
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Roxi</div>
                         <div class="review-date">10-2026</div>
@@ -391,7 +391,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-5">
-                            M <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            M
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Michele</div>
                         <div class="review-date">10-2026</div>
@@ -406,7 +406,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-6">
-                            A <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            A
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">Alessia Lizzio</div>
                         <div class="review-date">10-2026</div>
@@ -421,7 +421,7 @@
                 <div class="swiper-slide">
                     <div class="review-card">
                         <div class="avatar-container profilo-7">
-                            G <div class="google-icon tripadvisor-icon"><i class="fa-brands fa-tripadvisor" aria-hidden="true"></i></div>
+                            G
                         </div>
                         <div class="reviewer-name scritta_verde_scuro">giokannis</div>
                         <div class="review-date">10-2026</div>
