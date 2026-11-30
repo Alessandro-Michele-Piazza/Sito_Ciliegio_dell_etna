@@ -29,6 +29,7 @@ function makeFestivity(array $attributes = []): Festivity
     Storage::disk('public')->put($right, 'right');
 
     return Festivity::create(array_merge([
+        'title' => "Festività di prova {$n}",
         'left_image' => $left,
         'right_image' => $right,
         'expires_on' => null,
@@ -67,11 +68,15 @@ test('le festività attive compaiono nel carosello, in sidebar e in home sopra i
     $this->get('/it/festivita')
         ->assertOk()
         ->assertSee('festivitaCarousel', false)
+        ->assertSee($festivity->title)
         ->assertSee(route('uploads.serve', $festivity->left_image), false)
         ->assertSee(route('uploads.serve', $festivity->right_image), false)
         ->assertDontSee('Gestione festività');
 
-    $home = $this->get('/it')->assertOk()->assertSee('Scopri le festività');
+    $home = $this->get('/it')->assertOk()->assertSee('Scopri le festività')
+        ->assertSee('media/festivita_pc.webp', false)
+        ->assertSee('media/festivita_tel.webp', false)
+        ->assertDontSee('Nessuna festività attiva');
     $html = $home->getContent();
     expect(strpos($html, 'Scopri le festività'))->toBeLessThan(strpos($html, __('ui.esplora_la_nostra_cucina')));
 });
@@ -130,6 +135,7 @@ test('l\'admin carica una nuova festività con due immagini e una scadenza', fun
     $expires = Carbon::now('Europe/Rome')->addWeek()->toDateString();
 
     $this->actingAs($admin)->post(route('festivita.store'), [
+        'title' => '  Pranzo di <b>Natale</b>  ',
         'left_image' => UploadedFile::fake()->image('sx.jpg', 800, 1200),
         'right_image' => UploadedFile::fake()->image('dx.png', 800, 1200),
         'expires_on' => $expires,
@@ -137,17 +143,18 @@ test('l\'admin carica una nuova festività con due immagini e una scadenza', fun
 
     $festivity = Festivity::sole();
     expect($festivity->expires_on->toDateString())->toBe($expires)
+        ->and($festivity->title)->toBe('Pranzo di Natale')
         ->and($festivity->left_image)->toEndWith('.webp');
     Storage::disk('public')->assertExists([$festivity->left_image, $festivity->right_image]);
 });
 
-test('per una nuova festività servono entrambe le immagini e una scadenza non passata', function () {
+test('per una nuova festività servono titolo, entrambe le immagini e una scadenza non passata', function () {
     $admin = User::factory()->create();
 
     $this->actingAs($admin)->post(route('festivita.store'), [
         'left_image' => UploadedFile::fake()->image('sx.jpg'),
         'expires_on' => Carbon::now('Europe/Rome')->subDay()->toDateString(),
-    ])->assertSessionHasErrorsIn('festivityCreate', ['right_image', 'expires_on']);
+    ])->assertSessionHasErrorsIn('festivityCreate', ['title', 'right_image', 'expires_on']);
 
     expect(Festivity::count())->toBe(0);
 });
@@ -181,19 +188,21 @@ test('l\'admin elimina l\'intera coppia', function () {
     Storage::disk('public')->assertMissing([$festivity->left_image, $festivity->right_image]);
 });
 
-test('l\'admin sostituisce un\'immagine e cambia la scadenza', function () {
+test('l\'admin sostituisce un\'immagine e cambia titolo e scadenza', function () {
     $admin = User::factory()->create();
     $festivity = makeFestivity();
     $oldLeft = $festivity->left_image;
     $expires = Carbon::now('Europe/Rome')->addDays(3)->toDateString();
 
     $this->actingAs($admin)->put(route('festivita.update', $festivity), [
+        'title' => 'Cenone di Capodanno',
         'left_image' => UploadedFile::fake()->image('nuova.jpg', 600, 900),
         'expires_on' => $expires,
     ])->assertRedirect()->assertSessionHasNoErrors();
 
     $festivity->refresh();
     expect($festivity->left_image)->not->toBe($oldLeft)
+        ->and($festivity->title)->toBe('Cenone di Capodanno')
         ->and($festivity->expires_on->toDateString())->toBe($expires);
     Storage::disk('public')->assertMissing($oldLeft);
     Storage::disk('public')->assertExists([$festivity->left_image, $festivity->right_image]);
@@ -214,6 +223,7 @@ test('i visitatori non possono gestire le festività', function () {
 
 test('senza la tabella delle festività il sito continua a funzionare', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate:rollback', ['--path' => [
+        'database/migrations/2026_11_30_140000_add_title_to_festivities_table.php',
         'database/migrations/2026_11_30_130000_create_festivities_table.php',
     ]]);
     expect(\Illuminate\Support\Facades\Schema::hasTable('festivities'))->toBeFalse();
@@ -226,4 +236,13 @@ test('senza la tabella delle festività il sito continua a funzionare', function
     $this->actingAs($admin)->get('/it/festivita')
         ->assertOk()
         ->assertSee('migrazioni da eseguire');
+});
+
+test('con la tabella creata ma senza il campo titolo la funzione resta spenta', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate:rollback', ['--path' => [
+        'database/migrations/2026_11_30_140000_add_title_to_festivities_table.php',
+    ]]);
+
+    expect(Festivity::isReady())->toBeFalse();
+    $this->get('/it')->assertOk()->assertDontSee('Scopri le festività');
 });

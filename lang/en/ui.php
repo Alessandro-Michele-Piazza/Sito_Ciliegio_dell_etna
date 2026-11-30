@@ -479,9 +479,9 @@ return [
     'festivita_home_description' => 'Lunches, dinners and special events designed for the upcoming holidays: discover what Il Ciliegio dell\'Etna has in store and book your table in time.',
     'festivita_home_quote' => 'The best celebrations happen around a shared table.',
     'festivita_home_cta' => 'Discover the holidays',
-    'festivita_img_alt' => 'Holiday :number – image :index',
     'festivita_prev' => 'Previous holiday',
     'festivita_next' => 'Next holiday',
     'festivita_goto' => 'Go to holiday :number',
+    'alt_homepage_festivita' => 'White Christmas bauble on a lit tree: the holidays at Il Ciliegio dell\'Etna',
 
 ];

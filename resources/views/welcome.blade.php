@@ -137,29 +137,27 @@
         <section class="container-fluid div-scacchiera px-0 overflow-hidden" data-aos="fade-right"
             data-aos-duration="1500" data-aos-once="true">
             <div class="row g-0 align-items-stretch">
-                <!-- COLONNA IMMAGINE: le due immagini della prossima festività, affiancate -->
+                <!-- COLONNA IMMAGINE -->
                 <div class="col-12 col-md-7 h-scacchiera order-1 order-md-1">
-                    @if ($festivityPreview)
-                        <a href="{{ localized_route('festivita') }}" class="festivita-home-pair" tabindex="-1"
-                            aria-hidden="true">
-                            @foreach (array_values($festivityPreview->images()) as $index => $path)
-                                <img src="{{ route('uploads.serve', $path) }}" class="img-scacchiera-custom"
-                                    alt=""
-                                    loading="lazy" decoding="async">
-                            @endforeach
-                        </a>
-                    @else
-                        {{-- Solo admin: nessuna festività attiva --}}
-                        <div class="festivita-home-empty">
-                            <i class="far fa-images fa-3x mb-3" aria-hidden="true"></i>
-                            <p class="mb-0">Nessuna festività attiva.<br>Questa sezione è visibile solo agli admin.</p>
-                        </div>
-                    @endif
+                    <picture>
+                        <!-- Immagine per Mobile (schermi fino a 767px) -->
+                        <source media="(max-width: 767px)" srcset="{{ asset('media/festivita_tel.webp') }}">
+                        <!-- Immagine per Desktop (default) -->
+                        <img src="{{ asset('media/festivita_pc.webp') }}" class="img-scacchiera-custom"
+                            alt="{{ __('ui.alt_homepage_festivita') }}" loading="lazy" decoding="async"
+                            width="1920" height="1278">
+                    </picture>
                 </div>
 
                 <!-- COLONNA TESTO -->
                 <div class="col-12 col-md-5 d-flex align-items-center bg-white py-5 px-4 p-md-5 order-2 order-md-2">
                     <div>
+                        @if (! $festivityPreview)
+                            {{-- Solo admin: nessuna festività attiva, i visitatori non vedono questa sezione --}}
+                            <span class="badge rounded-pill text-bg-warning mb-3">
+                                <i class="fas fa-eye-slash me-1" aria-hidden="true"></i>Nessuna festività attiva · visibile solo agli admin
+                            </span>
+                        @endif
                         <h2 class="fw-bold mb-3">{{ __('ui.Festivita') }}</h2>
                         <div class="divider-short mb-4 mt-0"></div>
                         <span

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Storage;
  * Una festività: coppia di immagini (sinistra / destra) mostrata nel
  * carosello della pagina "Festività", con data di scadenza opzionale.
  *
+ * @property string|null $title
  * @property string|null $left_image
  * @property string|null $right_image
  * @property Carbon|null $expires_on
@@ -23,6 +24,7 @@ class Festivity extends Model
     public const SIDES = ['left', 'right'];
 
     protected $fillable = [
+        'title',
         'left_image',
         'right_image',
         'expires_on',
@@ -70,20 +72,20 @@ class Festivity extends Model
     }
 
     /**
-     * La migrazione è stata eseguita? Finché manca la tabella la funzionalità
+     * Le migrazioni sono state eseguite? Finché manca la tabella (o il titolo) la funzionalità
      * resta spenta invece di mandare in errore il sito (il deploy non esegue
      * le migrazioni). Il risultato positivo resta in cache.
      */
     public static function isReady(): bool
     {
         return once(function () {
-            if (Cache::get('festivities_schema_ready')) {
+            if (Cache::get('festivities_schema_ready_v2')) {
                 return true;
             }
 
-            $ready = Schema::hasTable('festivities');
+            $ready = Schema::hasTable('festivities') && Schema::hasColumn('festivities', 'title');
             if ($ready) {
-                Cache::forever('festivities_schema_ready', true);
+                Cache::forever('festivities_schema_ready_v2', true);
             }
 
             return $ready;
@@ -134,6 +136,14 @@ class Festivity extends Model
         if (self::isReady() && Cache::add('festivities_purge_lock', true, now()->addHour())) {
             self::purgeExpired();
         }
+    }
+
+    /**
+     * Titolo da mostrare (per le festività create prima del campo "title" usa quello generico).
+     */
+    public function displayTitle(): string
+    {
+        return filled($this->title) ? $this->title : __('ui.Festivita');
     }
 
     public function imagePath(string $side): ?string

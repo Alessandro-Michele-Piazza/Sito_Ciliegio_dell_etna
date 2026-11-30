@@ -460,9 +460,9 @@ return [
     'festivita_home_description' => 'Comidas, cenas y propuestas especiales pensadas para las próximas festividades: descubre lo que Il Ciliegio dell\'Etna te ofrece y reserva tu mesa a tiempo.',
     'festivita_home_quote' => 'Las mejores fiestas se celebran alrededor de una mesa compartida.',
     'festivita_home_cta' => 'Descubre las festividades',
-    'festivita_img_alt' => 'Festividad :number – imagen :index',
     'festivita_prev' => 'Festividad anterior',
     'festivita_next' => 'Festividad siguiente',
     'festivita_goto' => 'Ir a la festividad :number',
+    'alt_homepage_festivita' => 'Bola de Navidad blanca en el árbol iluminado: las festividades en Il Ciliegio dell\'Etna',
 
 ];

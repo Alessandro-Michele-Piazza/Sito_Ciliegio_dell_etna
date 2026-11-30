@@ -34,22 +34,24 @@
     "file": "assets/app-wPgdNdCG.css",
     "src": "resources/css/app.css",
     "isEntry": true,
-    "name": "app",
+    "name": "home",
     "names": [
-      "app.css"
+      "app.css",
+      "home.css"
     ]
   },
   "resources/css/home.css": {
-    "file": "assets/home-CcMhrrn1.css",
-    "src": "resources/css/home.css",
+    "file": "assets/app-wPgdNdCG.css",
+    "src": "resources/css/app.css",
     "isEntry": true,
     "name": "home",
     "names": [
+      "app.css",
       "home.css"
     ]
   },
   "resources/css/pages.css": {
-    "file": "assets/pages-SV_2Gs5I.css",
+    "file": "assets/pages-D8Gi60DH.css",
     "src": "resources/css/pages.css",
     "isEntry": true,
     "name": "pages",

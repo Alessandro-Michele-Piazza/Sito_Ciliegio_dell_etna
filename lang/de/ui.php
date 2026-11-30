@@ -457,9 +457,9 @@ return [
     'festivita_home_description' => 'Mittag- und Abendessen sowie besondere Angebote für die kommenden Feiertage: Entdecken Sie, was Il Ciliegio dell\'Etna für Sie vorbereitet hat, und reservieren Sie rechtzeitig Ihren Tisch.',
     'festivita_home_quote' => 'Die schönsten Feste feiert man an einem gemeinsamen Tisch.',
     'festivita_home_cta' => 'Feiertage entdecken',
-    'festivita_img_alt' => 'Feiertag :number – Bild :index',
     'festivita_prev' => 'Vorheriger Feiertag',
     'festivita_next' => 'Nächster Feiertag',
     'festivita_goto' => 'Zum Feiertag :number',
+    'alt_homepage_festivita' => 'Weiße Weihnachtskugel am beleuchteten Baum: die Feiertage im Ciliegio dell\'Etna',
 
 ];

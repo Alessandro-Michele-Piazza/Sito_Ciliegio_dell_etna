@@ -28,13 +28,15 @@
                         @php $images = $festivity->images(); @endphp
                         <div class="carousel-item @if ($loop->first) active @endif"
                             role="group" aria-roledescription="slide"
-                            aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
+                            aria-label="{{ $festivity->displayTitle() }} ({{ $loop->iteration }} / {{ $loop->count }})">
+                            <h2 class="festivita-title text-center">{{ $festivity->displayTitle() }}</h2>
+                            <div class="divider-short mx-auto mb-4"></div>
                             <div class="row g-3 g-md-4 justify-content-center align-items-center">
                                 @foreach (array_values($images) as $index => $path)
                                     <div class="col-12 col-md-6">
                                         <div class="festivita-frame">
                                             <img src="{{ route('uploads.serve', $path) }}" class="festivita-img"
-                                                alt="{{ __('ui.festivita_img_alt', ['number' => $loop->parent->iteration, 'index' => $index + 1]) }}"
+                                                alt="{{ $festivity->displayTitle() }}@if (count($images) > 1) – {{ $index + 1 }}/{{ count($images) }}@endif"
                                                 @if ($loop->parent->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif
                                                 decoding="async">
                                         </div>
@@ -101,6 +103,17 @@
                             @csrf
                             <h3 class="h6 text-uppercase fw-bold text-muted mb-3">Nuova festività</h3>
                             <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="new-title" class="form-label fw-semibold">Titolo</label>
+                                    <input type="text" name="title" id="new-title" maxlength="120" required
+                                        value="{{ $createErrors->any() ? old('title') : '' }}"
+                                        placeholder="Es. Pranzo di Natale 2026"
+                                        class="form-control @if ($createErrors->has('title')) is-invalid @endif">
+                                    @foreach ($createErrors->get('title') as $message)
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @endforeach
+                                    <div class="form-text">Mostrato sopra la coppia di immagini.</div>
+                                </div>
                                 <div class="col-md-6">
                                     <label for="new-left-image" class="form-label fw-semibold">Immagine sinistra</label>
                                     <input type="file" name="left_image" id="new-left-image" accept="{{ $mimesAccept }}" required
@@ -121,7 +134,7 @@
                                     <label for="new-expires-on" class="form-label fw-semibold">Data di scadenza
                                         <span class="text-muted fw-normal">(opzionale)</span></label>
                                     <input type="date" name="expires_on" id="new-expires-on" min="{{ $today }}"
-                                        value="{{ old('expires_on') }}"
+                                        value="{{ $createErrors->any() ? old('expires_on') : '' }}"
                                         class="form-control @if ($createErrors->has('expires_on')) is-invalid @endif">
                                     @foreach ($createErrors->get('expires_on') as $message)
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -145,7 +158,7 @@
                                 <div class="card-body p-3 p-md-4">
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                         <span class="fw-semibold scritta_verde_scuro">
-                                            Festività #{{ $loop->iteration }}
+                                            {{ $festivity->title ?: 'Festività #' . $loop->iteration . ' (senza titolo)' }}
                                             @if ($festivity->expires_on)
                                                 <span class="badge rounded-pill ms-1 {{ $festivity->expires_on->toDateString() < $today ? 'text-bg-danger' : 'text-bg-light border' }}">
                                                     <i class="far fa-calendar-alt me-1"></i>
@@ -197,12 +210,21 @@
                                         @endforeach
                                     </div>
 
-                                    {{-- Sostituzione immagini e data di scadenza --}}
+                                    {{-- Modifica titolo, sostituzione immagini e data di scadenza --}}
                                     <form action="{{ route('festivita.update', $festivity) }}" method="POST"
                                         enctype="multipart/form-data" class="mt-3 pt-3 border-top">
                                         @csrf
                                         @method('PUT')
                                         <div class="row g-2 align-items-end">
+                                            <div class="col-12">
+                                                <label for="f{{ $festivity->id }}-title" class="form-label small mb-1">Titolo</label>
+                                                <input type="text" name="title" id="f{{ $festivity->id }}-title" maxlength="120" required
+                                                    value="{{ $bag->any() ? old('title') : $festivity->title }}"
+                                                    class="form-control form-control-sm @if ($bag->has('title')) is-invalid @endif">
+                                                @foreach ($bag->get('title') as $message)
+                                                    <div class="invalid-feedback">{{ $message }}</div>
+                                                @endforeach
+                                            </div>
                                             @foreach (\App\Models\Festivity::SIDES as $side)
                                                 <div class="col-md-4">
                                                     <label for="f{{ $festivity->id }}-{{ $side }}" class="form-label small mb-1">

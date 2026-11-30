@@ -462,9 +462,9 @@ return [
     'festivita_home_description' => 'Pranzi, cene e iniziative speciali pensate per le prossime festività: scopri le proposte del Ciliegio dell\'Etna e prenota in tempo il tuo posto a tavola.',
     'festivita_home_quote' => 'Le feste più belle si celebrano attorno a una tavola condivisa.',
     'festivita_home_cta' => 'Scopri le festività',
-    'festivita_img_alt' => 'Festività :number – immagine :index',
     'festivita_prev' => 'Festività precedente',
     'festivita_next' => 'Festività successiva',
     'festivita_goto' => 'Vai alla festività :number',
+    'alt_homepage_festivita' => 'Pallina di Natale bianca sull\'albero illuminato: le festività al Ciliegio dell\'Etna',
 
 ];

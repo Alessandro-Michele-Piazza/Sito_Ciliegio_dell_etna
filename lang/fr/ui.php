@@ -471,9 +471,9 @@ return [
     'festivita_home_description' => 'Déjeuners, dîners et événements spéciaux pensés pour les prochaines fêtes : découvrez les propositions du Ciliegio dell\'Etna et réservez votre table à temps.',
     'festivita_home_quote' => 'Les plus belles fêtes se célèbrent autour d\'une table partagée.',
     'festivita_home_cta' => 'Découvrir les fêtes',
-    'festivita_img_alt' => 'Fête :number – image :index',
     'festivita_prev' => 'Fête précédente',
     'festivita_next' => 'Fête suivante',
     'festivita_goto' => 'Aller à la fête :number',
+    'alt_homepage_festivita' => 'Boule de Noël blanche sur le sapin illuminé : les fêtes au Ciliegio dell\'Etna',
 
 ];

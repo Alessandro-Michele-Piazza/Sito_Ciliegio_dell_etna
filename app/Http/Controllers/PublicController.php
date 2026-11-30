@@ -11,8 +11,8 @@ class PublicController extends \App\Http\Controllers\Controller
     {
         Festivity::purgeExpiredThrottled();
 
-        // Prima festività attiva con immagini: anteprima della sezione in home.
-        // Senza festività la sezione è visibile solo agli admin.
+        // Esiste almeno una festività attiva con immagini? Altrimenti la sezione in home
+        // è visibile solo agli admin (con un avviso).
         $festivityPreview = Festivity::visible()->first(fn(Festivity $festivity) => $festivity->hasImages());
 
         return view('welcome', [

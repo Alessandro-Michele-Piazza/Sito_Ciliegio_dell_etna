@@ -47,12 +47,14 @@ class FestivityController extends Controller
         abort_unless(Festivity::isReady(), 503, 'Migrazioni da eseguire.');
 
         $validated = $request->validateWithBag('festivityCreate', [
+            'title' => ['required', 'string', 'max:120'],
             'left_image' => ['required', ...$this->imageRules()],
             'right_image' => ['required', ...$this->imageRules()],
             'expires_on' => ['nullable', 'date', 'after_or_equal:' . Festivity::today()],
         ], $this->messages());
 
         Festivity::create([
+            'title' => $this->cleanTitle($validated['title']),
             'left_image' => $this->storeImage($request->file('left_image')),
             'right_image' => $this->storeImage($request->file('right_image')),
             'expires_on' => $validated['expires_on'] ?? null,
@@ -67,6 +69,7 @@ class FestivityController extends Controller
     public function update(Request $request, Festivity $festivity): RedirectResponse
     {
         $validated = $request->validateWithBag('festivity' . $festivity->id, [
+            'title' => ['required', 'string', 'max:120'],
             'left_image' => ['nullable', ...$this->imageRules()],
             'right_image' => ['nullable', ...$this->imageRules()],
             'expires_on' => ['nullable', 'date', 'after_or_equal:' . Festivity::today()],
@@ -81,6 +84,7 @@ class FestivityController extends Controller
             }
         }
 
+        $festivity->title = $this->cleanTitle($validated['title']);
         $festivity->expires_on = $validated['expires_on'] ?? null;
         $festivity->save();
 
@@ -143,6 +147,8 @@ class FestivityController extends Controller
         $maxMb = rtrim(rtrim(number_format(config('festivita.max_file_size_kb') / 1024, 1, ',', ''), '0'), ',');
 
         return [
+            'title.required' => 'Inserisci il titolo della festività.',
+            'title.max' => 'Il titolo può contenere al massimo 120 caratteri.',
             'left_image.required' => 'Carica l\'immagine di sinistra.',
             'right_image.required' => 'Carica l\'immagine di destra.',
             '*.uploaded' => 'Caricamento non riuscito (file troppo grande per il server?).',
@@ -152,6 +158,11 @@ class FestivityController extends Controller
             'expires_on.date' => 'Data di scadenza non valida.',
             'expires_on.after_or_equal' => 'La data di scadenza non può essere nel passato.',
         ];
+    }
+
+    private function cleanTitle(string $title): string
+    {
+        return Str::limit(trim(strip_tags($title)), 120, '');
     }
 
     /**
