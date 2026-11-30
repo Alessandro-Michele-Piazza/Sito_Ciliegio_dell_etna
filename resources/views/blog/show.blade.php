@@ -119,6 +119,64 @@
                             {{-- ── SEPARATORE ── --}}
                             <div class="blog-show__divider"></div>
 
+                            {{-- ── GALLERIA IMMAGINI ── --}}
+                            @if ($post->images->isNotEmpty())
+                                @php
+                                    $galleryTotal = $post->images->count();
+                                    $galleryVisible = 8; // miniature mostrate; le altre si sfogliano nella lightbox
+                                @endphp
+                                <section class="blog-gallery" data-blog-gallery aria-label="Galleria immagini">
+                                    <ul class="blog-gallery__grid">
+                                        @foreach ($post->images as $image)
+                                            @php
+                                                $number = $loop->iteration;
+                                                $alt = $image->altText($number, $post->title);
+                                                $hiddenCount = $galleryTotal - $galleryVisible;
+                                                $isLastVisible = $number === $galleryVisible && $hiddenCount > 0;
+                                            @endphp
+                                            <li class="blog-gallery__item {{ $number > $galleryVisible ? 'blog-gallery__item--overflow' : '' }}">
+                                                <button type="button" class="blog-gallery__thumb"
+                                                    data-gallery-index="{{ $loop->index }}"
+                                                    data-full="{{ route('uploads.serve', $image->path) }}"
+                                                    data-alt="{{ $alt }}"
+                                                    data-caption="{{ $image->caption }}"
+                                                    aria-haspopup="dialog"
+                                                    aria-label="Ingrandisci immagine {{ $number }} di {{ $galleryTotal }}{{ $image->caption ? ': ' . $image->caption : '' }}{{ $isLastVisible ? ' (altre ' . $hiddenCount . ' immagini)' : '' }}">
+                                                    <img src="{{ route('uploads.serve', $image->thumb_path) }}" alt="{{ $alt }}"
+                                                        width="{{ config('blog.gallery.thumb_width') }}"
+                                                        height="{{ config('blog.gallery.thumb_height') }}"
+                                                        loading="lazy" decoding="async">
+                                                    @if ($isLastVisible)
+                                                        <span class="blog-gallery__more" aria-hidden="true">+{{ $hiddenCount }}</span>
+                                                    @endif
+                                                </button>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+
+                                    <dialog class="blog-lightbox" data-lightbox aria-label="Galleria immagini: {{ html_entity_decode($post->title) }}">
+                                        <div class="blog-lightbox__stage" data-lightbox-stage>
+                                            <figure class="blog-lightbox__figure">
+                                                <img src="" alt="" class="blog-lightbox__image" data-lightbox-image>
+                                                <figcaption class="blog-lightbox__caption" data-lightbox-caption hidden></figcaption>
+                                            </figure>
+                                        </div>
+                                        <p class="blog-lightbox__counter" data-lightbox-counter aria-live="polite"></p>
+                                        <button type="button" class="blog-lightbox__btn blog-lightbox__btn--close" data-lightbox-close aria-label="Chiudi galleria" autofocus>
+                                            <i class="fas fa-times" aria-hidden="true"></i>
+                                        </button>
+                                        @if ($galleryTotal > 1)
+                                            <button type="button" class="blog-lightbox__btn blog-lightbox__btn--prev" data-lightbox-prev aria-label="Immagine precedente">
+                                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                            </button>
+                                            <button type="button" class="blog-lightbox__btn blog-lightbox__btn--next" data-lightbox-next aria-label="Immagine successiva">
+                                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                            </button>
+                                        @endif
+                                    </dialog>
+                                </section>
+                            @endif
+
                             {{-- ── CORPO ARTICOLO ── --}}
                             <div class="blog-show__body blog-post-content">
                                 {!! $post->content !!}

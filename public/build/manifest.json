@@ -51,7 +51,7 @@
     ]
   },
   "resources/css/pages.css": {
-    "file": "assets/pages-I1U833g1.css",
+    "file": "assets/pages-BpuXmSUI.css",
     "src": "resources/css/pages.css",
     "isEntry": true,
     "name": "pages",
@@ -64,7 +64,7 @@
     "src": "resources/images/ciliegio_esterno.webp"
   },
   "resources/js/admin-editor.js": {
-    "file": "assets/admin-editor-DB6bFJrn.js",
+    "file": "assets/admin-editor-CkdJnKyM.js",
     "name": "admin-editor",
     "src": "resources/js/admin-editor.js",
     "isEntry": true,
@@ -76,7 +76,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Cl9PSrXP.js",
+    "file": "assets/app-XVSuRkx-.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -88,7 +88,14 @@
       "_visual-libs-B0077p7x.js",
       "_visual-libs-B0077p7x.js",
       "_visual-libs-B0077p7x.js",
-      "_visual-libs-B0077p7x.js"
+      "_visual-libs-B0077p7x.js",
+      "resources/js/blog-gallery.js"
     ]
+  },
+  "resources/js/blog-gallery.js": {
+    "file": "assets/blog-gallery-BMvVzCH6.js",
+    "name": "blog-gallery",
+    "src": "resources/js/blog-gallery.js",
+    "isDynamicEntry": true
   }
 }

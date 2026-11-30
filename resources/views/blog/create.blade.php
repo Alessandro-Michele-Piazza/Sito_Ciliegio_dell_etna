@@ -49,6 +49,9 @@
                                 @enderror
                             </div>
 
+                            {{-- Galleria immagini --}}
+                            <x-blog-gallery-manager />
+
                             {{-- Campo Tag --}}
                             <div class="mb-4">
                                 <label for="tags" class="form-label fw-semibold">Tag (separati da virgola)</label>

@@ -56,6 +56,20 @@
                                 @enderror
                             </div>
 
+                            {{-- Galleria immagini: solo l'autore può gestirla --}}
+                            @can('manageGallery', $blog)
+                                <x-blog-gallery-manager :post="$blog" />
+                            @else
+                                <div class="mb-4">
+                                    <span class="form-label fw-bold d-block">Galleria immagini</span>
+                                    <p class="form-text text-muted mt-0">
+                                        <i class="fas fa-lock me-1" aria-hidden="true"></i>
+                                        Solo l'autore dell'articolo può aggiungere o rimuovere le immagini della galleria
+                                        ({{ $blog->images->count() }} {{ $blog->images->count() === 1 ? 'immagine allegata' : 'immagini allegate' }}).
+                                    </p>
+                                </div>
+                            @endcan
+
                             {{-- Campo Tag --}}
                             @php
                                 $tagsValue = $blog->tags->pluck('name')->implode(', ');

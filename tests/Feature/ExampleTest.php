@@ -1,7 +1,11 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('the root redirects to the default locale', function () {
+    $this->get('/')->assertStatus(301)->assertRedirect('/it');
+});
 
-    $response->assertStatus(200);
+test('the application returns a successful response', function () {
+    $this->withoutVite();
+
+    $this->get('/it')->assertStatus(200);
 });

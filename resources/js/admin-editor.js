@@ -1,3 +1,5 @@
+import { initGalleryManagers } from "./blog-gallery-admin";
+
 const onReady = (callback) => {
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", callback, { once: true });
@@ -87,4 +89,5 @@ const initDeferredEditor = () => {
 
 onReady(() => {
     initDeferredEditor();
+    initGalleryManagers();
 });

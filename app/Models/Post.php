@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class Post extends Model
@@ -18,6 +20,22 @@ class Post extends Model
         'content',
         'image'
     ];
+
+    /**
+     * Autore dell'articolo (null per i post creati prima dell'introduzione del campo).
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Immagini allegate (galleria), nell'ordine scelto dall'autore.
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(PostImage::class)->orderBy('position')->orderBy('id');
+    }
 
     public function tags()
     {
@@ -40,6 +58,11 @@ class Post extends Model
          * che il record venga rimosso dal database.
          */
         static::deleting(function ($post) {
+            // Elimina le immagini della galleria una per una, così scatta
+            // l'evento del modello PostImage che rimuove i file dallo storage.
+            $post->images()->get()->each->delete();
+            Storage::disk('public')->deleteDirectory('blog_gallery/' . $post->id);
+
             // Se il post ha un percorso immagine salvato...
             if ($post->image) {
                 // ...elimina il file fisico dalla cartella storage/app/public/blog_images

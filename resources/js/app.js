@@ -513,8 +513,19 @@ const initDeferredVisualLibraries = () => {
     }
 };
 
+const initBlogGalleryIfNeeded = () => {
+    if (!document.querySelector("[data-blog-gallery]")) {
+        return;
+    }
+
+    import("./blog-gallery")
+        .then(({ initBlogGalleries }) => initBlogGalleries())
+        .catch((error) => console.error("Blog gallery initialization failed", error));
+};
+
 onReady(() => {
     initSmartImageLoading();
+    initBlogGalleryIfNeeded();
     initNavbarScroll();
     initOffcanvasBodyLock();
     initPasswordToggles();
